@@ -2,7 +2,7 @@
 name: buero
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Usar cuando se requiera organizar tareas administrativas, correspondencia formal, plazos y trámites de oficina (ej. 'organizar tareas de oficina', 'redactar carta formal', 'gestionar plazos de oficina', /buero). Estructura flujos de trabajo administrativos y correspondencia de manera neutral respecto a aplicaciones. NO usar para correos personales breves (usar privat-mail-writer) ni campañas de marketing."

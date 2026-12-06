@@ -130,7 +130,7 @@ Autre situation que le wrapper ci-dessus : ici, un **dossier entier** ou un **fi
 
 ### Nom, emplacement, champs obligatoires
 
-Le schéma complet, un exemple et la sémantique des champs figurent dans le modèle ellmos `MOVED-STUB.md` (`<PROJECTS_DIR>/.AI/_templates/project-docs/MOVED-STUB.md`, qui ne fait pas partie de ce dépôt autonome — un résumé suffit ici) :
+Le schéma complet, un exemple et la sémantique des champs figurent dans le modèle open201miles `MOVED-STUB.md` (`<PROJECTS_DIR>/.AI/_templates/project-docs/MOVED-STUB.md`, qui ne fait pas partie de ce dépôt autonome — un résumé suffit ici) :
 
 - **Nom/Emplacement :** `<ancien-nom>.MOVED.md` se place là où le dossier ou le fichier se trouvait **auparavant**.
 - **Champs obligatoires** (`key: value`, dans cet ordre) : `moved_to`, `moved_on`, `ticket`, `reason`, `moved_by`, `remove_when` (par défaut : `90 jours ET 0 référence vivante`).

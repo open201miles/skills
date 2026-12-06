@@ -2,7 +2,7 @@
 name: tageszeitung
 version: 0.2.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-27
 description: "Verwenden, wenn eine personalisierte Tageszeitung oder Nachrichtenübersicht aus RSS-Feeds und Webquellen generiert werden soll (z. B. 'Tageszeitung erstellen', 'Nachrichten zusammenstellen', 'Morgen-Briefing als PDF generieren', /tageszeitung). Aggregiert konfigurierte Feeds in eine lokale SQLite-Datenbank und exportiert ansprechende PDFs via Edge Headless. NICHT verwenden für tiefe wissenschaftliche Literaturrecherchen (dafür research/research-agent)."

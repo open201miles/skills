@@ -2,7 +2,7 @@
 name: dev
 version: 0.1.0
 type: expert
-author: ellmos
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "ヘッドレススキャンによってソフトウェアプロジェクトの開発状況を素早く把握し、適切なコーディングツールへ案内する場合に使用する（例：'プロジェクトをスキャン'、'リポジトリ構造の概要把握'、'コードツールへ誘導'、/dev）。独自の永続ストレージを持たず、迅速なプロジェクト構造分析とCodeCommanderやellmos-code-toolsへのルーティングを行う。自律的な開発ループ（dev/dev-soft-agent）には使用しない。"

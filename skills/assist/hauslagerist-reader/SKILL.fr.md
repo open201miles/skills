@@ -2,7 +2,7 @@
 name: hauslagerist-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Utiliser pour analyser des listes d'inventaire, l'état des stocks ou des fichiers d'export de réserve (ex. 'analyser un export d'inventaire', 'vérifier les niveaux de stock', 'suivi des réserves', /hauslagerist-reader). Examine les quantités, seuils de réapprovisionnement et exports sans logiciel propriétaire. Ne PAS utiliser pour nettoyer l'espace disque d'un ordinateur (utiliser utilities/speicherbereinigung)."

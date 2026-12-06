@@ -2,7 +2,7 @@
 name: kalender
 version: 0.3.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-27
 description: "Use when scheduling, querying, mirroring, or reporting appointments across separate calendar silos, importing TerminPilot/ICS files, or generating printable HTML/PDF/MD/TXT/ICS calendar sheets (e.g. 'add appointment', 'medical appointments in 2027 as PDF', /kalender). Do NOT use for software project milestones (use dev/dev-cycle)."

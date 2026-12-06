@@ -2,7 +2,7 @@
 name: textproduction
 version: 2.0.2
 type: expert
-author: ellmos
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-27
 description: "Utilisez cette compétence lorsque des textes doivent être créés avec l'IA (par ex. 'écrire un article de blog', 'rédiger une newsletter', 'nouvelle', 'communiqué de presse', 'prise de position'). Trois sous-compétences : textes généraux, histoires narratives et communication RP avec compilateur PDF LaTeX local."

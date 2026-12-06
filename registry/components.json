@@ -2591,7 +2591,7 @@
       "path": "skills/dev/sec-scan/SKILL.md",
       "version": "0.1.1",
       "status": "draft",
-      "description": "Nutzen bei 'Security-Scan', 'Repo auf Schwachstellen prüfen', 'Sicherheitsreview', 'Vollscan', 'Scanner-Ergebnis in das ellmos-Format übernehmen'. Anbieterneutraler Security-Scan eines eigenen Repos: Bedrohungsmodell, Aufteilung nach Vertrauensgrenzen, gezielte Prüfung je Paket (Injection, Authn/Authz, Secrets, Krypto, Deserialisierung, Pfade, SSRF, Konfiguration, verwundbare Abhängigkeiten), Kandidaten mit Evidenz in findings.json und ehrliche coverage.json. Modi standard und deep. Enthält den Adapter für /claude-security und codex-security. Nur Änderungen/PRs: sec-diff-scan. Kandidaten widerlegen: sec-validate. Fremde Berichte importieren: sec-triage. Bericht: sec-report.",
+      "description": "Nutzen bei 'Security-Scan', 'Repo auf Schwachstellen prüfen', 'Sicherheitsreview', 'Vollscan', 'Scanner-Ergebnis in das open201miles-Format übernehmen'. Anbieterneutraler Security-Scan eines eigenen Repos: Bedrohungsmodell, Aufteilung nach Vertrauensgrenzen, gezielte Prüfung je Paket (Injection, Authn/Authz, Secrets, Krypto, Deserialisierung, Pfade, SSRF, Konfiguration, verwundbare Abhängigkeiten), Kandidaten mit Evidenz in findings.json und ehrliche coverage.json. Modi standard und deep. Enthält den Adapter für /claude-security und codex-security. Nur Änderungen/PRs: sec-diff-scan. Kandidaten widerlegen: sec-validate. Fremde Berichte importieren: sec-triage. Bericht: sec-report.",
       "languages": [
         "de",
         "en",
@@ -2605,37 +2605,37 @@
           "language": "de",
           "path": "skills/dev/sec-scan/SKILL.md",
           "title": "sec-scan",
-          "description": "Nutzen bei 'Security-Scan', 'Repo auf Schwachstellen prüfen', 'Sicherheitsreview', 'Vollscan', 'Scanner-Ergebnis in das ellmos-Format übernehmen'. Anbieterneutraler Security-Scan eines eigenen Repos: Bedrohungsmodell, Aufteilung nach Vertrauensgrenzen, gezielte Prüfung je Paket (Injection, Authn/Authz, Secrets, Krypto, Deserialisierung, Pfade, SSRF, Konfiguration, verwundbare Abhängigkeiten), Kandidaten mit Evidenz in findings.json und ehrliche coverage.json. Modi standard und deep. Enthält den Adapter für /claude-security und codex-security. Nur Änderungen/PRs: sec-diff-scan. Kandidaten widerlegen: sec-validate. Fremde Berichte importieren: sec-triage. Bericht: sec-report."
+          "description": "Nutzen bei 'Security-Scan', 'Repo auf Schwachstellen prüfen', 'Sicherheitsreview', 'Vollscan', 'Scanner-Ergebnis in das open201miles-Format übernehmen'. Anbieterneutraler Security-Scan eines eigenen Repos: Bedrohungsmodell, Aufteilung nach Vertrauensgrenzen, gezielte Prüfung je Paket (Injection, Authn/Authz, Secrets, Krypto, Deserialisierung, Pfade, SSRF, Konfiguration, verwundbare Abhängigkeiten), Kandidaten mit Evidenz in findings.json und ehrliche coverage.json. Modi standard und deep. Enthält den Adapter für /claude-security und codex-security. Nur Änderungen/PRs: sec-diff-scan. Kandidaten widerlegen: sec-validate. Fremde Berichte importieren: sec-triage. Bericht: sec-report."
         },
         {
           "language": "en",
           "path": "skills/dev/sec-scan/SKILL.en.md",
           "title": "sec-scan",
-          "description": "Use for 'security scan', 'check this repo for vulnerabilities', 'security review', 'full scan', 'import a scanner result into the ellmos format'. Provider-neutral security scan of an owned repository: threat model, split by trust boundary, targeted review per package (injection, authn/authz, secrets, crypto, deserialisation, paths, SSRF, configuration, vulnerable dependency use), candidates with evidence in findings.json and an honest coverage.json. Modes standard and deep. Includes the adapter for /claude-security and codex-security. Changes/PRs only: sec-diff-scan. Refuting candidates: sec-validate. Importing foreign reports: sec-triage. Report: sec-report."
+          "description": "Use for 'security scan', 'check this repo for vulnerabilities', 'security review', 'full scan', 'import a scanner result into the open201miles format'. Provider-neutral security scan of an owned repository: threat model, split by trust boundary, targeted review per package (injection, authn/authz, secrets, crypto, deserialisation, paths, SSRF, configuration, vulnerable dependency use), candidates with evidence in findings.json and an honest coverage.json. Modes standard and deep. Includes the adapter for /claude-security and codex-security. Changes/PRs only: sec-diff-scan. Refuting candidates: sec-validate. Importing foreign reports: sec-triage. Report: sec-report."
         },
         {
           "language": "es",
           "path": "skills/dev/sec-scan/SKILL.es.md",
           "title": "sec-scan",
-          "description": "Escaneo de seguridad, independiente del proveedor, de un repositorio propio: modelo de amenazas, división por límite de confianza, revisión dirigida por paquete (injection, authn/authz, secretos, criptografía, deserialización, rutas, SSRF, configuración, uso de dependencias vulnerables), candidatos con evidencia en findings.json y un coverage.json honesto. Modos standard y deep. Usar para 'security scan', 'revisar este repo en busca de vulnerabilidades', 'security review', 'escaneo completo', 'importar el resultado de un escáner al formato ellmos'. Incluye el adaptador para /claude-security y codex-security. Solo cambios/PR: sec-diff-scan. Refutar candidatos: sec-validate. Importar informes ajenos: sec-triage. Informe: sec-report."
+          "description": "Escaneo de seguridad, independiente del proveedor, de un repositorio propio: modelo de amenazas, división por límite de confianza, revisión dirigida por paquete (injection, authn/authz, secretos, criptografía, deserialización, rutas, SSRF, configuración, uso de dependencias vulnerables), candidatos con evidencia en findings.json y un coverage.json honesto. Modos standard y deep. Usar para 'security scan', 'revisar este repo en busca de vulnerabilidades', 'security review', 'escaneo completo', 'importar el resultado de un escáner al formato open201miles'. Incluye el adaptador para /claude-security y codex-security. Solo cambios/PR: sec-diff-scan. Refutar candidatos: sec-validate. Importar informes ajenos: sec-triage. Informe: sec-report."
         },
         {
           "language": "zh",
           "path": "skills/dev/sec-scan/SKILL.zh.md",
           "title": "sec-scan",
-          "description": "对自有代码仓库做与供应商无关的安全扫描：威胁模型、按信任边界拆分、逐包定向审查（注入、认证/授权、密钥、加密、反序列化、路径、SSRF、配置、已知漏洞依赖的使用方式），将带证据的候选项写入 findings.json，并给出如实的 coverage.json。提供 standard 与 deep 两种模式。适用于「安全扫描」「检查这个仓库有没有漏洞」「安全审查」「完整扫描」「把扫描器结果导入 ellmos 格式」。包含 /claude-security 与 codex-security 的适配器。仅针对变更/PR：sec-diff-scan。反驳候选项：sec-validate。导入外部报告：sec-triage。报告：sec-report。"
+          "description": "对自有代码仓库做与供应商无关的安全扫描：威胁模型、按信任边界拆分、逐包定向审查（注入、认证/授权、密钥、加密、反序列化、路径、SSRF、配置、已知漏洞依赖的使用方式），将带证据的候选项写入 findings.json，并给出如实的 coverage.json。提供 standard 与 deep 两种模式。适用于「安全扫描」「检查这个仓库有没有漏洞」「安全审查」「完整扫描」「把扫描器结果导入 open201miles 格式」。包含 /claude-security 与 codex-security 的适配器。仅针对变更/PR：sec-diff-scan。反驳候选项：sec-validate。导入外部报告：sec-triage。报告：sec-report。"
         },
         {
           "language": "ja",
           "path": "skills/dev/sec-scan/SKILL.ja.md",
           "title": "sec-scan",
-          "description": "自分が所有するリポジトリに対して、プロバイダー中立のセキュリティスキャンを行う。脅威モデル、信頼境界ごとの分割、パッケージ単位の的を絞ったレビュー（インジェクション、認証・認可、シークレット、暗号、デシリアライズ、パス、SSRF、設定、脆弱な依存関係の利用）を行い、根拠付きの候補を findings.json に、正直なカバレッジを coverage.json に記録する。モードは standard と deep。「セキュリティスキャン」「このリポジトリの脆弱性を調べて」「セキュリティレビュー」「フルスキャン」「スキャナーの結果を ellmos 形式に取り込む」といった場面で使う。/claude-security と codex-security のアダプターを含む。変更・PR のみの場合は sec-diff-scan、候補の反証は sec-validate、外部レポートの取り込みは sec-triage、レポート作成は sec-report。"
+          "description": "自分が所有するリポジトリに対して、プロバイダー中立のセキュリティスキャンを行う。脅威モデル、信頼境界ごとの分割、パッケージ単位の的を絞ったレビュー（インジェクション、認証・認可、シークレット、暗号、デシリアライズ、パス、SSRF、設定、脆弱な依存関係の利用）を行い、根拠付きの候補を findings.json に、正直なカバレッジを coverage.json に記録する。モードは standard と deep。「セキュリティスキャン」「このリポジトリの脆弱性を調べて」「セキュリティレビュー」「フルスキャン」「スキャナーの結果を open201miles 形式に取り込む」といった場面で使う。/claude-security と codex-security のアダプターを含む。変更・PR のみの場合は sec-diff-scan、候補の反証は sec-validate、外部レポートの取り込みは sec-triage、レポート作成は sec-report。"
         },
         {
           "language": "ru",
           "path": "skills/dev/sec-scan/SKILL.ru.md",
           "title": "sec-scan",
-          "description": "Независимое от провайдера сканирование безопасности собственного репозитория: модель угроз, разделение по границам доверия, целевая проверка по пакетам (injection, authn/authz, секреты, криптография, десериализация, пути, SSRF, конфигурация, использование уязвимых зависимостей), кандидаты с доказательствами в findings.json и честный coverage.json. Режимы standard и deep. Использовать для 'security scan', 'проверить репозиторий на уязвимости', 'security review', 'полное сканирование', 'импортировать результат сканера в формат ellmos'. Включает адаптер для /claude-security и codex-security. Только изменения/PR: sec-diff-scan. Опровержение кандидатов: sec-validate. Импорт чужих отчётов: sec-triage. Отчёт: sec-report."
+          "description": "Независимое от провайдера сканирование безопасности собственного репозитория: модель угроз, разделение по границам доверия, целевая проверка по пакетам (injection, authn/authz, секреты, криптография, десериализация, пути, SSRF, конфигурация, использование уязвимых зависимостей), кандидаты с доказательствами в findings.json и честный coverage.json. Режимы standard и deep. Использовать для 'security scan', 'проверить репозиторий на уязвимости', 'security review', 'полное сканирование', 'импортировать результат сканера в формат open201miles'. Включает адаптер для /claude-security и codex-security. Только изменения/PR: sec-diff-scan. Опровержение кандидатов: sec-validate. Импорт чужих отчётов: sec-triage. Отчёт: sec-report."
         }
       ]
     },
@@ -2815,7 +2815,7 @@
       "path": "skills/dev/sec-triage/SKILL.md",
       "version": "0.2.0",
       "status": "draft",
-      "description": "Nutzen bei 'Scan-Ergebnisse einordnen', 'Dependabot-Alerts priorisieren', 'Code-Scanning-Funde importieren', 'Backlog an Sicherheitsfunden sortieren'. Überführt vorhandene Funde (Scanner-Berichte, SARIF, GitHub Code Scanning, Dependabot, Tickets) in das findings.json-Format der ellmos-Security-Familie, entdoppelt sie per id, legt Severity und Priorität nach der Sicherheitsrichtlinie des Repos (SECURITY.md) fest und verknüpft Tickets. Nur statische Auswertung. Neue Schwachstellen suchen: sec-scan. Widerlegen oder nachstellen: sec-validate. Bericht: sec-report.",
+      "description": "Nutzen bei 'Scan-Ergebnisse einordnen', 'Dependabot-Alerts priorisieren', 'Code-Scanning-Funde importieren', 'Backlog an Sicherheitsfunden sortieren'. Überführt vorhandene Funde (Scanner-Berichte, SARIF, GitHub Code Scanning, Dependabot, Tickets) in das findings.json-Format der open201miles-Security-Familie, entdoppelt sie per id, legt Severity und Priorität nach der Sicherheitsrichtlinie des Repos (SECURITY.md) fest und verknüpft Tickets. Nur statische Auswertung. Neue Schwachstellen suchen: sec-scan. Widerlegen oder nachstellen: sec-validate. Bericht: sec-report.",
       "languages": [
         "de",
         "en",
@@ -2829,19 +2829,19 @@
           "language": "de",
           "path": "skills/dev/sec-triage/SKILL.md",
           "title": "sec-triage",
-          "description": "Nutzen bei 'Scan-Ergebnisse einordnen', 'Dependabot-Alerts priorisieren', 'Code-Scanning-Funde importieren', 'Backlog an Sicherheitsfunden sortieren'. Überführt vorhandene Funde (Scanner-Berichte, SARIF, GitHub Code Scanning, Dependabot, Tickets) in das findings.json-Format der ellmos-Security-Familie, entdoppelt sie per id, legt Severity und Priorität nach der Sicherheitsrichtlinie des Repos (SECURITY.md) fest und verknüpft Tickets. Nur statische Auswertung. Neue Schwachstellen suchen: sec-scan. Widerlegen oder nachstellen: sec-validate. Bericht: sec-report."
+          "description": "Nutzen bei 'Scan-Ergebnisse einordnen', 'Dependabot-Alerts priorisieren', 'Code-Scanning-Funde importieren', 'Backlog an Sicherheitsfunden sortieren'. Überführt vorhandene Funde (Scanner-Berichte, SARIF, GitHub Code Scanning, Dependabot, Tickets) in das findings.json-Format der open201miles-Security-Familie, entdoppelt sie per id, legt Severity und Priorität nach der Sicherheitsrichtlinie des Repos (SECURITY.md) fest und verknüpft Tickets. Nur statische Auswertung. Neue Schwachstellen suchen: sec-scan. Widerlegen oder nachstellen: sec-validate. Bericht: sec-report."
         },
         {
           "language": "en",
           "path": "skills/dev/sec-triage/SKILL.en.md",
           "title": "sec-triage",
-          "description": "Use for 'classify these scan results', 'prioritise Dependabot alerts', 'import code scanning findings', 'sort the security finding backlog'. Converts existing findings (scanner reports, SARIF, GitHub code scanning, Dependabot, tickets) into the findings.json format of the ellmos security family, de-duplicates them by id, sets severity and priority against the repository's security policy (SECURITY.md) and links tickets. Static evaluation only. Finding new vulnerabilities: sec-scan. Refuting or reproducing: sec-validate. Report: sec-report."
+          "description": "Use for 'classify these scan results', 'prioritise Dependabot alerts', 'import code scanning findings', 'sort the security finding backlog'. Converts existing findings (scanner reports, SARIF, GitHub code scanning, Dependabot, tickets) into the findings.json format of the open201miles security family, de-duplicates them by id, sets severity and priority against the repository's security policy (SECURITY.md) and links tickets. Static evaluation only. Finding new vulnerabilities: sec-scan. Refuting or reproducing: sec-validate. Report: sec-report."
         },
         {
           "language": "es",
           "path": "skills/dev/sec-triage/SKILL.es.md",
           "title": "sec-triage",
-          "description": "Convierte hallazgos existentes (informes de escáneres, SARIF, GitHub code scanning, Dependabot, tickets) al formato findings.json de la familia de seguridad ellmos, los deduplica por id, fija severidad y prioridad según la política de seguridad del repositorio (SECURITY.md) y enlaza tickets. Solo evaluación estática. Usar para 'clasificar estos resultados de escaneo', 'priorizar alertas de Dependabot', 'importar hallazgos de code scanning', 'ordenar el backlog de hallazgos de seguridad'. Encontrar nuevas vulnerabilidades: sec-scan. Refutar o reproducir: sec-validate. Informe: sec-report."
+          "description": "Convierte hallazgos existentes (informes de escáneres, SARIF, GitHub code scanning, Dependabot, tickets) al formato findings.json de la familia de seguridad open201miles, los deduplica por id, fija severidad y prioridad según la política de seguridad del repositorio (SECURITY.md) y enlaza tickets. Solo evaluación estática. Usar para 'clasificar estos resultados de escaneo', 'priorizar alertas de Dependabot', 'importar hallazgos de code scanning', 'ordenar el backlog de hallazgos de seguridad'. Encontrar nuevas vulnerabilidades: sec-scan. Refutar o reproducir: sec-validate. Informe: sec-report."
         },
         {
           "language": "zh",
@@ -2853,13 +2853,13 @@
           "language": "ja",
           "path": "skills/dev/sec-triage/SKILL.ja.md",
           "title": "sec-triage",
-          "description": "既存の所見（スキャナーのレポート、SARIF、GitHub code scanning、Dependabot、チケット）を ellmos セキュリティファミリーの findings.json 形式に変換し、id で重複を除き、リポジトリのセキュリティポリシー（SECURITY.md）に照らして重大度と優先度を設定し、チケットを紐付ける。静的な評価のみ。「このスキャン結果を分類して」「Dependabot のアラートに優先順位を付けて」「code scanning の所見を取り込んで」「セキュリティ所見のバックログを整理して」といった場面で使う。新しい脆弱性の発見は sec-scan、反証や再現は sec-validate、レポートは sec-report。"
+          "description": "既存の所見（スキャナーのレポート、SARIF、GitHub code scanning、Dependabot、チケット）を open201miles セキュリティファミリーの findings.json 形式に変換し、id で重複を除き、リポジトリのセキュリティポリシー（SECURITY.md）に照らして重大度と優先度を設定し、チケットを紐付ける。静的な評価のみ。「このスキャン結果を分類して」「Dependabot のアラートに優先順位を付けて」「code scanning の所見を取り込んで」「セキュリティ所見のバックログを整理して」といった場面で使う。新しい脆弱性の発見は sec-scan、反証や再現は sec-validate、レポートは sec-report。"
         },
         {
           "language": "ru",
           "path": "skills/dev/sec-triage/SKILL.ru.md",
           "title": "sec-triage",
-          "description": "Преобразует существующие находки (отчёты сканеров, SARIF, GitHub code scanning, Dependabot, тикеты) в формат findings.json семейства навыков безопасности ellmos, устраняет дубликаты по id, задаёт серьёзность и приоритет в соответствии с политикой безопасности репозитория (SECURITY.md) и связывает тикеты. Только статическая оценка. Использовать для 'классифицировать результаты сканирования', 'приоритизировать оповещения Dependabot', 'импортировать находки code scanning', 'разобрать бэклог находок безопасности'. Поиск новых уязвимостей: sec-scan. Опровержение или воспроизведение: sec-validate. Отчёт: sec-report."
+          "description": "Преобразует существующие находки (отчёты сканеров, SARIF, GitHub code scanning, Dependabot, тикеты) в формат findings.json семейства навыков безопасности open201miles, устраняет дубликаты по id, задаёт серьёзность и приоритет в соответствии с политикой безопасности репозитория (SECURITY.md) и связывает тикеты. Только статическая оценка. Использовать для 'классифицировать результаты сканирования', 'приоритизировать оповещения Dependabot', 'импортировать находки code scanning', 'разобрать бэклог находок безопасности'. Поиск новых уязвимостей: sec-scan. Опровержение или воспроизведение: sec-validate. Отчёт: sec-report."
         }
       ]
     },
@@ -3928,7 +3928,7 @@
       "path": "skills/infrastructure/agent-role-scaffolder/SKILL.md",
       "version": "1.0.1",
       "status": "active",
-      "description": "Nutze diesen Skill, wenn eine neue Rolle entstehen soll (\"neue Agentenrolle bauen\", \"Subagent anlegen\", \"Companion-Worker starten\") oder eine bestehende gegen die Haus-Konventionen geprüft werden soll (\"ist dieser Agent richtig aufgesetzt?\"). Baut und prüft neue Agentenrollen im ellmos-Ökosystem: native Claude-Code- Subagenten (dauerhafte Rollendefinition) und Companion-Worker (SendMessage- wiederverwendete Instanz für eine Ticket-/Aufgabenserie). Formalisiert das bislang unformalisierte eigene Wissen aus dem laufenden Bau von Agentenrollen (ati-agent, bueroassistent, versicherungs-agent u. a.) zu einem wiederverwendbaren Scaffold-plus-Verify-Ablauf.",
+      "description": "Nutze diesen Skill, wenn eine neue Rolle entstehen soll (\"neue Agentenrolle bauen\", \"Subagent anlegen\", \"Companion-Worker starten\") oder eine bestehende gegen die Haus-Konventionen geprüft werden soll (\"ist dieser Agent richtig aufgesetzt?\"). Baut und prüft neue Agentenrollen im open201miles-Ökosystem (ehemals ellmos): native Claude-Code- Subagenten (dauerhafte Rollendefinition) und Companion-Worker (SendMessage- wiederverwendete Instanz für eine Ticket-/Aufgabenserie). Formalisiert das bislang unformalisierte eigene Wissen aus dem laufenden Bau von Agentenrollen (ati-agent, bueroassistent, versicherungs-agent u. a.) zu einem wiederverwendbaren Scaffold-plus-Verify-Ablauf.",
       "languages": [
         "de",
         "en"
@@ -3938,13 +3938,13 @@
           "language": "de",
           "path": "skills/infrastructure/agent-role-scaffolder/SKILL.md",
           "title": "agent-role-scaffolder",
-          "description": "Nutze diesen Skill, wenn eine neue Rolle entstehen soll (\"neue Agentenrolle bauen\", \"Subagent anlegen\", \"Companion-Worker starten\") oder eine bestehende gegen die Haus-Konventionen geprüft werden soll (\"ist dieser Agent richtig aufgesetzt?\"). Baut und prüft neue Agentenrollen im ellmos-Ökosystem: native Claude-Code- Subagenten (dauerhafte Rollendefinition) und Companion-Worker (SendMessage- wiederverwendete Instanz für eine Ticket-/Aufgabenserie). Formalisiert das bislang unformalisierte eigene Wissen aus dem laufenden Bau von Agentenrollen (ati-agent, bueroassistent, versicherungs-agent u. a.) zu einem wiederverwendbaren Scaffold-plus-Verify-Ablauf."
+          "description": "Nutze diesen Skill, wenn eine neue Rolle entstehen soll (\"neue Agentenrolle bauen\", \"Subagent anlegen\", \"Companion-Worker starten\") oder eine bestehende gegen die Haus-Konventionen geprüft werden soll (\"ist dieser Agent richtig aufgesetzt?\"). Baut und prüft neue Agentenrollen im open201miles-Ökosystem (ehemals ellmos): native Claude-Code- Subagenten (dauerhafte Rollendefinition) und Companion-Worker (SendMessage- wiederverwendete Instanz für eine Ticket-/Aufgabenserie). Formalisiert das bislang unformalisierte eigene Wissen aus dem laufenden Bau von Agentenrollen (ati-agent, bueroassistent, versicherungs-agent u. a.) zu einem wiederverwendbaren Scaffold-plus-Verify-Ablauf."
         },
         {
           "language": "en",
           "path": "skills/infrastructure/agent-role-scaffolder/SKILL.en.md",
           "title": "agent-role-scaffolder",
-          "description": "Use this skill when a new role needs to be created (\"build a new agent role\", \"set up a subagent\", \"start a companion worker\") or an existing one needs to be checked against house conventions (\"is this agent set up correctly?\"). Builds and verifies new agent roles inside the ellmos ecosystem: native Claude Code subagents (durable role definitions) and Companion Workers (SendMessage-reused instances for a ticket/task series). Formalizes previously informal, hands-on knowledge from building agent roles (ati-agent, bueroassistent, versicherungs-agent, etc.) into a reusable scaffold-plus-verify workflow."
+          "description": "Use this skill when a new role needs to be created (\"build a new agent role\", \"set up a subagent\", \"start a companion worker\") or an existing one needs to be checked against house conventions (\"is this agent set up correctly?\"). Builds and verifies new agent roles inside the open201miles ecosystem (formerly ellmos): native Claude Code subagents (durable role definitions) and Companion Workers (SendMessage-reused instances for a ticket/task series). Formalizes previously informal, hands-on knowledge from building agent roles (ati-agent, bueroassistent, versicherungs-agent, etc.) into a reusable scaffold-plus-verify workflow."
         }
       ]
     },

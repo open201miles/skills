@@ -2,7 +2,7 @@
 name: dev
 version: 0.1.0
 type: expert
-author: ellmos
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "当需要通过无界面（headless）快速扫描掌握软件项目全貌并路由至可用代码工具时使用（例如 '扫描项目状态'、'概览仓库架构'、'路由至代码工具'、/dev）。提供快速的代码仓库结构检查并精准对接 CodeCommander 与 ellmos-code-tools，无需独立存储。切勿用于多阶段自律开发循环（使用 dev/dev-soft-agent）。"

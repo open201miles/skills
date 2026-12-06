@@ -2,7 +2,7 @@
 name: build-your-users-mind
 version: 1.0.0
 type: skill
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-07-30
 description: >

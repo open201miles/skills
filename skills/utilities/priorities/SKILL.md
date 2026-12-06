@@ -2,7 +2,7 @@
 name: priorities
 version: 0.1.0
 type: skill
-author: ellmos-ai
+author: open201miles
 created: 2026-10-21
 updated: 2026-10-21
 description: "Verwenden, wenn Sitzungsprioritäten mit /prios gesetzt, aktuelle Ziele gewichtet oder der wichtigste Fokus über die Sitzung hinweg bewahrt werden sollen. Hält Prioritäten je Sitzung und Anbieter getrennt."

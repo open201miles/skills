@@ -2,7 +2,7 @@
 
 # open201miles/skills - Portable Skill Library for LLM Agents
 
-> Standalone, portable library of AI skills in the Anthropic-compatible `SKILL.md` format. The project is part of the ellmos ecosystem and provides reusable workflow definitions for Claude Code-style agents, Codex-compatible setups, BACH, AGY/Gemini, and other local-first LLM agent runtimes. Tested with 455 passing pytest tests and 186 passing subtests (100% green).
+> Standalone, portable library of AI skills in the Anthropic-compatible `SKILL.md` format. The project is part of the open201miles (formerly ellmos) ecosystem and provides reusable workflow definitions for Claude Code-style agents, Codex-compatible setups, BACH, AGY/Gemini, and other local-first LLM agent runtimes. Tested with 455 passing pytest tests and 186 passing subtests (100% green).
 
 Canonical repository: https://github.com/open201miles/skills
 Default branch: master
@@ -54,7 +54,7 @@ Author: Lukas Geiger
 
 - Developers building reusable `SKILL.md` workflows for Claude Code-style, Codex-compatible, or AGY agents.
 - Local-first AI operators who want portable skills without a hosted marketplace or central registry.
-- BACH and ellmos users who need skill provenance, category metadata, and sync-state conventions.
+- BACH, open201miles (formerly ellmos), and mile201 users who need skill provenance, category metadata, and sync-state conventions.
 - Researchers and document workers looking for reusable process, research, and utility playbooks.
 - German-speaking counseling or psychoeducation contexts that need structured method skills with real German umlauts.
 

@@ -2,7 +2,7 @@
 name: formbuilder-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Используйте для анализа описаний форм, JSON-схем и полей ввода на предмет структуры, валидации и доступности (например, 'проверить схему формы', 'доступность формы', 'анализ валидации полей', /formbuilder-reader). Проверяет типы полей, обработку ошибок, удобство и стандарты WCAG. НЕ используйте для автоматического заполнения веб-форм (используйте web/web-reading)."

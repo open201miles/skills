@@ -116,7 +116,7 @@ Vorhandene Fähigkeiten können unter beliebigen Namen auftreten. Suche nach:
 - `scan + category + dry-run + config fingerprint` für wiederkehrende Regeln;
 - `index/reindex` für CLUE-Markierungen.
 
-Ellmos-Beispiele sind FolderHome, doc-services, FileCommander,
+open201miles-Beispiele (ehemals Ellmos) sind FolderHome, doc-services, FileCommander,
 file-collect-sort-action und Gardener. Sie bleiben optional; die Capability ist entscheidend.
 
 ## Regelübergabe an Automation

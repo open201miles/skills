@@ -2,7 +2,7 @@
 name: hauslagerist-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Usar cuando se analicen hojas de inventario, existencias en despensa o exportaciones de almacenamiento (ej. 'revisar exportación de inventario', 'analizar niveles de stock', 'controlar existencias', /hauslagerist-reader). Evalúa hojas de cálculo de existencias y umbrales mínimos de manera independiente del software. NO usar para limpiar espacio en disco (usar utilities/speicherbereinigung)."

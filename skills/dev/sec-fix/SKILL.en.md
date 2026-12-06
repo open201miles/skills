@@ -24,7 +24,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-fix - minimal security patch
 
-The "fix" phase of the ellmos security family. Contract: `sec-scan/references/contract.md` (directory §1, lifecycle §2, rules §6). Only the application is described here.
+The "fix" phase of the open201miles security family. Contract: `sec-scan/references/contract.md` (directory §1, lifecycle §2, rules §6). Only the application is described here.
 
 ## When (and when not)
 

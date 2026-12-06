@@ -2,7 +2,7 @@
 name: mediabrain-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Use when parsing and cataloging media lists, reading logs, movie watchlists, or media metadata (e.g. 'analyze media collection', 'catalog books and films', 'structure watchlist', /mediabrain-reader). Analyzes media catalogs and metadata app-agnostically. Do NOT use for fetching video subtitle transcripts (use utilities/video-transcriber)."

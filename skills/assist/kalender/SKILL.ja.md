@@ -2,7 +2,7 @@
 name: kalender
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "予定、カレンダーの予定管理、または定期スケジュールの照会・登録を行う場合に使用する（例：'予定を追加'、'カレンダーを確認'、'明日の予定一覧'、/kalender）。ローカルSQLiteまたは各種MCPバックエンド（Google Calendar、Routinika、UpToday）を通じて柔軟に予定を管理する。ソフトウェアプロジェクトのマイルストーン管理（dev/dev-cycle）には使用しない。"

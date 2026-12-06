@@ -25,7 +25,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-threat-model
 
-Phase 1 of the ellmos security family (`sec-threat-model`, `sec-scan`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`). Shared contract: `sec-scan/references/contract.md` (section 1 scan directory, section 6 rules). Not repeated here.
+Phase 1 of the open201miles security family (`sec-threat-model`, `sec-scan`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`). Shared contract: `sec-scan/references/contract.md` (section 1 scan directory, section 6 rules). Not repeated here.
 
 ## Rules
 

@@ -2,7 +2,7 @@
 name: system-onboarding
 version: 1.2.1
 type: skill
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-05-16
 updated: 2026-11-22
 description: "Verwenden, wenn ein neuer oder neu aufgesetzter Arbeitsplatzrechner für Agenten und Entwicklungsumgebungen eingerichtet werden soll (z. B. 'neuen Rechner einrichten', 'Workstation Onboarding', 'Agentenumgebung aufsetzen', /system-onboarding). Richtet Betriebssystemvoraussetzungen, Laufzeiten, gemeinsame Regelflächen und portable Skills sicher und verifiziert ein. NICHT verwenden für das Onboarding einzelner Repositories (dafür dev/project-onboarding)."

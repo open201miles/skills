@@ -2,7 +2,7 @@
 name: tageszeitung
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "RSSフィードやWebソースからパーソナライズされた日刊新聞や朝のニュースまとめを生成する場合に使用する（例：'日刊新聞を作成'、'朝のニュースまとめ'、'ニュースブリーフィングをPDF出力'、/tageszeitung）。設定されたフィードをローカルSQLiteに集約し、Edge Headless経由で美しいPDFを発行する。学術文献の調査（research/research-agent）には使用しない。"

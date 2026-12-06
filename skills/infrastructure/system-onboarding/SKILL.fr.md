@@ -2,7 +2,7 @@
 name: system-onboarding
 version: 1.2.1
 type: skill
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-05-16
 updated: 2026-11-22
 description: "À utiliser lorsqu'un poste de travail neuf ou réinstallé doit être configuré pour des agents et environnements de développement (ex. 'configurer un nouveau PC', 'onboarding poste de travail', 'installer l'environnement d'agents', /system-onboarding). Installe et vérifie de façon sûre prérequis OS, runtimes, surfaces de règles communes et compétences portables. Ne PAS utiliser pour l'onboarding d'un dépôt isolé (utiliser dev/project-onboarding)."

@@ -2,7 +2,7 @@
 name: gesundheit
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Usar cuando se organicen notas de salud personales, cronologías de síntomas o se prepare la consulta médica (ej. 'preparar visita médica', 'estructurar diario de síntomas', 'organizar preguntas de salud', /gesundheit). Ordena datos de salud aportados de forma neutral y formula preguntas clave para profesionales sanitarios. NO usar para diagnósticos médicos, prescripción de tratamientos ni emergencias."

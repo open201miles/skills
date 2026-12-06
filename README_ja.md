@@ -1,4 +1,4 @@
-<img src="assets/banner_v2.svg" width="100%" alt="ellmos skills バナー">
+<img src="assets/banner_v2.svg" width="100%" alt="open201miles skills バナー">
 
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/Language-English-2563eb" alt="English"></a>
@@ -9,7 +9,9 @@
   <a href="README_zh.md"><img src="https://img.shields.io/badge/语言-简体中文-059669" alt="简体中文"></a>
 </p>
 
-# ellmos skills
+# open201miles skills
+
+> *旧名称：**ellmos skills**（`ellmos-skills`）— **open201miles**（`mile201`）エコシステムの一部です。*
 
 **6 言語のドキュメント** · [機械可読コンテキスト](llms.txt) · **🗺️ [スキルライブラリをオンラインで閲覧](https://ellmos-ai.github.io/skills.html)** — ブラウザですべての公開スキルを閲覧・コピー
 
@@ -19,7 +21,7 @@
 [![ライセンス: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Skills: 120](https://img.shields.io/badge/Skills-120%20Tracked-brightgreen.svg)](SKILLS-MAP.md)
 [![Python: >=3.10 | 3.13](https://img.shields.io/badge/Python->=3.10%20|%203.13-3776AB.svg?logo=python&logoColor=white)](https://python.org)
-[![Organization: ellmos-ai](https://img.shields.io/badge/organization-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
+[![Organization: open201miles](https://img.shields.io/badge/organization-open201miles-blue.svg)](https://github.com/open201miles)
 [![Umbrella: open-bricks](https://img.shields.io/badge/umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![LLM Ready: llms.txt](https://img.shields.io/badge/LLM--Ready-llms.txt-purple.svg)](llms.txt)
 
@@ -33,7 +35,7 @@
 
 **クイックリンク:** [はじめに](#はじめに) · [注目スキル](#注目スキル) · [Skills](skills/) · [スキルマップ](SKILLS-MAP.md) · [規約](docs/CONVENTIONS.md) · [変更履歴](CHANGELOG.md)
 
-このリポジトリは ellmos エコシステムの再利用可能なスキルカタログです。独立したプロセススキル、開発ワークフロー、研究支援、セラピー関連手法、インフラ手順、ユーティリティを Anthropic 互換の `SKILL.md` 形式で収録します。各スキルは出典、互換性、依存関係を YAML frontmatter に保持します。
+このリポジトリは open201miles（旧 ellmos）エコシステムの再利用可能なスキルカタログです。独立したプロセススキル、開発ワークフロー、研究支援、セラピー関連手法、インフラ手順、ユーティリティを Anthropic 互換の `SKILL.md` 形式で収録します。各スキルは出典、互換性、依存関係を YAML frontmatter に保持します。
 
 ## システム構成
 
@@ -145,7 +147,7 @@ flowchart TD
 
 `build-your-users-mind` と `decision-avatar` は公開されたユーザーモデルのコアです。特定人物のアバターは非公開です。Store 運用 workflow は非公開専用で配布しません。`law-checker` は公開の法的初期案内で、個人用の法務部門 workflow も配布しません。
 
-公開カタログには Ellmos 独自の skills だけを収録します。第三者の skills を Ellmos の著者名で再公開しません。そのため `registry/components.json` は最小限の公開索引であり、内部評価、プライバシー分類、完全な maintainer registry は別の No-Push リポジトリに保持します。
+公開カタログには open201miles（旧 Ellmos）独自の skills だけを収録します。第三者の skills を open201miles の著者名で再公開しません。そのため `registry/components.json` は最小限の公開索引であり、内部評価、プライバシー分類、完全な maintainer registry は別の No-Push リポジトリに保持します。
 
 ## 教育スキル
 
@@ -195,13 +197,13 @@ python testing/skill_tester.py batch --type static --ci
 | プロジェクト | 組織 | 役割 |
 |---|---|---|
 | [BACH](https://github.com/ellmos-ai/bach) | `ellmos-ai` | テキストベースの完全な LLM OS |
-| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `ellmos-ai` | 統合ツール・プロファイルゲートウェイ MCP サーバー |
-| [system-explorer](https://github.com/open201miles/system-explorer) | `ellmos-ai` | エージェントフリート構成とシステム探索 |
-| [workflowhooker](https://github.com/open201miles/workflowhooker) | `ellmos-ai` | トランザクション型ワークフローフックディスパッチャー |
-| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | オフラインファーストの転送同期とスナップショット保持 |
-| [MarbleRun](https://github.com/open201miles/marblerun) | `ellmos-ai` | 自律 LLM エージェントチェーン向けのローカルファースト自動化フレームワーク |
-| [gardener](https://github.com/open201miles/gardener) | `ellmos-ai` | エージェント系システム向けのキュレート済みクロスソースメモリインデックス |
-| [usmc](https://github.com/open201miles/usmc) | `ellmos-ai` | ローカル SQLite メモリとエージェント間コンテキスト共有 |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `open201miles` | 統合ツール・プロファイルゲートウェイ MCP サーバー |
+| [system-explorer](https://github.com/open201miles/system-explorer) | `open201miles` | エージェントフリート構成とシステム探索 |
+| [workflowhooker](https://github.com/open201miles/workflowhooker) | `open201miles` | トランザクション型ワークフローフックディスパッチャー |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `open201miles` | オフラインファーストの転送同期とスナップショット保持 |
+| [MarbleRun](https://github.com/open201miles/marblerun) | `open201miles` | 自律 LLM エージェントチェーン向けのローカルファースト自動化フレームワーク |
+| [gardener](https://github.com/open201miles/gardener) | `open201miles` | エージェント系システム向けのキュレート済みクロスソースメモリインデックス |
+| [usmc](https://github.com/open201miles/usmc) | `open201miles` | ローカル SQLite メモリとエージェント間コンテキスト共有 |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | デスクトップ開発者ワークステーションスイート |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | 多言語コードエディタとサンドボックス環境 |
 

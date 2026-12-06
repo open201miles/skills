@@ -2,7 +2,7 @@
 name: medizin-daten
 version: 0.1.1
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-22
 description: "Utiliser pour enregistrer de manière locale et strictement privée des données médicales personnelles, diagnostics, historiques de symptômes et plans d'examens (ex. 'noter un diagnostic', 'suivre des symptômes', 'enregistrer un bilan de santé', /medizin-daten). Stocke les données dans une base SQLite locale sans aucun envoi cloud. NE PAS utiliser pour un avis médical à distance ou une urgence médicale."

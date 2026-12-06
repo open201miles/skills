@@ -131,7 +131,7 @@ terse Pointer, der sagt: hier ist es jetzt.
 
 ### Name, Ort, Pflichtfelder
 
-Vollständiges Schema, Beispiel und Feld-Semantik stehen im ellmos-Template `MOVED-STUB.md`
+Vollständiges Schema, Beispiel und Feld-Semantik stehen im open201miles-Template `MOVED-STUB.md`
 (`<PROJECTS_DIR>/.AI/_templates/project-docs/MOVED-STUB.md`, kein Teil dieses standalone-Repos —
 Kurzfassung genügt hier):
 

@@ -5,7 +5,7 @@ type: skill
 author: Lukas Geiger + Claude
 created: 2026-10-31
 updated: 2026-11-27
-description: "Use for 'classify these scan results', 'prioritise Dependabot alerts', 'import code scanning findings', 'sort the security finding backlog'. Converts existing findings (scanner reports, SARIF, GitHub code scanning, Dependabot, tickets) into the findings.json format of the ellmos security family, de-duplicates them by id, sets severity and priority against the repository's security policy (SECURITY.md) and links tickets. Static evaluation only. Finding new vulnerabilities: sec-scan. Refuting or reproducing: sec-validate. Report: sec-report."
+description: "Use for 'classify these scan results', 'prioritise Dependabot alerts', 'import code scanning findings', 'sort the security finding backlog'. Converts existing findings (scanner reports, SARIF, GitHub code scanning, Dependabot, tickets) into the findings.json format of the open201miles security family, de-duplicates them by id, sets severity and priority against the repository's security policy (SECURITY.md) and links tickets. Static evaluation only. Finding new vulnerabilities: sec-scan. Refuting or reproducing: sec-validate. Report: sec-report."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -25,7 +25,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-triage
 
-Phase 4 of the ellmos security family. Contract: `sec-scan/references/contract.md` (files 1, lifecycle 2, severity 3, id 4, rules 6). Validator: `sec-scan/scripts/secfind.py`. **Static evidence only:** no new discovery (`sec-scan`), no runtime validation (`sec-validate`).
+Phase 4 of the open201miles security family. Contract: `sec-scan/references/contract.md` (files 1, lifecycle 2, severity 3, id 4, rules 6). Validator: `sec-scan/scripts/secfind.py`. **Static evidence only:** no new discovery (`sec-scan`), no runtime validation (`sec-validate`).
 
 ## Input
 

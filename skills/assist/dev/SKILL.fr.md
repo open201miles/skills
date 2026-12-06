@@ -2,7 +2,7 @@
 name: dev
 version: 0.1.1
 type: expert
-author: ellmos
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-22
 description: "Utiliser pour obtenir un aperçu rapide d'un projet logiciel via analyse headless et orienter vers les bons outils de développement (ex. 'scanner le projet', 'état du projet', 'lancer CodeCommander', /dev). Analyse la structure et route vers CodeCommander MCP et ellmos-code-tools sans stockage propre. NE PAS utiliser pour des pipelines de développement automatisés avancés (utiliser dev/dev-soft-agent)."

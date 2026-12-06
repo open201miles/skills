@@ -2,7 +2,7 @@
 name: finanz-versicherung
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Use when organizing and reviewing personal or business financial documents, insurance policies, and contracts (e.g. 'organize insurance policies', 'structure financial documents', 'review contract terms', /finanz-versicherung). Builds neutral overviews, deadline trackers, and checklists without financial or legal advice. Do NOT use for binding tax or investment recommendations."

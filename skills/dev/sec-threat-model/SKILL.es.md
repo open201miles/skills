@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-threat-model
 
-Fase 1 de la familia de seguridad ellmos (`sec-threat-model`, `sec-scan`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`). Contrato común: `sec-scan/references/contract.md` (sección 1 directorio de escaneo, sección 6 reglas). No se repite aquí.
+Fase 1 de la familia de seguridad open201miles (`sec-threat-model`, `sec-scan`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`). Contrato común: `sec-scan/references/contract.md` (sección 1 directorio de escaneo, sección 6 reglas). No se repite aquí.
 
 ## Reglas
 

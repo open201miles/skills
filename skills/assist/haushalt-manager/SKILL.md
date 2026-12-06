@@ -2,7 +2,7 @@
 name: haushalt-manager
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Verwenden, wenn Aufgaben im Haushalt, Reinigungsroutinen, Wartungsintervalle oder Zuständigkeiten geplant werden sollen (z. B. 'Haushaltsplan erstellen', 'Putzroutine organisieren', 'Wartungsintervalle im Haus tracken', /haushalt-manager). Erstellt strukturierte, neutrale Haushalts- und Aufgabenpläne ohne Bindung an proprietäre Apps. NICHT verwenden für Büroablagen (dafür assist/buero) oder Inventarverwaltung (dafür assist/hauslagerist-reader)."

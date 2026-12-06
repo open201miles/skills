@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-report
 
-ellmos セキュリティファミリーの最終フェーズ。コントラクト：`sec-scan/references/contract.md`（ファイル 1、重大度 3、カバレッジ 5、ルール 6）。スクリプトは、隣接するフォルダー `sec-scan/scripts` から `seclib` をインポートする（リポジトリでは `skills/dev/`、フラットなデプロイでは `~/.claude/skills/`。2 つのフォルダーは並べて置く必要がある）。標準ライブラリのみ。
+open201miles セキュリティファミリーの最終フェーズ。コントラクト：`sec-scan/references/contract.md`（ファイル 1、重大度 3、カバレッジ 5、ルール 6）。スクリプトは、隣接するフォルダー `sec-scan/scripts` から `seclib` をインポートする（リポジトリでは `skills/dev/`、フラットなデプロイでは `~/.claude/skills/`。2 つのフォルダーは並べて置く必要がある）。標準ライブラリのみ。
 
 ## 使い方
 

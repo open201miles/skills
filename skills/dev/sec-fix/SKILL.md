@@ -24,7 +24,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-fix - minimaler Sicherheitspatch
 
-Phase "fix" der ellmos-Security-Familie. Vertrag: `sec-scan/references/contract.md` (Verzeichnis §1, Lebenszyklus §2, Regeln §6). Hier nur die Anwendung.
+Phase "fix" der open201miles-Security-Familie. Vertrag: `sec-scan/references/contract.md` (Verzeichnis §1, Lebenszyklus §2, Regeln §6). Hier nur die Anwendung.
 
 ## Wann (und wann nicht)
 

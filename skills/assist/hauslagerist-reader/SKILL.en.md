@@ -2,7 +2,7 @@
 name: hauslagerist-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Use when analyzing inventory sheets, pantry stocks, or exported storage lists (e.g. 'inspect inventory export', 'analyze stock levels', 'check pantry supplies', /hauslagerist-reader). Analyzes inventory spreadsheets, minimum thresholds, and stock exports vendor-neutrally. Do NOT use for computer disk storage cleanup (use utilities/speicherbereinigung)."

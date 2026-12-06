@@ -2,7 +2,7 @@
 name: hauslagerist-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Используйте для анализа инвентарных описей, складских запасов или выгрузок по имуществу (например, 'проанализировать выгрузку склада', 'проверить уровень запасов', 'анализ инвентарного списка', /hauslagerist-reader). Оценивает списки запасов и минимальные остатки независимо от складских программ. НЕ используйте для очистки жесткого диска компьютера (используйте utilities/speicherbereinigung)."

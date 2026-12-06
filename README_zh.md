@@ -1,4 +1,4 @@
-<img src="assets/banner_v2.svg" width="100%" alt="ellmos skills 横幅">
+<img src="assets/banner_v2.svg" width="100%" alt="open201miles skills 横幅">
 
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/Language-English-2563eb" alt="English"></a>
@@ -9,7 +9,9 @@
   <a href="README_zh.md"><img src="https://img.shields.io/badge/语言-简体中文-059669" alt="简体中文"></a>
 </p>
 
-# ellmos skills
+# open201miles skills
+
+> *曾用名：**ellmos skills**（`ellmos-skills`）— 属于 **open201miles**（`mile201`）生态系统。*
 
 **六种语言的文档** · [机器可读上下文](llms.txt) · **🗺️ [在线浏览 skill 库](https://ellmos-ai.github.io/skills.html)** — 在浏览器中阅读并复制每一个公开 skill
 
@@ -19,7 +21,7 @@
 [![许可证: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Skills: 120](https://img.shields.io/badge/Skills-120%20Tracked-brightgreen.svg)](SKILLS-MAP.md)
 [![Python: >=3.10 | 3.13](https://img.shields.io/badge/Python->=3.10%20|%203.13-3776AB.svg?logo=python&logoColor=white)](https://python.org)
-[![Organization: ellmos-ai](https://img.shields.io/badge/organization-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
+[![Organization: open201miles](https://img.shields.io/badge/organization-open201miles-blue.svg)](https://github.com/open201miles)
 [![Umbrella: open-bricks](https://img.shields.io/badge/umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![LLM Ready: llms.txt](https://img.shields.io/badge/LLM--Ready-llms.txt-purple.svg)](llms.txt)
 
@@ -33,7 +35,7 @@
 
 **快速链接：** [开始使用](#开始使用) · [精选-skills](#精选-skills) · [Skills](skills/) · [技能地图](SKILLS-MAP.md) · [规范](docs/CONVENTIONS.md) · [更新日志](CHANGELOG.md)
 
-本仓库是 ellmos 生态系统的可复用 skill 目录，包含独立流程、开发工作流、研究助手、治疗相关方法、基础设施手册和实用工具，采用兼容 Anthropic 的 `SKILL.md` 格式。每个 skill 在 YAML frontmatter 中声明来源、兼容性和依赖项。
+本仓库是 open201miles（原 ellmos）生态系统的可复用 skill 目录，包含独立流程、开发工作流、研究助手、治疗相关方法、基础设施手册和实用工具，采用兼容 Anthropic 的 `SKILL.md` 格式。每个 skill 在 YAML frontmatter 中声明来源、兼容性和依赖项。
 
 ## 系统架构
 
@@ -149,7 +151,7 @@ flowchart TD
 
 `build-your-users-mind` 和 `decision-avatar` 是公开用户模型核心；具名个人头像保持私有。Store 运营 workflow 仅供私用，不随仓库发布。`law-checker` 是公开法律指引模块，私有法律部门 workflow 同样不发布。
 
-公开目录只收录 Ellmos 自有 skills。第三方 skills 不会以 Ellmos 作者名重新发布。因此，`registry/components.json` 只是精简的公开索引；内部评估、隐私分类和完整 maintainer registry 保存在独立的 No-Push 仓库中。
+公开目录只收录 open201miles（原 Ellmos）自有 skills。第三方 skills 不会以 open201miles 作者名重新发布。因此，`registry/components.json` 只是精简的公开索引；内部评估、隐私分类和完整 maintainer registry 保存在独立的 No-Push 仓库中。
 
 ## 教育类 Skills
 
@@ -194,13 +196,13 @@ python testing/skill_tester.py batch --type static --ci
 | 项目 | 组织 | 作用 |
 |---|---|---|
 | [BACH](https://github.com/ellmos-ai/bach) | `ellmos-ai` | 完整的文本型 LLM 操作系统 |
-| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `ellmos-ai` | 统一的工具与配置文件网关 MCP 服务器 |
-| [system-explorer](https://github.com/open201miles/system-explorer) | `ellmos-ai` | 智能体集群组合与系统探索 |
-| [workflowhooker](https://github.com/open201miles/workflowhooker) | `ellmos-ai` | 事务性工作流钩子调度器 |
-| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | 离线优先的传输同步与快照保留 |
-| [MarbleRun](https://github.com/open201miles/marblerun) | `ellmos-ai` | 面向自主 LLM 智能体链的本地优先自动化框架 |
-| [gardener](https://github.com/open201miles/gardener) | `ellmos-ai` | 面向智能体系统的策展式跨来源记忆索引 |
-| [usmc](https://github.com/open201miles/usmc) | `ellmos-ai` | 本地 SQLite 记忆与跨智能体上下文共享 |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `open201miles` | 统一的工具与配置文件网关 MCP 服务器 |
+| [system-explorer](https://github.com/open201miles/system-explorer) | `open201miles` | 智能体集群组合与系统探索 |
+| [workflowhooker](https://github.com/open201miles/workflowhooker) | `open201miles` | 事务性工作流钩子调度器 |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `open201miles` | 离线优先的传输同步与快照保留 |
+| [MarbleRun](https://github.com/open201miles/marblerun) | `open201miles` | 面向自主 LLM 智能体链的本地优先自动化框架 |
+| [gardener](https://github.com/open201miles/gardener) | `open201miles` | 面向智能体系统的策展式跨来源记忆索引 |
+| [usmc](https://github.com/open201miles/usmc) | `open201miles` | 本地 SQLite 记忆与跨智能体上下文共享 |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | 桌面开发者工作站套件 |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | 多语言代码编辑器与沙盒环境 |
 

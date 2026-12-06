@@ -73,7 +73,7 @@ meaning or authority:
 | Stable recurring rules | emit a configuration proposal | file-collect-sort-action or equivalent |
 | Re-index clues | leave conspicuous CLUE markers in ordinary text | Gardener or another local indexer |
 
-Ellmos components are optional **grounding seeds**. Use their stronger gates when available and
+open201miles components (formerly Ellmos) are optional **grounding seeds**. Use their stronger gates when available and
 authorized. When absent, perform the same reasoning with this skill's heuristics and replacements.
 Never upload material externally merely because a local reader is unavailable.
 

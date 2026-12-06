@@ -2,7 +2,7 @@
 name: rpg
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Verwenden, wenn Rollenspiel-Kampagnen (Pen & Paper), Abenteuer, Nicht-Spieler-Charaktere (NPCs) oder Szenen vorbereitet und geleitet werden sollen (z. B. 'NPC generieren', 'RPG-Abenteuer planen', 'Rollenspielszene vorbereiten', /rpg). Unterstützt Spielleitung und Spielende systemneutral bei Abenteuern, Begegnungen und Weltenbau. NICHT verwenden für Brettspiel-Regelwerke oder Computerspiel-Code."

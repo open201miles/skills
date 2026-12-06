@@ -2,7 +2,7 @@
 name: agenda-setting
 version: 0.3.0
 type: skill
-author: ellmos-ai
+author: open201miles
 created: 2026-10-21
 updated: 2026-11-27
 description: "Use when setting or loading a shared time-limited agenda, agenda priorities, progress, or linked plans across sessions."
