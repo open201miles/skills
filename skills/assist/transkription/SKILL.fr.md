@@ -2,7 +2,7 @@
 name: transkription
 version: 0.1.1
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-22
 description: "Utiliser pour transcrire des fichiers audio ou vidéo locaux en texte hors ligne (ex. 'transcrire ce fichier audio', 'convertir une note vocale en texte', 'retranscrire un enregistrement', /transkription). Détecte automatiquement Whisper ou Vosk avec mode dry-run de repli. NE PAS utiliser pour télécharger des sous-titres YouTube en ligne (utiliser utilities/video-transcriber)."

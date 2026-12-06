@@ -2,7 +2,7 @@
 name: software-in-worten
 version: 1.0.0
 type: method
-author: ellmos (aus einem Entwurfsgespräch von Lukas Geiger, 2026-08-02)
+author: open201miles (aus einem Entwurfsgespräch von Lukas Geiger, 2026-08-02)
 created: 2026-08-02
 updated: 2026-08-23
 description: >

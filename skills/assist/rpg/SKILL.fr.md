@@ -2,7 +2,7 @@
 name: rpg
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Utiliser pour préparer et animer des campagnes de jeux de rôle sur table (JdR), aventures, personnages non-joueurs (PNJ) ou scènes (ex. 'générer un PNJ', 'préparer une session de JdR', 'créer une rencontre', /rpg). Accompagne meneurs et joueurs de façon neutre dans la création d'univers, d'arcs narratifs et d'intrigues. Ne PAS utiliser pour le code de jeux vidéo ou les règles de jeux de plateau."

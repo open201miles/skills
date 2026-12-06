@@ -1,4 +1,4 @@
-<img src="assets/banner_v2.svg" width="100%" alt="Баннер ellmos skills">
+<img src="assets/banner_v2.svg" width="100%" alt="Баннер open201miles skills">
 
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/Language-English-2563eb" alt="English"></a>
@@ -9,7 +9,9 @@
   <a href="README_zh.md"><img src="https://img.shields.io/badge/语言-简体中文-059669" alt="简体中文"></a>
 </p>
 
-# ellmos skills
+# open201miles skills
+
+> *Ранее известный как **ellmos skills** (`ellmos-skills`) — часть экосистемы **open201miles** (`mile201`).*
 
 **Документация на шести языках** · [Машиночитаемый контекст](llms.txt) · **🗺️ [Просмотреть библиотеку skills онлайн](https://ellmos-ai.github.io/skills.html)** — читайте и копируйте любой публичный skill прямо в браузере
 
@@ -19,7 +21,7 @@
 [![Лицензия: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Skills: 120](https://img.shields.io/badge/Skills-120%20Tracked-brightgreen.svg)](SKILLS-MAP.md)
 [![Python: >=3.10 | 3.13](https://img.shields.io/badge/Python->=3.10%20|%203.13-3776AB.svg?logo=python&logoColor=white)](https://python.org)
-[![Organization: ellmos-ai](https://img.shields.io/badge/organization-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
+[![Organization: open201miles](https://img.shields.io/badge/organization-open201miles-blue.svg)](https://github.com/open201miles)
 [![Umbrella: open-bricks](https://img.shields.io/badge/umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![LLM Ready: llms.txt](https://img.shields.io/badge/LLM--Ready-llms.txt-purple.svg)](llms.txt)
 
@@ -33,7 +35,7 @@
 
 **Быстрые ссылки:** [Начало](#начало) · [Избранные skills](#избранные-skills) · [Skills](skills/) · [Карта](SKILLS-MAP.md) · [Соглашения](docs/CONVENTIONS.md) · [Изменения](CHANGELOG.md)
 
-Это повторно используемый каталог skills экосистемы ellmos. Он включает автономные процессы, рабочие циклы разработки, научные помощники, терапевтические методы, инфраструктурные инструкции и утилиты в формате `SKILL.md`, совместимом с Anthropic. Метаданные о происхождении, совместимости и зависимостях находятся непосредственно в YAML frontmatter.
+Это повторно используемый каталог skills экосистемы open201miles (ранее ellmos). Он включает автономные процессы, рабочие циклы разработки, научные помощники, терапевтические методы, инфраструктурные инструкции и утилиты в формате `SKILL.md`, совместимом с Anthropic. Метаданные о происхождении, совместимости и зависимостях находятся непосредственно в YAML frontmatter.
 
 ## Архитектура
 
@@ -145,7 +147,7 @@ flowchart TD
 
 `build-your-users-mind` и `decision-avatar` — публичные ядра для моделей пользователя. Именные личные аватары приватны. Операционные Store-workflows являются только приватными и не распространяются. `law-checker` — публичный модуль правовой ориентации; частные workflows юридического отдела также не поставляются.
 
-Публичный каталог содержит только собственные skills Ellmos. Сторонние skills не публикуются под авторством Ellmos. Поэтому `registry/components.json` — лишь сокращённый публичный индекс; внутренние оценки, классификации приватности и полная maintainer-registry находятся в отдельном No-Push-репозитории.
+Публичный каталог содержит только собственные skills open201miles (ранее Ellmos). Сторонние skills не публикуются под авторством open201miles. Поэтому `registry/components.json` — лишь сокращённый публичный индекс; внутренние оценки, классификации приватности и полная maintainer-registry находятся в отдельном No-Push-репозитории.
 
 ## Образовательные skills
 
@@ -191,13 +193,13 @@ python testing/skill_tester.py batch --type static --ci
 | Проект | Организация | Роль |
 |---|---|---|
 | [BACH](https://github.com/ellmos-ai/bach) | `ellmos-ai` | Полная текстовая LLM OS |
-| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `ellmos-ai` | Единый MCP-шлюз инструментов и профилей |
-| [system-explorer](https://github.com/open201miles/system-explorer) | `ellmos-ai` | Композиция флота агентов и исследование системы |
-| [workflowhooker](https://github.com/open201miles/workflowhooker) | `ellmos-ai` | Транзакционный диспетчер хуков рабочих процессов |
-| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | Офлайн-синхронизация транзита и хранение снапшотов |
-| [MarbleRun](https://github.com/open201miles/marblerun) | `ellmos-ai` | Локальный фреймворк автоматизации для цепочек автономных LLM-агентов |
-| [gardener](https://github.com/open201miles/gardener) | `ellmos-ai` | Курируемый кросс-источниковый индекс памяти для агентных систем |
-| [usmc](https://github.com/open201miles/usmc) | `ellmos-ai` | Локальная память SQLite и обмен контекстом между агентами |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `open201miles` | Единый MCP-шлюз инструментов и профилей |
+| [system-explorer](https://github.com/open201miles/system-explorer) | `open201miles` | Композиция флота агентов и исследование системы |
+| [workflowhooker](https://github.com/open201miles/workflowhooker) | `open201miles` | Транзакционный диспетчер хуков рабочих процессов |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `open201miles` | Офлайн-синхронизация транзита и хранение снапшотов |
+| [MarbleRun](https://github.com/open201miles/marblerun) | `open201miles` | Локальный фреймворк автоматизации для цепочек автономных LLM-агентов |
+| [gardener](https://github.com/open201miles/gardener) | `open201miles` | Курируемый кросс-источниковый индекс памяти для агентных систем |
+| [usmc](https://github.com/open201miles/usmc) | `open201miles` | Локальная память SQLite и обмен контекстом между агентами |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | Набор для рабочей станции разработчика |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | Многоязычный редактор кода и песочница |
 

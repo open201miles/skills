@@ -2,7 +2,7 @@
 name: location-suche
 version: 1.0.1
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-07-23
 updated: 2026-11-22
 category: assist

@@ -2,7 +2,7 @@
 name: haushalt-manager
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Use when organizing household tasks, cleaning routines, appliance maintenance intervals, and chore schedules (e.g. 'create chore schedule', 'organize household routines', 'track maintenance intervals', /haushalt-manager). Plans household duties, recurring routines, and responsibilities app-agnostically. Do NOT use for office paperwork (use assist/buero) or stockroom inventory (use assist/hauslagerist-reader)."

@@ -2,7 +2,7 @@
 name: formbuilder-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Utiliser pour examiner des spécifications de formulaires, des schémas JSON ou des champs de saisie sous l'angle de la structure, de l'accessibilité et de la validation (ex. 'valider le schéma du formulaire', 'vérifier l'accessibilité du formulaire', 'analyser les champs de saisie', /formbuilder-reader). Évalue la cohérence des champs, la gestion des erreurs et la conformité WCAG. Ne PAS utiliser pour soumettre automatiquement des formulaires web (utiliser web/web-reading)."

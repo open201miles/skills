@@ -2,7 +2,7 @@
 name: notizblock
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Verwenden, wenn spontane Notizen, Gedanken, Mitschriften oder Textfetzen erfasst, geordnet und verdichtet werden sollen (z. B. 'Notiz erfassen', 'Notizen sortieren', 'Textnotizen zusammenfassen', /notizblock). Erfasst und strukturiert Freitext-Notizen flexibel ohne Bindung an bestimmte Notiz-Apps. NICHT verwenden für strukturierte Forschungs-Dossiers (dafür assist/dossier-briefing) oder IT-Vorfallsprotokolle (dafür infrastructure/incident-notes)."

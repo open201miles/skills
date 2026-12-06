@@ -1,6 +1,6 @@
 # Contributing to ellmos-skills / Mitwirken an ellmos-skills
 
-Welcome! We welcome contributions to `ellmos-skills` (`open201miles/skills` - Portable AI skill library for Claude Code, Codex, AGY, BACH, and local-first LLM agents from [ellmos-ai](https://github.com/ellmos-ai) under the [open-bricks](https://github.com/open-bricks) umbrella). To ensure deterministic agent tool executions, air-gapped process isolation, strict privacy boundary defense, and seamless cross-platform multi-host resilience, all contributions must adhere to the standards, quality gates, and operational invariants specified below.
+Welcome! We welcome contributions to `ellmos-skills` (`open201miles/skills` - Portable AI skill library for Claude Code, Codex, AGY, BACH, and local-first LLM agents from [open201miles](https://github.com/open201miles) (formerly ellmos-ai) under the [open-bricks](https://github.com/open-bricks) umbrella). To ensure deterministic agent tool executions, air-gapped process isolation, strict privacy boundary defense, and seamless cross-platform multi-host resilience, all contributions must adhere to the standards, quality gates, and operational invariants specified below.
 
 ---
 

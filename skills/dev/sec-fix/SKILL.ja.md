@@ -24,7 +24,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-fix - 最小限のセキュリティパッチ
 
-ellmos セキュリティファミリーの「fix」フェーズ。コントラクト：`sec-scan/references/contract.md`（ディレクトリ §1、ライフサイクル §2、ルール §6）。ここでは適用方法のみを記す。
+open201miles セキュリティファミリーの「fix」フェーズ。コントラクト：`sec-scan/references/contract.md`（ディレクトリ §1、ライフサイクル §2、ルール §6）。ここでは適用方法のみを記す。
 
 ## いつ使うか（と、いつ使わないか）
 

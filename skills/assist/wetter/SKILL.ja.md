@@ -2,7 +2,7 @@
 name: wetter
 version: 0.1.0
 type: expert
-author: ellmos
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "指定した都市や座標の現在の気象状況または3日間の天気予報を確認する場合に使用する（例：'〜の天気はどう？'、'明日の天気予報'、'今日の降水確率'、/wetter）。APIキー不要でwttr.inからリアルタイムの天候や予報を取得する。過去の気候研究データや天文学的な計算には使用しない。"

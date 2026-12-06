@@ -2,7 +2,7 @@
 name: medizin-daten
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "診療記録、血液検査値、診断結果、および検診予定を厳格にプライベートなローカルSQLiteに記録・管理する場合に使用する（例：'個人の医療記録を保存'、'検査値をローカルに記録'、'検診スケジュールを管理'、/medizin-daten）。クラウド送信を一切行わずに機微な医療情報をローカル管理する。自動臨床診断や救急トリアージには使用しない。"

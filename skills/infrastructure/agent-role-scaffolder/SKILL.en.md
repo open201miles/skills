@@ -5,7 +5,7 @@ type: skill
 author: Lukas Geiger + Claude
 created: 2026-08-25
 updated: 2026-11-27
-description: "Use this skill when a new role needs to be created (\"build a new agent role\", \"set up a subagent\", \"start a companion worker\") or an existing one needs to be checked against house conventions (\"is this agent set up correctly?\"). Builds and verifies new agent roles inside the ellmos ecosystem: native Claude Code subagents (durable role definitions) and Companion Workers (SendMessage-reused instances for a ticket/task series). Formalizes previously informal, hands-on knowledge from building agent roles (ati-agent, bueroassistent, versicherungs-agent, etc.) into a reusable scaffold-plus-verify workflow."
+description: "Use this skill when a new role needs to be created (\"build a new agent role\", \"set up a subagent\", \"start a companion worker\") or an existing one needs to be checked against house conventions (\"is this agent set up correctly?\"). Builds and verifies new agent roles inside the open201miles ecosystem (formerly ellmos): native Claude Code subagents (durable role definitions) and Companion Workers (SendMessage-reused instances for a ticket/task series). Formalizes previously informal, hands-on knowledge from building agent roles (ati-agent, bueroassistent, versicherungs-agent, etc.) into a reusable scaffold-plus-verify workflow."
 visibility: public
 language: en
 standalone: true
@@ -45,7 +45,7 @@ checklist and a PASS/PASS-WITH-WARNINGS/FAIL report format. What was adopted
 is the **shape** (scaffold question catalogue → build → verification
 checklist with a structured report), not the text and not the subject
 matter — that plugin builds raw Claude Agent SDK apps (Python/TypeScript),
-this skill builds **ellmos-own agent roles** (subagent definitions and
+this skill builds **open201miles-own agent roles** (subagent definitions and
 Companion Workers). The original is NOT installed; it sits read-only in the
 local marketplace cache and was only read (`.PLUGINS/CLAUDE.md` rule 5: ideas
 are free, wording is not). Register entry:
@@ -53,7 +53,7 @@ are free, wording is not). Register entry:
 
 ## Two build paths — both belong here
 
-New roles in the ellmos ecosystem come into being along two structurally
+New roles in the open201miles ecosystem (formerly ellmos) come into being along two structurally
 different paths that must not be conflated (analogous to the model plugin's
 TS/Python split — but here following the actual system boundary):
 

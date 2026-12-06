@@ -2,7 +2,7 @@
 name: tageszeitung
 version: 0.2.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-27
 description: "Use when assembling a customized daily newspaper or news briefing from RSS feeds and online sources (e.g. 'create daily newspaper', 'compile morning news', 'export news briefing PDF', /tageszeitung). Aggregates feeds into a local SQLite database and renders PDF editions via Edge Headless. Do NOT use for academic literature reviews (use research/research-agent)."

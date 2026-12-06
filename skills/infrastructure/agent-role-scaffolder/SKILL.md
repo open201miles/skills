@@ -5,7 +5,7 @@ type: skill
 author: Lukas Geiger + Claude
 created: 2026-08-25
 updated: 2026-11-27
-description: "Nutze diesen Skill, wenn eine neue Rolle entstehen soll (\"neue Agentenrolle bauen\", \"Subagent anlegen\", \"Companion-Worker starten\") oder eine bestehende gegen die Haus-Konventionen geprüft werden soll (\"ist dieser Agent richtig aufgesetzt?\"). Baut und prüft neue Agentenrollen im ellmos-Ökosystem: native Claude-Code- Subagenten (dauerhafte Rollendefinition) und Companion-Worker (SendMessage- wiederverwendete Instanz für eine Ticket-/Aufgabenserie). Formalisiert das bislang unformalisierte eigene Wissen aus dem laufenden Bau von Agentenrollen (ati-agent, bueroassistent, versicherungs-agent u. a.) zu einem wiederverwendbaren Scaffold-plus-Verify-Ablauf."
+description: "Nutze diesen Skill, wenn eine neue Rolle entstehen soll (\"neue Agentenrolle bauen\", \"Subagent anlegen\", \"Companion-Worker starten\") oder eine bestehende gegen die Haus-Konventionen geprüft werden soll (\"ist dieser Agent richtig aufgesetzt?\"). Baut und prüft neue Agentenrollen im open201miles-Ökosystem (ehemals ellmos): native Claude-Code- Subagenten (dauerhafte Rollendefinition) und Companion-Worker (SendMessage- wiederverwendete Instanz für eine Ticket-/Aufgabenserie). Formalisiert das bislang unformalisierte eigene Wissen aus dem laufenden Bau von Agentenrollen (ati-agent, bueroassistent, versicherungs-agent u. a.) zu einem wiederverwendbaren Scaffold-plus-Verify-Ablauf."
 visibility: public
 language: de
 standalone: true
@@ -46,7 +46,7 @@ PASS/PASS-WITH-WARNINGS/FAIL-Berichtsformat. Übernommen wurde die **Form**
 (Scaffold-Frage-Katalog → Aufbau → Verifikations-Checkliste mit
 strukturiertem Bericht), nicht der Text und nicht der Gegenstand — jenes
 Plugin baut rohe Claude-Agent-SDK-Apps (Python/TypeScript), dieser Skill
-baut **ellmos-eigene Agentenrollen** (Subagent-Definitionen und
+baut **open201miles-eigene Agentenrollen** (Subagent-Definitionen und
 Companion-Worker). Das Original ist NICHT installiert; es liegt read-only im
 lokalen Marketplace-Cache und wurde nur gelesen (`.PLUGINS/CLAUDE.md`
 Regel 5: Ideen frei, Formulierungen nicht). Register-Eintrag:

@@ -90,7 +90,7 @@ verbessern, aber weder Bedeutung noch Berechtigung verändern:
 | Wiederkehrende stabile Regeln | Konfiguration als Vorschlag ausgeben | file-collect-sort-action oder gleichwertige Automation |
 | Hinweise neu indizieren | auffällige CLUE-Marker im Text | Gardener oder anderer lokaler Indexer |
 
-Ellmos-Komponenten sind damit **Grounding Seeds**: Wenn ihre Fähigkeiten verfügbar und für den
+open201miles-Komponenten (ehemals Ellmos) sind damit **Grounding Seeds**: Wenn ihre Fähigkeiten verfügbar und für den
 Auftrag freigegeben sind, nutze ihre stärkeren Gates. Fehlen sie, führe denselben fachlichen Ablauf
 heuristisch und mit den Ersatzteilen dieses Skills aus. Keine externe Übertragung nur deshalb, weil
 ein lokaler Reader fehlt.

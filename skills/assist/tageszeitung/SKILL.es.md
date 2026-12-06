@@ -2,7 +2,7 @@
 name: tageszeitung
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "Usar cuando se genere un periódico diario personalizado o boletín de noticias a partir de fuentes RSS y webs (ej. 'crear periódico diario', 'compilar noticias matutinas', 'exportar boletín de noticias en PDF', /tageszeitung). Agrega canales RSS en una base de datos SQLite local y genera ediciones en PDF mediante Edge Headless. NO usar para revisiones de literatura científica (usar research/research-agent)."

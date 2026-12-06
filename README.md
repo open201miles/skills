@@ -1,4 +1,4 @@
-<img src="assets/banner.png" width="100%" alt="ellmos skills Banner">
+<img src="assets/banner.png" width="100%" alt="open201miles skills Banner">
 
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/Language-English-2563eb" alt="English"></a>
@@ -9,7 +9,9 @@
   <a href="README_zh.md"><img src="https://img.shields.io/badge/语言-简体中文-059669" alt="简体中文"></a>
 </p>
 
-# ellmos skills
+# open201miles skills
+
+> *Formerly known as **ellmos skills** (`ellmos-skills`) — part of the **open201miles** (`mile201`) ecosystem.*
 
 **Six-language documentation** · [Machine-readable context](llms.txt) · **🗺️ [Browse the skill library online](https://ellmos-ai.github.io/skills.html)** — read and copy every public skill in the browser
 
@@ -24,7 +26,7 @@
 [![Security: Local-First](https://img.shields.io/badge/Security-Local--First-blue.svg)](SECURITY.md)
 [![Security SLA: 48h](https://img.shields.io/badge/Security%20SLA-48h%20%2F%205d-orange.svg)](SECURITY.md)
 [![Third-Party: Audited](https://img.shields.io/badge/Third--Party-Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
-[![Organization: ellmos-ai](https://img.shields.io/badge/organization-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
+[![Organization: open201miles](https://img.shields.io/badge/organization-open201miles-blue.svg)](https://github.com/open201miles)
 [![Umbrella: open-bricks](https://img.shields.io/badge/umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![Public Skills: 142 Catalog](https://img.shields.io/badge/Public%20Skills-142%20Catalog-brightgreen.svg)](registry/components.json)
 [![Tracked: 380 Skills](https://img.shields.io/badge/Tracked-380%20Skills-4f46e5.svg)](SKILLS-MAP.md)
@@ -67,14 +69,14 @@
 
 ---
 
-This repository is the reusable skill catalog of the ellmos ecosystem. It contains standalone process skills, development workflows, research helpers, therapy-oriented methods, infrastructure playbooks, and utility tools in an Anthropic-compatible `SKILL.md` format. Each skill carries its own metadata directly in YAML frontmatter, so runtimes can inspect provenance, compatibility, and dependencies without a central registry.
+This repository is the reusable skill catalog of the open201miles ecosystem (formerly ellmos). It contains standalone process skills, development workflows, research helpers, therapy-oriented methods, infrastructure playbooks, and utility tools in an Anthropic-compatible `SKILL.md` format. Each skill carries its own metadata directly in YAML frontmatter, so runtimes can inspect provenance, compatibility, and dependencies without a central registry.
 
 <a id="sec-01"></a><a id="system-architecture"></a>
 ## 1. System Architecture & Quick Reference
 
 ```mermaid
 flowchart TD
-    Registry["Public Skill Registry (142 Catalog / 380 Tracked)"] --> Engine["ellmos Skill Runtime & Dispatcher"]
+    Registry["Public Skill Registry (142 Catalog / 380 Tracked)"] --> Engine["open201miles Skill Runtime & Dispatcher"]
     
     subgraph Catalog ["11 Public Domains"]
         Assist["assist (20)"]
@@ -120,7 +122,7 @@ flowchart TD
 sequenceDiagram
     autonumber
     actor Operator as "Agent / Developer"
-    participant Dispatcher as "ellmos Skill Engine"
+    participant Dispatcher as "open201miles Skill Engine"
     participant Registry as "Public Catalog"
     participant Gate as "Privacy and Integrity Gate"
     participant Runtime as "Target Agent (Claude, Codex, AGY, BACH)"
@@ -215,7 +217,7 @@ Chinese users can also search and install skills through [Skills宝](https://ski
 |            |                                                                                       |
 |            v (Task Intent / Query)                                                                 |
 |  +----------------------------------------------------------------------------------------------+  |
-|  | ellmos Skill Runtime & Dispatcher (Pure Python Stdlib)                                        |  |
+|  | open201miles Skill Runtime & Dispatcher (Pure Python Stdlib)                                        |  |
 |  |  * Category Resolver     * Frontmatter Validator    * Dependency & Provenance Introspector   |  |
 |  +----------------------------------------------------------------------------------------------+  |
 |            |                                            |                                          |
@@ -321,7 +323,7 @@ Some skills are especially useful as entry points because they coordinate other 
 | <img src="assets/icons/law-checker.svg" width="20" height="20" alt=""> [`law-checker`](skills/utilities/law-checker/SKILL.en.md) | Pointer skill to the standalone `ellmos-ai/law-checker` module: source-grounded AI first-look legal assessments for German law with a statute registry and a statute-embodiment agent -- AI orientation only, not a substitute for a lawyer. |
 | <img src="assets/icons/steuer-assistent.svg" width="20" height="20" alt=""> [`steuer-assistent`](skills/utilities/steuer-assistent/SKILL.en.md) | Pointer skill to the standalone `open201miles/steuer-assistent` module: an offline-first local worksheet for German employee income-related expenses (Werbungskosten) -- not tax advice, no tax-return filing. |
 | <img src="assets/icons/worksheet-generator.svg" width="20" height="20" alt=""> [`worksheet-generator`](skills/education/worksheet-generator/SKILL.en.md) | Pointer skill to the standalone `open201miles/worksheet-generator` module: generates individualized worksheets from a support goal, level, and age for educational/therapeutic professionals, with bring-your-own ICF references -- a material generator, not a therapy program. |
-| <img src="assets/icons/research-agent.svg" width="20" height="20" alt=""> [`research-agent`](skills/research/research-agent/SKILL.en.md) | Self-contained scientific literature workflow around PubMed and arXiv (pure Python stdlib) -- turns ad hoc paper hunting into a repeatable, source-backed research pass, fully portable without the ellmos ecosystem. |
+| <img src="assets/icons/research-agent.svg" width="20" height="20" alt=""> [`research-agent`](skills/research/research-agent/SKILL.en.md) | Self-contained scientific literature workflow around PubMed and arXiv (pure Python stdlib) -- turns ad hoc paper hunting into a repeatable, source-backed research pass, fully portable without the open201miles ecosystem. |
 | <img src="assets/icons/agent-config-sync.svg" width="20" height="20" alt=""> [`agent-config-sync`](skills/infrastructure/agent-config-sync/SKILL.en.md) | Discovers provider/app-class surfaces and plans user-selected MCP, skill and rule-file truth topologies. |
 | <img src="assets/icons/agents-bridge.svg" width="20" height="20" alt=""> [`agents-bridge`](skills/infrastructure/agents-bridge/SKILL.en.md) | Portable provider-neutral file bridge: captures explicit boot/truth graphs, separate memory silos, messaging, presence and locks, then previews, restores, verifies or rolls back a privacy-gated instance package. |
 | <img src="assets/icons/automation-self-care.svg" width="20" height="20" alt=""> [`automation-self-care`](skills/infrastructure/automation-self-care/SKILL.en.md) | Builds a provider-neutral maintenance core set for scheduled LLM tasks and desktop-app automations with native readback, rollback and cross-system coverage. |
@@ -374,8 +376,8 @@ private. Store-wave operator workflows are private-only and are not shipped.
 `law-checker` is the public legal orientation module; private legal-department
 workflows are not shipped.
 
-The public catalog contains only Ellmos-authored skills. Third-party skills are
-not republished under an Ellmos author name. The public
+The public catalog contains only open201miles-authored skills (formerly Ellmos). Third-party skills are
+not republished under an open201miles author name. The public
 [`registry/components.json`](registry/components.json) is therefore a minimal
 discovery index; internal ownership assessments, privacy classifications and
 the full maintainer registry remain in a separate No-Push repository. Its
@@ -477,6 +479,7 @@ as they become available (not run or commissioned by this project):
 
 Use this repository when searching for:
 
+- `open201miles skills`
 - `ellmos skills`
 - `open201miles/skills`
 - `agent skill library`
@@ -515,14 +518,14 @@ Every skill, utility script, and metadata manifest within `ellmos-skills` is gov
 | Project | Organization | Role |
 |---|---|---|
 | [BACH](https://github.com/ellmos-ai/bach) | `ellmos-ai` | Full text-based LLM operating system |
-| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `ellmos-ai` | Unified tool and profile gateway MCP server |
-| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | `ellmos-ai` | Git-fetch manifest lists this library as a `skill-pack` source |
-| [system-explorer](https://github.com/open201miles/system-explorer) | `ellmos-ai` | Agent fleet composition and system exploration |
-| [workflowhooker](https://github.com/open201miles/workflowhooker) | `ellmos-ai` | Transactional workflow hook dispatcher |
-| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | Offline-first transit sync and snapshot retention |
-| [MarbleRun](https://github.com/open201miles/marblerun) | `ellmos-ai` | Local-first automation framework for autonomous LLM agent chains |
-| [gardener](https://github.com/open201miles/gardener) | `ellmos-ai` | Curated cross-source memory index for agentic systems |
-| [usmc](https://github.com/open201miles/usmc) | `ellmos-ai` | Local SQLite memory and cross-agent context sharing |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `open201miles` | Unified tool and profile gateway MCP server |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | `open201miles` | Git-fetch manifest lists this library as a `skill-pack` source |
+| [system-explorer](https://github.com/open201miles/system-explorer) | `open201miles` | Agent fleet composition and system exploration |
+| [workflowhooker](https://github.com/open201miles/workflowhooker) | `open201miles` | Transactional workflow hook dispatcher |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `open201miles` | Offline-first transit sync and snapshot retention |
+| [MarbleRun](https://github.com/open201miles/marblerun) | `open201miles` | Local-first automation framework for autonomous LLM agent chains |
+| [gardener](https://github.com/open201miles/gardener) | `open201miles` | Curated cross-source memory index for agentic systems |
+| [usmc](https://github.com/open201miles/usmc) | `open201miles` | Local SQLite memory and cross-agent context sharing |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | Desktop developer workstation suite |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | Multi-language code editor and sandbox environment |
 

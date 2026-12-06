@@ -25,7 +25,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-validate
 
-Phase 3 of the ellmos security family. Contract: `sec-scan/references/contract.md` (lifecycle 2, severity 3, rules 6). Validator: `sec-scan/scripts/secfind.py`. Stance: **refute, do not confirm.** A candidate counts as `validated` only when the attempt to refute it fails.
+Phase 3 of the open201miles security family. Contract: `sec-scan/references/contract.md` (lifecycle 2, severity 3, rules 6). Validator: `sec-scan/scripts/secfind.py`. Stance: **refute, do not confirm.** A candidate counts as `validated` only when the attempt to refute it fails.
 
 ## Input and independence
 

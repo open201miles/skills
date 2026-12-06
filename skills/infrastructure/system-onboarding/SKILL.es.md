@@ -2,7 +2,7 @@
 name: system-onboarding
 version: 1.2.0
 type: skill
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-05-16
 updated: 2026-11-09
 description: "Usar al configurar un equipo de trabajo nuevo o recién reinstalado para entornos de agentes y desarrollo (ej. 'configurar nuevo equipo', 'onboarding de estación de trabajo', 'preparar entorno de agentes', /system-onboarding). Configura requisitos del sistema operativo, tiempos de ejecución, reglas compartidas y skills portátiles de forma segura. NO usar para integrar repositorios individuales de software (usar dev/project-onboarding)."

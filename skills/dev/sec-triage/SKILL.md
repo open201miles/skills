@@ -5,7 +5,7 @@ type: skill
 author: Lukas Geiger + Claude
 created: 2026-10-31
 updated: 2026-11-27
-description: "Nutzen bei 'Scan-Ergebnisse einordnen', 'Dependabot-Alerts priorisieren', 'Code-Scanning-Funde importieren', 'Backlog an Sicherheitsfunden sortieren'. Überführt vorhandene Funde (Scanner-Berichte, SARIF, GitHub Code Scanning, Dependabot, Tickets) in das findings.json-Format der ellmos-Security-Familie, entdoppelt sie per id, legt Severity und Priorität nach der Sicherheitsrichtlinie des Repos (SECURITY.md) fest und verknüpft Tickets. Nur statische Auswertung. Neue Schwachstellen suchen: sec-scan. Widerlegen oder nachstellen: sec-validate. Bericht: sec-report."
+description: "Nutzen bei 'Scan-Ergebnisse einordnen', 'Dependabot-Alerts priorisieren', 'Code-Scanning-Funde importieren', 'Backlog an Sicherheitsfunden sortieren'. Überführt vorhandene Funde (Scanner-Berichte, SARIF, GitHub Code Scanning, Dependabot, Tickets) in das findings.json-Format der open201miles-Security-Familie, entdoppelt sie per id, legt Severity und Priorität nach der Sicherheitsrichtlinie des Repos (SECURITY.md) fest und verknüpft Tickets. Nur statische Auswertung. Neue Schwachstellen suchen: sec-scan. Widerlegen oder nachstellen: sec-validate. Bericht: sec-report."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-triage
 
-Phase 4 der ellmos-Security-Familie. Vertrag: `sec-scan/references/contract.md` (Dateien 1, Lebenszyklus 2, Severity 3, id 4, Regeln 6). Validator: `sec-scan/scripts/secfind.py`. **Nur statische Evidenz:** keine Neuentdeckung (`sec-scan`), keine Laufzeitvalidierung (`sec-validate`).
+Phase 4 der open201miles-Security-Familie. Vertrag: `sec-scan/references/contract.md` (Dateien 1, Lebenszyklus 2, Severity 3, id 4, Regeln 6). Validator: `sec-scan/scripts/secfind.py`. **Nur statische Evidenz:** keine Neuentdeckung (`sec-scan`), keine Laufzeitvalidierung (`sec-validate`).
 
 ## Eingang
 

@@ -2,7 +2,7 @@
 name: transkription
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "ローカルの音声や動画ファイルを書き起こしてテキスト化する場合に使用する（例：'音声ファイルを文字起こし'、'音声をテキストに変換'、'ボイスメモを書き起こす'、/transkription）。WhisperまたはVoskをオフラインローカルエンジンとして使用し自動フォールバックを行う。YouTube等のオンライン字幕ダウンロード（utilities/video-transcriber）には使用しない。"

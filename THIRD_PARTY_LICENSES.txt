@@ -1,6 +1,6 @@
 # Third-Party Licenses & Software Inventory
 
-Project: ellmos-skills (open201miles/skills)
+Project: open201miles/skills (package: ellmos-skills, formerly ellmos)
 Audited: 2026-10-09 against Level 1 SBOM and runtime invariants.
 License: MIT License (see LICENSE and NOTICE)
 Contributing: CONTRIBUTING.md

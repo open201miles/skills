@@ -5,7 +5,7 @@ type: skill
 author: Lukas Geiger + Claude
 created: 2026-10-31
 updated: 2026-10-31
-description: "自分が所有するリポジトリに対して、プロバイダー中立のセキュリティスキャンを行う。脅威モデル、信頼境界ごとの分割、パッケージ単位の的を絞ったレビュー（インジェクション、認証・認可、シークレット、暗号、デシリアライズ、パス、SSRF、設定、脆弱な依存関係の利用）を行い、根拠付きの候補を findings.json に、正直なカバレッジを coverage.json に記録する。モードは standard と deep。「セキュリティスキャン」「このリポジトリの脆弱性を調べて」「セキュリティレビュー」「フルスキャン」「スキャナーの結果を ellmos 形式に取り込む」といった場面で使う。/claude-security と codex-security のアダプターを含む。変更・PR のみの場合は sec-diff-scan、候補の反証は sec-validate、外部レポートの取り込みは sec-triage、レポート作成は sec-report。"
+description: "自分が所有するリポジトリに対して、プロバイダー中立のセキュリティスキャンを行う。脅威モデル、信頼境界ごとの分割、パッケージ単位の的を絞ったレビュー（インジェクション、認証・認可、シークレット、暗号、デシリアライズ、パス、SSRF、設定、脆弱な依存関係の利用）を行い、根拠付きの候補を findings.json に、正直なカバレッジを coverage.json に記録する。モードは standard と deep。「セキュリティスキャン」「このリポジトリの脆弱性を調べて」「セキュリティレビュー」「フルスキャン」「スキャナーの結果を open201miles 形式に取り込む」といった場面で使う。/claude-security と codex-security のアダプターを含む。変更・PR のみの場合は sec-diff-scan、候補の反証は sec-validate、外部レポートの取り込みは sec-triage、レポート作成は sec-report。"
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-scan
 
-ellmos セキュリティファミリーの中核。共通コントラクト（フェーズ、ファイル、ライフサイクル、重大度、ルール、アダプター）は `references/contract.md` に、スキーマは `schemas/` に、バリデーターは `scripts/secfind.py` + `scripts/seclib.py`（標準ライブラリのみ）にある。このスキルはコントラクトを参照するだけで、内容は繰り返さない。隣接スキル：`sec-threat-model`、`sec-diff-scan`、`sec-validate`、`sec-triage`、`sec-report`。
+open201miles セキュリティファミリーの中核。共通コントラクト（フェーズ、ファイル、ライフサイクル、重大度、ルール、アダプター）は `references/contract.md` に、スキーマは `schemas/` に、バリデーターは `scripts/secfind.py` + `scripts/seclib.py`（標準ライブラリのみ）にある。このスキルはコントラクトを参照するだけで、内容は繰り返さない。隣接スキル：`sec-threat-model`、`sec-diff-scan`、`sec-validate`、`sec-triage`、`sec-report`。
 
 ## モード
 

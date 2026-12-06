@@ -2,7 +2,7 @@
 name: voice
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "音声録音、文字起こし、音声合成（TTS）を統合した対話型音声処理パイプラインを設計・構成する場合に使用する（例：'音声パイプラインを構築'、'TTS音声出力を設定'、'音声対話を設計'、/voice）。録音、書き起こし、音声合成のためのモジュール化されたオーディオツールを統括する。既存ファイルの単独文字起こし（assist/transkription）には使用しない。"

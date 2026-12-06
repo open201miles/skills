@@ -2,7 +2,7 @@
 name: priorities
 version: 0.1.0
 type: skill
-author: ellmos-ai
+author: open201miles
 created: 2026-10-21
 updated: 2026-10-21
 description: "Use when setting session priorities with /prios or weighting existing session goals."

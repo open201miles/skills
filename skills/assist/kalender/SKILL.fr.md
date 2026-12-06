@@ -2,7 +2,7 @@
 name: kalender
 version: 0.3.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-27
 description: "Utiliser pour gérer, refléter ou consulter des rendez-vous, des silos de calendrier séparés, des imports TerminPilot/ICS ou des feuilles et rapports graphiques (HTML/PDF/MD/TXT/ICS) (ex. 'ajouter un rendez-vous', 'agenda 2027 en PDF', /kalender). NE PAS utiliser pour la planification des jalons de projet logiciel (utiliser dev/dev-cycle)."

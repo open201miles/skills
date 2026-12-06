@@ -2,7 +2,7 @@
 name: kontaktbuch
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Verwenden, wenn Adress- und Kontaktdaten datensparsam erfasst, gepflegt oder auf Dubletten geprüft werden sollen (z. B. 'Kontakt speichern', 'Kontaktdaten aktualisieren', 'Adressbuch auf Dubletten prüfen', /kontaktbuch). Strukturiert Kontakteingaben sicher und bereinigt redundante Einträge lokal. NICHT verwenden für automatisiertes Social-Media-Outreach (dafür dev/community-outreach)."

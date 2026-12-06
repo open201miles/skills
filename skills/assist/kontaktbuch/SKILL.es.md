@@ -2,7 +2,7 @@
 name: kontaktbuch
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Usar cuando se gestione la libreta de direcciones, actualicen datos de contacto o eliminen duplicados con total privacidad (ej. 'guardar contacto', 'actualizar dirección', 'buscar contactos duplicados', /kontaktbuch). Organiza fichas de contactos y detecta duplicados localmente protegiendo los datos. NO usar para prospección masiva en redes sociales (usar dev/community-outreach)."

@@ -5,7 +5,7 @@ type: skill
 author: Lukas Geiger + Claude
 created: 2026-10-31
 updated: 2026-11-27
-description: "Use for 'security scan', 'check this repo for vulnerabilities', 'security review', 'full scan', 'import a scanner result into the ellmos format'. Provider-neutral security scan of an owned repository: threat model, split by trust boundary, targeted review per package (injection, authn/authz, secrets, crypto, deserialisation, paths, SSRF, configuration, vulnerable dependency use), candidates with evidence in findings.json and an honest coverage.json. Modes standard and deep. Includes the adapter for /claude-security and codex-security. Changes/PRs only: sec-diff-scan. Refuting candidates: sec-validate. Importing foreign reports: sec-triage. Report: sec-report."
+description: "Use for 'security scan', 'check this repo for vulnerabilities', 'security review', 'full scan', 'import a scanner result into the open201miles format'. Provider-neutral security scan of an owned repository: threat model, split by trust boundary, targeted review per package (injection, authn/authz, secrets, crypto, deserialisation, paths, SSRF, configuration, vulnerable dependency use), candidates with evidence in findings.json and an honest coverage.json. Modes standard and deep. Includes the adapter for /claude-security and codex-security. Changes/PRs only: sec-diff-scan. Refuting candidates: sec-validate. Importing foreign reports: sec-triage. Report: sec-report."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -25,7 +25,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-scan
 
-Core of the ellmos security family. The shared contract (phases, files, lifecycle, severity, rules, adapters) lives in `references/contract.md`, schemas in `schemas/`, the validator in `scripts/secfind.py` + `scripts/seclib.py` (standard library only). This skill cites the contract and does not repeat it. Neighbours: `sec-threat-model`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`.
+Core of the open201miles security family. The shared contract (phases, files, lifecycle, severity, rules, adapters) lives in `references/contract.md`, schemas in `schemas/`, the validator in `scripts/secfind.py` + `scripts/seclib.py` (standard library only). This skill cites the contract and does not repeat it. Neighbours: `sec-threat-model`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`.
 
 ## Modes
 

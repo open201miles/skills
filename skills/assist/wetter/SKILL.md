@@ -2,7 +2,7 @@
 name: wetter
 version: 0.1.1
 type: expert
-author: ellmos
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-22
 description: "Verwenden, wenn aktuelle Wetterberichte oder 3-Tage-Vorhersagen für einen Ort oder Koordinaten abgefragt werden sollen (z. B. 'wie wird das Wetter in...', 'Wettervorhersage für morgen', 'Regenrisiko heute', /wetter). Ruft Wetterdaten und Vorhersagen direkt über wttr.in ohne API-Key ab. NICHT verwenden für historische Klimaforschungsdaten oder astronomische Berechnungen."

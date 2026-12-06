@@ -2,7 +2,7 @@
 name: transkription
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "Use when transcribing local audio or video recordings into written text files (e.g. 'transcribe audio file', 'convert speech to text', 'transcribe voice memo', /transkription). Executes local speech recognition via Whisper or Vosk with graceful fallback. Do NOT use for downloading online YouTube subtitles (use utilities/video-transcriber)."

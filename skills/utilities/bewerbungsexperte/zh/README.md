@@ -2,7 +2,7 @@
 name: bewerbungsexperte
 version: 1.1.0
 type: expert
-author: BACH Team / ellmos (standalone port)
+author: BACH Team / open201miles (standalone port)
 created: 2026-01-25
 updated: 2026-06-22
 description: 整个求职申请流程的专业工具。分析职位招聘信息，优化个人资料（LinkedIn/简历），并生成定制的求职信。从 SQLite 数据库和文件夹结构生成 ASCII 格式的简历。cv_generator.py 已独立移植——无需 BACH 运行时。

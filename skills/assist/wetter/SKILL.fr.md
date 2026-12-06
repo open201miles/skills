@@ -2,7 +2,7 @@
 name: wetter
 version: 0.1.1
 type: expert
-author: ellmos
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-22
 description: "Utiliser pour consulter la météo actuelle ou les prévisions à 3 jours pour une ville ou des coordonnées (ex. 'quel temps fait-il à...', 'prévisions météo pour demain', 'risque de pluie aujourd'hui', /wetter). Récupère la météo en direct et les prévisions via wttr.in sans clé d'API. Ne PAS utiliser pour des données climatiques historiques ou des calculs astronomiques."

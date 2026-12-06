@@ -2,7 +2,7 @@
 name: mediabrain-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Usar cuando se analicen y cataloguen listas de medios, listas de lectura, películas pendientes o metadatos audiovisuales (ej. 'analizar colección multimedia', 'catalogar libros y películas', 'estructurar lista de visionado', /mediabrain-reader). Gestiona catálogos de medios y metadatos de forma agnóstica a apps comerciales. NO usar para extraer transcripciones de subtítulos de vídeo (usar utilities/video-transcriber)."

@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-threat-model
 
-ellmos セキュリティファミリー（`sec-threat-model`、`sec-scan`、`sec-diff-scan`、`sec-validate`、`sec-triage`、`sec-report`）のフェーズ 1。共通コントラクト：`sec-scan/references/contract.md`（第 1 節 スキャンディレクトリ、第 6 節 ルール）。ここでは繰り返さない。
+open201miles セキュリティファミリー（`sec-threat-model`、`sec-scan`、`sec-diff-scan`、`sec-validate`、`sec-triage`、`sec-report`）のフェーズ 1。共通コントラクト：`sec-scan/references/contract.md`（第 1 節 スキャンディレクトリ、第 6 節 ルール）。ここでは繰り返さない。
 
 ## ルール
 

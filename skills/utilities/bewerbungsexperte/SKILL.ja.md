@@ -2,7 +2,7 @@
 name: bewerbungsexperte
 version: 1.2.2
 type: expert
-author: BACH Team / ellmos (standalone port)
+author: BACH Team / open201miles (standalone port)
 created: 2026-01-25
 updated: 2026-11-22
 description: "就職・転職の応募をするときに使います。求人情報の分析、履歴書と要件の照合、履歴書や LinkedIn プロフィールの改善、カバーレターの作成（履歴書にブランクがある場合も）、職歴データ（SQLite データベース、勤務先・学位・資格のフォルダを内容の情報源として）からのテキスト形式履歴書の生成: '... に応募します'、'この求人に対して私の履歴書をチェックして'、'カバーレターを書いて'、'LinkedIn プロフィールが地味'、'Bewerbung'、'履歴書を生成して'、/bewerbungsexperte。ATS 対応のキーワードマッチング、企業チェック、履歴書の調整、個別のカバーレターを行い、スタンドアロンの cv_generator.py を実行します（BACH ランタイム不要）。次の用途には使わないでください: 2つの内定の比較検討（decide）、完成したカバーレターからの AI 的表現の除去（llm-text-hygiene）、テキスト抽出、OCR、ファイル名の変更や整理といった純粋な文書処理（応募書類であっても）。"

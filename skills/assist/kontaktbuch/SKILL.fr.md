@@ -2,7 +2,7 @@
 name: kontaktbuch
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Utiliser pour gérer son carnet d'adresses, mettre à jour des coordonnées ou dédoublonner des fiches de contact en préservant la vie privée (ex. 'enregistrer un contact', 'mettre à jour une adresse', 'trouver les doublons de contacts', /kontaktbuch). Structure les répertoires et fusionne les doublons localement en toute sécurité. Ne PAS utiliser pour la prospection sur les réseaux sociaux (utiliser dev/community-outreach)."

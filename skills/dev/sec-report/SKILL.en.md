@@ -25,7 +25,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-report
 
-Final phase of the ellmos security family. Contract: `sec-scan/references/contract.md` (files 1, severity 3, coverage 5, rules 6). The script imports `seclib` from the sibling folder `sec-scan/scripts` (in the repo `skills/dev/` and in a flat deployment `~/.claude/skills/`; both folders must sit side by side). Standard library only.
+Final phase of the open201miles security family. Contract: `sec-scan/references/contract.md` (files 1, severity 3, coverage 5, rules 6). The script imports `seclib` from the sibling folder `sec-scan/scripts` (in the repo `skills/dev/` and in a flat deployment `~/.claude/skills/`; both folders must sit side by side). Standard library only.
 
 ## Usage
 
