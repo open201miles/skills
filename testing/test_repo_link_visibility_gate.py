@@ -23,8 +23,8 @@ class ExtractLinksTests(unittest.TestCase):
         self.assertEqual({("ellmos-ai", "ellmos-core")}, gate.extract_github_repo_links(text))
 
     def test_extracts_link_with_trailing_path(self) -> None:
-        text = "CI: https://github.com/ellmos-ai/skills/actions/workflows/tests.yml"
-        self.assertEqual({("ellmos-ai", "skills")}, gate.extract_github_repo_links(text))
+        text = "CI: https://github.com/open201miles/skills/actions/workflows/tests.yml"
+        self.assertEqual({("open201miles", "skills")}, gate.extract_github_repo_links(text))
 
     def test_deduplicates_repeated_links(self) -> None:
         text = (
@@ -89,29 +89,29 @@ class CheckVisibilityTests(unittest.TestCase):
         self.assertIn("ellmos-ai/ellmos-core", cache)
 
     def test_cached_result_skips_prober(self) -> None:
-        cache = {"ellmos-ai/skills": {"visibility": "public", "checked_at": __import__("time").time()}}
+        cache = {"open201miles/skills": {"visibility": "public", "checked_at": __import__("time").time()}}
         calls: list[tuple[str, str]] = []
 
         def fake_prober(org: str, repo: str) -> str:
             calls.append((org, repo))
             return "private"  # would be wrong if actually called
 
-        result = gate.check_visibility("ellmos-ai", "skills", cache=cache, prober=fake_prober)
+        result = gate.check_visibility("open201miles", "skills", cache=cache, prober=fake_prober)
         self.assertEqual("public", result)
         self.assertEqual([], calls, "cached entry must skip the prober entirely")
 
     def test_stale_cache_entry_is_refreshed(self) -> None:
         stale_time = __import__("time").time() - gate._CACHE_TTL_SECONDS - 10
-        cache = {"ellmos-ai/skills": {"visibility": "public", "checked_at": stale_time}}
+        cache = {"open201miles/skills": {"visibility": "public", "checked_at": stale_time}}
         calls: list[tuple[str, str]] = []
 
         def fake_prober(org: str, repo: str) -> str:
             calls.append((org, repo))
             return "private"
 
-        result = gate.check_visibility("ellmos-ai", "skills", cache=cache, prober=fake_prober)
+        result = gate.check_visibility("open201miles", "skills", cache=cache, prober=fake_prober)
         self.assertEqual("private", result)
-        self.assertEqual([("ellmos-ai", "skills")], calls)
+        self.assertEqual([("open201miles", "skills")], calls)
 
     def test_unknown_result_is_never_cached(self) -> None:
         """Round-2 merge-reviewer finding: caching "unknown" would make a
