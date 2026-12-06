@@ -24,7 +24,7 @@ class ExtractLinksTests(unittest.TestCase):
 
     def test_extracts_link_with_trailing_path(self) -> None:
         text = "CI: https://github.com/open201miles/skills/actions/workflows/tests.yml"
-        self.assertEqual({("ellmos-ai", "skills")}, gate.extract_github_repo_links(text))
+        self.assertEqual({("open201miles", "skills")}, gate.extract_github_repo_links(text))
 
     def test_deduplicates_repeated_links(self) -> None:
         text = (
@@ -96,7 +96,7 @@ class CheckVisibilityTests(unittest.TestCase):
             calls.append((org, repo))
             return "private"  # would be wrong if actually called
 
-        result = gate.check_visibility("ellmos-ai", "skills", cache=cache, prober=fake_prober)
+        result = gate.check_visibility("open201miles", "skills", cache=cache, prober=fake_prober)
         self.assertEqual("public", result)
         self.assertEqual([], calls, "cached entry must skip the prober entirely")
 
@@ -109,9 +109,9 @@ class CheckVisibilityTests(unittest.TestCase):
             calls.append((org, repo))
             return "private"
 
-        result = gate.check_visibility("ellmos-ai", "skills", cache=cache, prober=fake_prober)
+        result = gate.check_visibility("open201miles", "skills", cache=cache, prober=fake_prober)
         self.assertEqual("private", result)
-        self.assertEqual([("ellmos-ai", "skills")], calls)
+        self.assertEqual([("open201miles", "skills")], calls)
 
     def test_unknown_result_is_never_cached(self) -> None:
         """Round-2 merge-reviewer finding: caching "unknown" would make a
