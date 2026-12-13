@@ -39,6 +39,8 @@ The repository hosts curated, externally authored skills redistributed under ver
 | Skill / Path | Upstream Repository | Upstream Author | License | Notice & Boundary |
 |:---|:---|:---|:---|:---|
 | `skills/third-party/grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT License | Core interrogation protocol (design-tree / frontier / rounds). Upstream `LICENSE` file preserved. |
+| `skills/third-party/taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx | MIT License | Anti-slop frontend skill (`design-taste-frontend`). Copy corresponds to upstream commit `3c7017d` (2026-05-26); local additions are the frontmatter and the banner. Upstream `LICENSE` file preserved. Newer upstream releases (2.5.x, head `952435f63ace`) bring scripts, a 37 MB asset library and a Stop hook and are deliberately not taken over. |
+| `skills/third-party/impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache License 2.0 | Frontend design skill, Claude Code package at commit `6a5c946804d4` (2026-12-12, skill version 4.13.8), **without** `scripts/` and without upstream project hooks. Frontmatter license field written as SPDX `Apache-2.0`; changes listed in the section "Local additions" of its `SKILL.md`. Upstream `LICENSE` and `NOTICE.md` preserved (the `ios` and `android` reference files are derived from MIT-licensed `ehmo/platform-design-skills`, named in `NOTICE.md`). |
 
 All third-party skill inclusions are validated against the strict Third-Party Gate (`testing/privacy_gate.py`), ensuring:
 - Upstream license file presence.
@@ -84,7 +86,7 @@ The following 10 invariants govern every skill, utility script, and metadata man
 
 - **Copyleft Percentage**: **0% Copyleft** (0 AGPL, 0 GPL, 0 LGPL).
 - **Runtime Dependencies**: **0 external dependencies** (100% Python Standard Library).
-- **Upstream Permissive Third-Party Code**: **100% MIT Licensed**.
+- **Upstream Permissive Third-Party Code**: **100% permissive (MIT; Apache-2.0 for `impeccable`)**.
 - **Development Tooling**: **100% Permissive Open-Source** (MIT / Apache-2.0).
 - **Audit Date**: 2026-09-20 (Pfad A Technical Hygiene Compliance Verification) | Re-Audited: 2026-09-24, 2026-09-29, 2026-10-01, 2026-10-03 & 2026-10-09 (Pfad A Technical Hygiene, Level 1 SBOM Companion, Contributing Guidelines & Notice Attribution).
 - **Formal Notice**: Root `NOTICE` file, `CONTRIBUTING.md` and plain-text companion `THIRD_PARTY_LICENSES.txt` actively maintained under MIT License.
@@ -93,7 +95,7 @@ The following 10 invariants govern every skill, utility script, and metadata man
 
 ## 6. Upstream License Text
 
-### MIT License (`ellmos-skills`, `pytest`, `ruff`, `setuptools`, `mattpocock/skills`)
+### MIT License (`ellmos-skills`, `pytest`, `ruff`, `setuptools`, `mattpocock/skills`, `Leonxlnx/taste-skill`)
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy

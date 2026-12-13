@@ -2,19 +2,19 @@
   "summary": {
     "generated_by": "build_public_registry.py",
     "schema_version": "public-catalog-v1",
-    "component_count": 169,
+    "component_count": 177,
     "categories": {
       "assist": 21,
       "dev": 40,
       "education": 5,
       "game-dev": 5,
       "infrastructure": 41,
-      "production": 1,
+      "production": 6,
       "research": 1,
       "therapy": 20,
-      "third-party": 2,
+      "third-party": 3,
       "utilities": 32,
-      "web": 1
+      "web": 3
     }
   },
   "components": [
@@ -5752,6 +5752,111 @@
       ]
     },
     {
+      "id": "skill:production:marketing-umbrella",
+      "name": "marketing-umbrella",
+      "type": "skill",
+      "category": "production",
+      "path": "skills/production/marketing-umbrella/SKILL.md",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "Verwenden, wenn bei Marketing, Launch, Store-Eintrag, Preis, SEO oder Nutzerstimmen unklar ist, welcher Skill passt, oder wenn deutsche Rechtsgrenzen berührt sind (z. B. 'Marketing für mein Produkt', 'welcher Marketing-Skill', 'darf ich diese Mail schicken', /marketing-umbrella). Routet zur Skill-Familie und nennt feste Rechtswarnungen mit Quelle. NICHT verwenden für Rechtsberatung.",
+      "languages": [
+        "de"
+      ],
+      "localizations": [
+        {
+          "language": "de",
+          "path": "skills/production/marketing-umbrella/SKILL.md",
+          "title": "Marketing — Umbrella",
+          "description": "Verwenden, wenn bei Marketing, Launch, Store-Eintrag, Preis, SEO oder Nutzerstimmen unklar ist, welcher Skill passt, oder wenn deutsche Rechtsgrenzen berührt sind (z. B. 'Marketing für mein Produkt', 'welcher Marketing-Skill', 'darf ich diese Mail schicken', /marketing-umbrella). Routet zur Skill-Familie und nennt feste Rechtswarnungen mit Quelle. NICHT verwenden für Rechtsberatung."
+        }
+      ]
+    },
+    {
+      "id": "skill:production:open-source-launch",
+      "name": "open-source-launch",
+      "type": "skill",
+      "category": "production",
+      "path": "skills/production/open-source-launch/SKILL.md",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "Verwenden, wenn ein Open-Source-Projekt oder Release bekannt gemacht werden soll (z. B. 'Launch planen', 'Show HN vorbereiten', 'in awesome-Listen eintragen', 'MCP-Server registrieren', /open-source-launch). Liefert Startplan, README-Kopf, Release Notes und eine Einreichungstabelle; der Mensch gibt jede Einreichung frei. NICHT verwenden für Reddit-Antworten (community-outreach) oder Spam.",
+      "languages": [
+        "de"
+      ],
+      "localizations": [
+        {
+          "language": "de",
+          "path": "skills/production/open-source-launch/SKILL.md",
+          "title": "Open-Source-Launch",
+          "description": "Verwenden, wenn ein Open-Source-Projekt oder Release bekannt gemacht werden soll (z. B. 'Launch planen', 'Show HN vorbereiten', 'in awesome-Listen eintragen', 'MCP-Server registrieren', /open-source-launch). Liefert Startplan, README-Kopf, Release Notes und eine Einreichungstabelle; der Mensch gibt jede Einreichung frei. NICHT verwenden für Reddit-Antworten (community-outreach) oder Spam."
+        }
+      ]
+    },
+    {
+      "id": "skill:production:pricing-and-packaging",
+      "name": "pricing-and-packaging",
+      "type": "skill",
+      "category": "production",
+      "path": "skills/production/pricing-and-packaging/SKILL.md",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "Verwenden, wenn Preis, Paketzuschnitt oder Testphase eines Produkts festgelegt werden sollen (z. B. 'was soll das kosten', 'Freemium oder Testphase', 'Preise im Store setzen', 'wann zur Bezahlung auffordern', /pricing-and-packaging). Prüft Preisangaben nach PAngV, Kleinunternehmerhinweis, Store-Preisstufen, Upgrade-Momente. NICHT verwenden für Steuer- oder Rechtsberatung.",
+      "languages": [
+        "de"
+      ],
+      "localizations": [
+        {
+          "language": "de",
+          "path": "skills/production/pricing-and-packaging/SKILL.md",
+          "title": "Preis und Paketzuschnitt",
+          "description": "Verwenden, wenn Preis, Paketzuschnitt oder Testphase eines Produkts festgelegt werden sollen (z. B. 'was soll das kosten', 'Freemium oder Testphase', 'Preise im Store setzen', 'wann zur Bezahlung auffordern', /pricing-and-packaging). Prüft Preisangaben nach PAngV, Kleinunternehmerhinweis, Store-Preisstufen, Upgrade-Momente. NICHT verwenden für Steuer- oder Rechtsberatung."
+        }
+      ]
+    },
+    {
+      "id": "skill:production:product-marketing-context",
+      "name": "product-marketing-context",
+      "type": "skill",
+      "category": "production",
+      "path": "skills/production/product-marketing-context/SKILL.md",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "Verwenden, bevor Marketing-Texte, Store-Einträge, Launch-Pläne oder SEO-Arbeit entstehen (z. B. 'wer ist die Zielgruppe', 'Positionierung festlegen', 'Produktkontext für Marketing', /product-marketing-context). Legt einmal pro Produkt eine knappe Kontextdatei an, die alle Marketing-Skills lesen. NICHT verwenden für fertige Texte (textproduction) oder Entscheidungen (decide).",
+      "languages": [
+        "de"
+      ],
+      "localizations": [
+        {
+          "language": "de",
+          "path": "skills/production/product-marketing-context/SKILL.md",
+          "title": "Produkt-Marketing-Kontext",
+          "description": "Verwenden, bevor Marketing-Texte, Store-Einträge, Launch-Pläne oder SEO-Arbeit entstehen (z. B. 'wer ist die Zielgruppe', 'Positionierung festlegen', 'Produktkontext für Marketing', /product-marketing-context). Legt einmal pro Produkt eine knappe Kontextdatei an, die alle Marketing-Skills lesen. NICHT verwenden für fertige Texte (textproduction) oder Entscheidungen (decide)."
+        }
+      ]
+    },
+    {
+      "id": "skill:production:store-listing-optimization",
+      "name": "store-listing-optimization",
+      "type": "skill",
+      "category": "production",
+      "path": "skills/production/store-listing-optimization/SKILL.md",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "Verwenden, wenn ein App-Store-Eintrag geschrieben oder verbessert werden soll (z. B. 'Store-Beschreibung schreiben', 'Suchbegriffe für den Microsoft Store', 'warum wird meine App nicht gefunden', /store-listing-optimization). Prüft Titel, Kurzbeschreibung, Suchbegriffe, Bilder und Trailer gegen belegte Feldgrenzen. NICHT verwenden für die Einreichung selbst oder Webseiten-SEO (seo-audit).",
+      "languages": [
+        "de"
+      ],
+      "localizations": [
+        {
+          "language": "de",
+          "path": "skills/production/store-listing-optimization/SKILL.md",
+          "title": "Store-Eintrag optimieren (Microsoft Store zuerst)",
+          "description": "Verwenden, wenn ein App-Store-Eintrag geschrieben oder verbessert werden soll (z. B. 'Store-Beschreibung schreiben', 'Suchbegriffe für den Microsoft Store', 'warum wird meine App nicht gefunden', /store-listing-optimization). Prüft Titel, Kurzbeschreibung, Suchbegriffe, Bilder und Trailer gegen belegte Feldgrenzen. NICHT verwenden für die Einreichung selbst oder Webseiten-SEO (seo-audit)."
+        }
+      ]
+    },
+    {
       "id": "expert:production:textproduction",
       "name": "textproduction",
       "type": "expert",
@@ -7112,6 +7217,23 @@
       "version": "0.0.0",
       "status": "active",
       "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, says \"grill me\" or \"grill-me\" (the former /grill-me command is now /grilling), or uses any other 'grill' trigger phrase -- including German ones such as \"grill mich\", \"grill mich zu diesem Plan\" or \"zerpflück meinen Plan im Grill-Modus\". Also use when a planning session ends and the user asks whether anything is still open.",
+      "languages": [
+        "en"
+      ],
+      "localizations": []
+    },
+    {
+      "id": "skill:third-party:impeccable",
+      "name": "impeccable",
+      "type": "skill",
+      "category": "third-party",
+      "path": "skills/third-party/impeccable/SKILL.md",
+      "third_party": true,
+      "upstream": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "version": "4.13.8",
+      "status": "active",
+      "description": "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
       "languages": [
         "en"
       ],
@@ -8700,6 +8822,48 @@
           "path": "skills/utilities/video-transcriber/SKILL.fr.md",
           "title": "Video-Transkriber — Transcripteur vidéo",
           "description": "Utilisez cette compétence lorsque des transcriptions, sous-titres ou métadonnées de vidéos en ligne doivent être téléchargés (par ex. 'transcrire vidéo YouTube', 'télécharger sous-titres', /video-transcriber). Extrait sous-titres manuels et automatiques en Markdown, JSON ou texte ; ne PAS utiliser pour la transcription audio locale via Whisper (assist/transkription)."
+        }
+      ]
+    },
+    {
+      "id": "skill:web:recent-voices-research",
+      "name": "recent-voices-research",
+      "type": "skill",
+      "category": "web",
+      "path": "skills/web/recent-voices-research/SKILL.md",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "Verwenden, wenn man wissen will, was Nutzer in den letzten Wochen zu einem Thema, Produkt oder Werkzeug sagen (z. B. 'was sagen Leute gerade über X', 'Nutzerstimmen der letzten 30 Tage', 'Stimmung zu Y', /recent-voices-research). Sammelt belegte Stimmen aus freien, offiziellen Schnittstellen und gewichtet nach Reaktionen. NICHT verwenden für Literaturrecherche (deep-research) oder Antworten in Threads (community-outreach).",
+      "languages": [
+        "de"
+      ],
+      "localizations": [
+        {
+          "language": "de",
+          "path": "skills/web/recent-voices-research/SKILL.md",
+          "title": "Aktuelle Nutzerstimmen",
+          "description": "Verwenden, wenn man wissen will, was Nutzer in den letzten Wochen zu einem Thema, Produkt oder Werkzeug sagen (z. B. 'was sagen Leute gerade über X', 'Nutzerstimmen der letzten 30 Tage', 'Stimmung zu Y', /recent-voices-research). Sammelt belegte Stimmen aus freien, offiziellen Schnittstellen und gewichtet nach Reaktionen. NICHT verwenden für Literaturrecherche (deep-research) oder Antworten in Threads (community-outreach)."
+        }
+      ]
+    },
+    {
+      "id": "skill:web:seo-audit",
+      "name": "seo-audit",
+      "type": "skill",
+      "category": "web",
+      "path": "skills/web/seo-audit/SKILL.md",
+      "version": "0.1.0",
+      "status": "active",
+      "description": "Verwenden, wenn eine Webseite auf Auffindbarkeit geprüft werden soll (z. B. 'SEO-Audit', 'warum finde ich meine Seite nicht', 'sind wir für KI-Antworten zitierfähig', 'brauche ich llms.txt', /seo-audit). Prüft Technik, Seitentexte, strukturierte Daten (JSON-LD) und KI-Zitierfähigkeit ohne Bezahl-APIs und liefert eine To-do-Liste nach Wirkung. NICHT verwenden für Store-Einträge (store-listing-optimization).",
+      "languages": [
+        "de"
+      ],
+      "localizations": [
+        {
+          "language": "de",
+          "path": "skills/web/seo-audit/SKILL.md",
+          "title": "SEO-Audit (schlank, ohne Bezahl-Dienste)",
+          "description": "Verwenden, wenn eine Webseite auf Auffindbarkeit geprüft werden soll (z. B. 'SEO-Audit', 'warum finde ich meine Seite nicht', 'sind wir für KI-Antworten zitierfähig', 'brauche ich llms.txt', /seo-audit). Prüft Technik, Seitentexte, strukturierte Daten (JSON-LD) und KI-Zitierfähigkeit ohne Bezahl-APIs und liefert eine To-do-Liste nach Wirkung. NICHT verwenden für Store-Einträge (store-listing-optimization)."
         }
       ]
     },

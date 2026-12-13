@@ -4,3 +4,4 @@ Copyright (c) 2026 Lukas Geiger
 This product is developed as part of the open201miles (formerly ellmos-ai) AI infrastructure organization under the open-bricks umbrella.
 Portable AI skill library for Claude Code, Codex, AGY/Gemini, BACH, and local-first LLM agents, maintained by Lukas Geiger and open201miles contributors.
 Third-party dependency licenses and transparency inventory are documented in THIRD_PARTY_LICENSES.md and plain-text companion THIRD_PARTY_LICENSES.txt.
+skills/third-party/impeccable (Apache-2.0, pbakaus/impeccable) carries its own LICENSE and upstream NOTICE.md, which must stay with any redistribution of that folder.
