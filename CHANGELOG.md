@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] - 2026-12-13
+
+- **Marketing family:** new skills `product-marketing-context`, `store-listing-optimization` (Microsoft Store field limits with Microsoft Learn sources), `open-source-launch`, `pricing-and-packaging` (PAngV, UStG section 19) and `marketing-umbrella` (router with fixed German legal warnings: UWG sections 7 and 5a, TDDDG section 25, DDG section 5, KI-VO Art. 50, each with its source) under `skills/production/`, plus `seo-audit` and `recent-voices-research` under `skills/web/`. The large third-party collections (`marketingskills`, `claude-seo`, `instagram-skills`) are deliberately not deployed; they stay as local reading material outside this repository.
+- **`skills/third-party/impeccable`** (Apache-2.0, `pbakaus/impeccable` at `6a5c946804d4`): Claude Code package without `scripts/` and without upstream hooks; `LICENSE` and upstream `NOTICE.md` preserved, changes listed in its `SKILL.md`.
+- **`skills/third-party/taste-skill`:** compared with upstream `952435f63ace` (2.5.1). The copy matches upstream commit `3c7017d` (2026-05-26) apart from frontmatter and banner; the 2.5 line (scripts, 37 MB assets with mixed photo licenses, Stop hook running node) is not taken over. Origin commit recorded in `THIRD_PARTY_LICENSES.*`.
+- Docs: `THIRD_PARTY_LICENSES.md/.txt`, `NOTICE` and `README.md` list `taste-skill` and `impeccable`.
+
 ## [Unreleased] - 2026-11-29
 
 - Packaging: `pip install .[dev]` works again (SPDX `license = "MIT"`, `setuptools>=77.0.0`, `packages = []`, new `dev` extra with pytest, jsonschema and ruff).
