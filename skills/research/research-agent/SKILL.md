@@ -1,10 +1,10 @@
 ---
 name: research-agent
-version: 0.2.1
+version: 0.3.0
 type: tool
 author: BACH Team
 created: 2026-02-21
-updated: 2026-11-22
+updated: 2026-12-13
 description: "Verwenden, wenn wissenschaftliche Forschungsprojekte strukturiert durchgeführt, Quellen erhoben oder Claims validiert werden sollen (z. B. 'Forschungsstand erheben', 'Paper recherchieren', 'Quellen und Claims prüfen', /research-agent). Führt eine projektzentrierte Forschungspipeline mit Live-Gates, PDF-Evidenz, Claim-Grenzen und Publikationskontrollen aus. NICHT verwenden für formlose Websuchen ohne wissenschaftlichen Evidenzanspruch."
 standalone: true
 anthropic_compatible: true
@@ -92,6 +92,18 @@ Die folgenden Python-Module nutzen ausschließlich die Standardbibliothek
 (`urllib`, `xml`, `json`). Sie unterstützen Suche und Review, ersetzen aber
 keine der obigen Autoritäts- oder Evidenzprüfungen.
 
+## Mathematische Primärquellen
+
+Bei mathematischen, theoretisch-informatischen und mathematisch-physikalischen Fragen zusätzlich zur Fachliteratur **alle drei Quellen live durchsuchen**. Suche mit Satznamen, Objekt, fehlender Abschätzung und englischen Synonymen.
+
+1. **OpenAI** · [Manuskripte und Abstracts](https://github.com/openai/math/blob/main/CONTENTS.md), [Korrekturen und Rückzüge](https://github.com/openai/math/blob/main/history.md) und zugehörige `lean/docs/<Familie>.md` samt Comparator-Aussage prüfen. [Forschungsseite](https://openai.com/research/) und [weitere Repos](https://github.com/orgs/openai/repositories) nach eigenständigen Beweisen durchsuchen.
+2. **Anthropic** · [Formal Math](https://github.com/anthropics/formal-math), [Research](https://www.anthropic.com/research) und [weitere Repos](https://github.com/orgs/anthropics/repositories) prüfen. Von dort auch verlinkte Autorenarchive, Preprints und externe Prüfprotokolle verfolgen. In jedem Teilprojekt die Fassungen von `Challenge.lean`, `Solution.lean` und `comparator.json` vergleichen.
+3. **Google DeepMind** · [PaperLib](https://github.com/google-deepmind/formal-papers) nach Definitionen und Lemmas durchsuchen. Originaltitel oder arXiv-ID im passenden `formal-papers-<Jahr oder Zeitraum>` unter `arxiv/` oder `other/` suchen. Originalversion, Abweichungen im README und `formalization.yaml` einschließlich `status.axioms` und `sorry_count` vergleichen. `@[megatheorem]` markiert eine angenommene Aussage. Ihre Verwendung für den konkreten Satz separat über `#print axioms` klären. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) dient dem Vergleich von Problemformulierungen. PaperLib baut auf der Community-Mathlib auf.
+
+Je Quelle Datum, Suchbegriff, Fundort mit Version oder Commit, genaue Aussage, Voraussetzungen, Prüfstand und Konsequenz für die offene Frage festhalten. „Kein passender Treffer“ und „Zugriff fehlgeschlagen“ unterscheiden. Eine Ankündigung, ein Manuskript, ein formalisiertes Statement, ein geprüfter Beweis und ein unabhängiger Nachvollzug sind getrennte Befunde. Bei gleichem Argument Fassungen zusammenführen. Offene Hypothesen, Platzhalter und Zirkelschlüsse ausdrücklich dokumentieren.
+
+Die CLI erkennt viele deutsche und englische Mathematikbegriffe. Mit `--math` lässt sich der Schritt immer einschalten. Erst `--execute` ruft die Kataloge ab. Die lokale Suche wertet Titel und Familien, Projektaussagen und PaperLib-Modulpfade aus. Prüfe Treffer anschließend am Original und ergänze die Suche in den Jahresarchiven und eigenständigen Repos. Die Kandidaten bleiben bis zur Prüfung offen.
+
 ## Architecture
 
 ```
@@ -100,9 +112,10 @@ ResearchAgent (Orchestrator)
     base.py         Article/SearchResult dataclasses, Source ABC
     pubmed.py       NCBI E-utilities (esearch + efetch)
     arxiv.py        arXiv Atom API
+    math_releases.py  OpenAI Math, Anthropic Formal Math, PaperLib
   workflows/        Research workflows
     quick_search.py Quick search across multiple sources
-    literature_review.py  4-phase literature review
+    literature_review.py  literature review + optional mathematics step
 ```
 
 ## Usage as Python Library
@@ -127,9 +140,9 @@ agent.save_result(result, "research_ml.md", fmt="markdown")
 ## Usage as CLI
 
 ```bash
-cd scripts
-python -m ResearchAgent search "quantum computing" --max 20
-python -m ResearchAgent review "CRISPR gene editing" --years 5
+python -m scripts search "quantum computing" --max-results 20
+python -m scripts review "CRISPR gene editing" --years 5
+python -m scripts review "Riemann Hypothesis" --math --execute
 ```
 
 ## Data Sources
@@ -172,6 +185,9 @@ agent = ResearchAgent(use_bach=True)  # Optional BACH integration
 ```
 
 ## Änderungsprotokoll
+
+### 0.3.0 (2026-12-13)
+- Mathematische Katalogsuche mit getrennter Quellenprüfung ergänzt.
 
 ### 0.2.1 (2026-11-22)
 - Sprachhinweis korrigiert

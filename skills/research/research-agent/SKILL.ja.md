@@ -1,10 +1,10 @@
 ---
 name: research-agent
-version: 0.1.0
+version: 0.3.0
 type: tool
 author: BACH Team
 created: 2026-02-21
-updated: 2026-11-09
+updated: 2026-12-13
 description: "学術研究プロジェクトの実施・検証、文献調査、または科学的主張の確認を行う場合に使用する（例：'先行研究調査'、'文献レビューを実施'、'引用と主張を検証'、/research-agent）。ライブゲート、PDF根拠、主張境界、出版管理を備えたプロジェクト優先の研究パイプラインを実行する。根拠基準のない非公式なWeb検索には使用しない。"
 standalone: true
 anthropic_compatible: true
@@ -30,6 +30,16 @@ provenance: {'origin': 'bach', 'origin_path': 'MODULAR_AGENTS/ResearchAgent', 'o
 科学文献検索のためのモジュール式研究パイプライン。
 Python 標準ライブラリ（urllib, xml, json）のみを使用。
 
+## 数学の一次資料
+
+数学、理論計算機科学、数理物理の調査では、下記の三つの資料と関連リポジトリを検索する。撤回、訂正、Lean の命題と仮定、年別アーカイブ、原論文を照合する。アクセス失敗、該当なし、検証済みの証明を区別し、検索語、日時、版、適用範囲を記録する。
+
+- [OpenAI Math](https://github.com/openai/math/blob/main/CONTENTS.md) · [history.md](https://github.com/openai/math/blob/main/history.md) · [Research](https://openai.com/research/)
+- [Anthropic Formal Math](https://github.com/anthropics/formal-math) · [Research](https://www.anthropic.com/research) · `Challenge.lean` / `Solution.lean` / `comparator.json`
+- [Google DeepMind PaperLib](https://github.com/google-deepmind/formal-papers) · `formal-papers-<year>` · `formalization.yaml` · `status.axioms` · `sorry_count` · `@[megatheorem]` · `#print axioms` · [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures)
+
+英語の検索語と `--math` を使用する。索引は `--execute` 指定時のみ取得する。該当する論文名、プロジェクト、モジュールは個別に検証する。
+
 ## アーキテクチャ
 
 ```
@@ -38,9 +48,10 @@ ResearchAgent (Orchestrator)
     base.py         Article/SearchResult dataclasses, Source ABC
     pubmed.py       NCBI E-utilities (esearch + efetch)
     arxiv.py        arXiv Atom API
+    math_releases.py  OpenAI Math, Anthropic Formal Math, PaperLib
   workflows/        Research workflows
     quick_search.py Quick search across multiple sources
-    literature_review.py  4-phase literature review
+    literature_review.py  literature review + optional mathematics step
 ```
 
 ## Python ライブラリとしての使用
@@ -65,9 +76,9 @@ agent.save_result(result, "research_ml.md", fmt="markdown")
 ## CLI としての使用
 
 ```bash
-cd scripts
-python -m ResearchAgent search "quantum computing" --max 20
-python -m ResearchAgent review "CRISPR gene editing" --years 5
+python -m scripts search "quantum computing" --max-results 20
+python -m scripts review "CRISPR gene editing" --years 5
+python -m scripts review "Riemann Hypothesis" --math --execute
 ```
 
 ## データソース
@@ -110,6 +121,9 @@ agent = ResearchAgent(use_bach=True)  # Optional BACH integration
 ```
 
 ## 変更履歴
+
+### 0.3.0 (2026-12-13)
+- 数学の三つのカタログを検索対象に追加。
 
 ### 0.1.0 (2026-03-12)
 - MODULAR_AGENTS/ResearchAgent からスキルライブラリへの移行

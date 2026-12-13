@@ -5790,7 +5790,7 @@
       "type": "tool",
       "category": "research",
       "path": "skills/research/research-agent/SKILL.md",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "status": "active",
       "description": "Verwenden, wenn wissenschaftliche Forschungsprojekte strukturiert durchgeführt, Quellen erhoben oder Claims validiert werden sollen (z. B. 'Forschungsstand erheben', 'Paper recherchieren', 'Quellen und Claims prüfen', /research-agent). Führt eine projektzentrierte Forschungspipeline mit Live-Gates, PDF-Evidenz, Claim-Grenzen und Publikationskontrollen aus. NICHT verwenden für formlose Websuchen ohne wissenschaftlichen Evidenzanspruch.",
       "languages": [

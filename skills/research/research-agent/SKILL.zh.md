@@ -1,10 +1,10 @@
 ---
 name: research-agent
-version: 0.1.0
+version: 0.3.0
 type: tool
 author: BACH Team
 created: 2026-02-21
-updated: 2026-11-09
+updated: 2026-12-13
 description: "当开展或验证学术研究项目、检索文献或核实科学论断时使用（例如 '调研研究现状'、'进行文献综述'、'核实引用与论据'、/research-agent）。编排具有实时关卡、PDF 证据、论点边界和出版控制的以项目为先的研究流程。切勿用于无严谨证据要求的非正式网络搜索。"
 standalone: true
 anthropic_compatible: true
@@ -30,6 +30,16 @@ provenance: {'origin': 'bach', 'origin_path': 'MODULAR_AGENTS/ResearchAgent', 'o
 用于科学文献检索的模块化研究流水线。
 完全仅使用 Python 标准库（urllib、xml、json）。
 
+## 数学一手资料
+
+数学、理论计算机科学和数学物理研究须检索以下三个来源及相关仓库。核对撤稿、更正、Lean 命题及假设、年度归档和论文原文。区分访问失败、无匹配结果和已验证的证明。记录检索词、日期、版本和适用范围。
+
+- [OpenAI Math](https://github.com/openai/math/blob/main/CONTENTS.md) · [history.md](https://github.com/openai/math/blob/main/history.md) · [Research](https://openai.com/research/)
+- [Anthropic Formal Math](https://github.com/anthropics/formal-math) · [Research](https://www.anthropic.com/research) · `Challenge.lean` / `Solution.lean` / `comparator.json`
+- [Google DeepMind PaperLib](https://github.com/google-deepmind/formal-papers) · `formal-papers-<year>` · `formalization.yaml` · `status.axioms` · `sorry_count` · `@[megatheorem]` · `#print axioms` · [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures)
+
+请配合英文关键词使用 `--math`。只有 `--execute` 会下载索引。匹配的标题、项目和模块仍需逐项核实。
+
 ## 架构
 
 ```
@@ -38,9 +48,10 @@ ResearchAgent (Orchestrator)
     base.py         Article/SearchResult dataclasses, Source ABC
     pubmed.py       NCBI E-utilities (esearch + efetch)
     arxiv.py        arXiv Atom API
+    math_releases.py  OpenAI Math, Anthropic Formal Math, PaperLib
   workflows/        Research workflows
     quick_search.py Quick search across multiple sources
-    literature_review.py  4-phase literature review
+    literature_review.py  literature review + optional mathematics step
 ```
 
 ## 作为 Python 库使用
@@ -65,9 +76,9 @@ agent.save_result(result, "research_ml.md", fmt="markdown")
 ## 作为 CLI 使用
 
 ```bash
-cd scripts
-python -m ResearchAgent search "quantum computing" --max 20
-python -m ResearchAgent review "CRISPR gene editing" --years 5
+python -m scripts search "quantum computing" --max-results 20
+python -m scripts review "CRISPR gene editing" --years 5
+python -m scripts review "Riemann Hypothesis" --math --execute
 ```
 
 ## 数据源
@@ -110,6 +121,9 @@ agent = ResearchAgent(use_bach=True)  # Optional BACH integration
 ```
 
 ## 变更日志
+
+### 0.3.0 (2026-12-13)
+- 新增三个数学目录的检索步骤。
 
 ### 0.1.0 (2026-03-12)
 - 从 MODULAR_AGENTS/ResearchAgent 迁移至技能库

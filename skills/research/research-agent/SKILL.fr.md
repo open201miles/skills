@@ -1,10 +1,10 @@
 ---
 name: research-agent
-version: 0.2.1
+version: 0.3.0
 type: tool
 author: BACH Team
 created: 2026-02-21
-updated: 2026-11-22
+updated: 2026-12-13
 description: "À utiliser lorsque des projets de recherche scientifique doivent être menés de façon structurée, des sources recueillies ou des affirmations validées (ex. 'établir l'état de l'art', 'rechercher des articles', 'vérifier sources et affirmations', /research-agent). Exécute un pipeline de recherche centré projet avec portes en direct, preuves PDF, limites d'affirmation et contrôles de publication. Ne PAS utiliser pour de simples recherches web informelles sans exigence de preuve scientifique."
 standalone: true
 anthropic_compatible: true
@@ -88,6 +88,16 @@ Les modules Python suivants utilisent exclusivement la bibliothèque standard
 (`urllib`, `xml`, `json`). Ils assistent la recherche et la revue, mais ne remplacent
 aucun des contrôles d'autorité ou de preuve ci-dessus.
 
+## Sources mathématiques
+
+En mathématiques, en informatique théorique et en physique mathématique, interroger les trois sources ci-dessous et les dépôts associés. Contrôler les retraits, les errata, les énoncés Lean, les hypothèses, les archives annuelles et les versions originales. Distinguer une recherche impossible, un résultat vide et une preuve vérifiée. Consigner la requête, la date, la révision et la portée de chaque résultat.
+
+- [OpenAI Math](https://github.com/openai/math/blob/main/CONTENTS.md) · [history.md](https://github.com/openai/math/blob/main/history.md) · [Research](https://openai.com/research/)
+- [Anthropic Formal Math](https://github.com/anthropics/formal-math) · [Research](https://www.anthropic.com/research) · `Challenge.lean` / `Solution.lean` / `comparator.json`
+- [Google DeepMind PaperLib](https://github.com/google-deepmind/formal-papers) · `formal-papers-<year>` · `formalization.yaml` · `status.axioms` · `sorry_count` · `@[megatheorem]` · `#print axioms` · [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures)
+
+Utiliser `--math` avec des termes anglais. Seul `--execute` télécharge les index. Les correspondances de titres, de projets et de modules restent à vérifier.
+
 ## Architecture
 
 ```
@@ -96,9 +106,10 @@ ResearchAgent (Orchestrateur)
     base.py         Dataclasses Article/SearchResult, Source ABC
     pubmed.py       NCBI E-utilities (esearch + efetch)
     arxiv.py        API Atom d'arXiv
+    math_releases.py  OpenAI Math, Anthropic Formal Math, PaperLib
   workflows/        Workflows de recherche
     quick_search.py Recherche rapide multi-sources
-    literature_review.py  Revue de littérature en 4 phases
+    literature_review.py  Revue de littérature et étape mathématique facultative
 ```
 
 ## Utilisation comme bibliothèque Python
@@ -123,9 +134,9 @@ agent.save_result(result, "research_ml.md", fmt="markdown")
 ## Utilisation en CLI
 
 ```bash
-cd scripts
-python -m ResearchAgent search "quantum computing" --max 20
-python -m ResearchAgent review "CRISPR gene editing" --years 5
+python -m scripts search "quantum computing" --max-results 20
+python -m scripts review "CRISPR gene editing" --years 5
+python -m scripts review "Riemann Hypothesis" --math --execute
 ```
 
 ## Sources de données
@@ -168,6 +179,9 @@ agent = ResearchAgent(use_bach=True)  # Intégration BACH optionnelle
 ```
 
 ## Journal des modifications
+
+### 0.3.0 (2026-12-13)
+- Ajout de la recherche dans trois catalogues mathématiques.
 
 ### 0.2.1 (2026-11-22)
 - Mention linguistique corrigée.

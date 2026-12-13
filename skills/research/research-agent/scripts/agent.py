@@ -128,6 +128,7 @@ class ResearchAgent:
         years: int = 5,
         execute: bool = False,
         additional_queries: Optional[List[str]] = None,
+        math: Optional[bool] = None,
     ) -> ReviewPlan:
         """
         Erstellt einen Literatur-Review-Plan.
@@ -136,13 +137,14 @@ class ResearchAgent:
             topic: Forschungsthema
             years: Zeitraum in Jahren (Default: 5)
             execute: Plan direkt ausfuehren? (Default: False)
-            additional_queries: Zusaetzliche Suchbegriffe
+            additional_queries: Zusätzliche Suchbegriffe
+            math: Mathematische Primärquellen einbeziehen (None für automatische Wahl)
 
         Returns:
             ReviewPlan (mit oder ohne Suchergebnisse)
         """
         workflow = LiteratureReview(self._sources)
-        plan = workflow.create_plan(topic, years)
+        plan = workflow.create_plan(topic, years, math=math)
 
         if execute:
             plan = workflow.execute_plan(
@@ -287,6 +289,8 @@ def main():
     sp_review = sub.add_parser("review", help="Literatur-Review")
     sp_review.add_argument("topic", help="Forschungsthema")
     sp_review.add_argument("-y", "--years", type=int, default=5)
+    sp_review.add_argument("--math", action="store_true", default=None,
+                           help="Auch OpenAI Math, Anthropic Formal Math und PaperLib durchsuchen")
     sp_review.add_argument("--execute", action="store_true", help="Plan ausfuehren")
     sp_review.add_argument("--save", action="store_true", help="Ergebnis speichern")
 
@@ -305,7 +309,7 @@ def main():
 
     elif args.command == "review":
         plan = agent.create_review_plan(
-            args.topic, years=args.years, execute=args.execute
+            args.topic, years=args.years, execute=args.execute, math=args.math
         )
         print(plan.to_markdown())
         if args.save:

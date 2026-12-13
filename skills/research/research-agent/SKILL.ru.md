@@ -1,10 +1,10 @@
 ---
 name: research-agent
-version: 0.1.0
+version: 0.3.0
 type: tool
 author: BACH Team
 created: 2026-02-21
-updated: 2026-11-09
+updated: 2026-12-13
 description: "Используйте, когда нужно провести или проверить академическое исследование, собрать литературу или подтвердить научные утверждения (например, 'исследовать состояние области', 'литературный обзор', 'проверить цитаты и утверждения', /research-agent). Управляет исследовательским пайплайном с живыми контрольными точками, доказательствами из PDF и контролем публикаций. НЕ используйте для неформального поиска без стандартов доказательности."
 standalone: true
 anthropic_compatible: true
@@ -30,6 +30,16 @@ provenance: {'origin': 'bach', 'origin_path': 'MODULAR_AGENTS/ResearchAgent', 'o
 Модульный исследовательский пайплайн для поиска научной литературы.
 Использует исключительно стандартную библиотеку Python (urllib, xml, json).
 
+## Первоисточники по математике
+
+В математике, теоретической информатике и математической физике проверьте все три источника и связанные репозитории. Сопоставьте отзывы работ, исправления, формулировки и предпосылки Lean, годовые архивы и оригиналы статей. Различайте сбой доступа, отсутствие результатов и проверенное доказательство. Запишите запрос, дату, версию и границы применимости.
+
+- [OpenAI Math](https://github.com/openai/math/blob/main/CONTENTS.md) · [history.md](https://github.com/openai/math/blob/main/history.md) · [Research](https://openai.com/research/)
+- [Anthropic Formal Math](https://github.com/anthropics/formal-math) · [Research](https://www.anthropic.com/research) · `Challenge.lean` / `Solution.lean` / `comparator.json`
+- [Google DeepMind PaperLib](https://github.com/google-deepmind/formal-papers) · `formal-papers-<year>` · `formalization.yaml` · `status.axioms` · `sorry_count` · `@[megatheorem]` · `#print axioms` · [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures)
+
+Используйте `--math` с английскими ключевыми словами. Индексы загружаются только при `--execute`. Отдельно проверяйте найденные статьи, проекты и модули.
+
 ## Архитектура
 
 ```
@@ -38,9 +48,10 @@ ResearchAgent (Orchestrator)
     base.py         Article/SearchResult dataclasses, Source ABC
     pubmed.py       NCBI E-utilities (esearch + efetch)
     arxiv.py        arXiv Atom API
+    math_releases.py  OpenAI Math, Anthropic Formal Math, PaperLib
   workflows/        Research workflows
     quick_search.py Quick search across multiple sources
-    literature_review.py  4-phase literature review
+    literature_review.py  literature review + optional mathematics step
 ```
 
 ## Использование в качестве библиотеки Python
@@ -65,9 +76,9 @@ agent.save_result(result, "research_ml.md", fmt="markdown")
 ## Использование в качестве CLI
 
 ```bash
-cd scripts
-python -m ResearchAgent search "quantum computing" --max 20
-python -m ResearchAgent review "CRISPR gene editing" --years 5
+python -m scripts search "quantum computing" --max-results 20
+python -m scripts review "CRISPR gene editing" --years 5
+python -m scripts review "Riemann Hypothesis" --math --execute
 ```
 
 ## Источники данных
@@ -110,6 +121,9 @@ agent = ResearchAgent(use_bach=True)  # Optional BACH integration
 ```
 
 ## Журнал изменений
+
+### 0.3.0 (2026-12-13)
+- Добавлен поиск по трём математическим каталогам.
 
 ### 0.1.0 (2026-03-12)
 - Миграция из MODULAR_AGENTS/ResearchAgent в библиотеку навыков

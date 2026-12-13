@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
+from ..sources import math_releases
 from ..sources.base import Article, SearchResult, Source
 
 
@@ -21,6 +22,7 @@ class ReviewStep:
     description: str
     status: str = "pending"  # pending, running, done, skipped
     results: Optional[SearchResult] = None
+    catalogues: Optional[List[Dict[str, Any]]] = None
 
     def to_dict(self) -> Dict[str, Any]:
         d: Dict[str, Any] = {
@@ -30,6 +32,8 @@ class ReviewStep:
         }
         if self.results:
             d["results"] = self.results.to_dict()
+        if self.catalogues is not None:
+            d["catalogues"] = self.catalogues
         return d
 
 
@@ -93,6 +97,8 @@ class ReviewPlan:
             icon = status_icon.get(step.status, "[ ]")
             lines.append(f"## {i}. {step.phase} {icon}")
             lines.append(f"{step.description}")
+            if step.catalogues:
+                lines.extend(math_releases.as_markdown(step.catalogues))
             if step.results:
                 lines.append(f"\nTreffer: {step.results.total_count} "
                              f"(angezeigt: {len(step.results.articles)})")
@@ -129,13 +135,14 @@ class LiteratureReview:
     def __init__(self, sources: List[Source]):
         self._sources = sources
 
-    def create_plan(self, topic: str, years: int = 5) -> ReviewPlan:
+    def create_plan(self, topic: str, years: int = 5, math: Optional[bool] = None) -> ReviewPlan:
         """
         Erstellt einen Review-Plan (ohne Ausfuehrung).
 
         Args:
             topic: Forschungsthema
             years: Zeitraum in Jahren
+            math: Mathematische Kataloge einbeziehen (automatisch bei None)
         """
         source_names = ", ".join(s.name for s in self._sources)
 
@@ -157,6 +164,9 @@ class LiteratureReview:
                 description="Ergebnisse zusammenfassen, Gaps identifizieren",
             ),
         ]
+
+        if math is True or (math is None and math_releases.is_math(topic)):
+            steps.insert(2, ReviewStep(math_releases.PHASE, math_releases.CHECK, catalogues=[]))
 
         return ReviewPlan(
             topic=topic,
@@ -241,13 +251,18 @@ class LiteratureReview:
             )
             step.status = "done"
 
-        # Phase 3+4: Screening und Synthese sind manuelle Schritte
+        # Separate candidate lists. A matching title is not a screened paper.
         for step in plan.steps[2:]:
             step.status = "pending"
-            step.description += " (manueller Schritt)"
+            if step.catalogues is not None:
+                step.catalogues = math_releases.search_catalogues(
+                    [plan.topic] + list(additional_queries or []), max_results_per_source)
+            elif not step.description.endswith(" (manueller Schritt)"):
+                step.description += " (manueller Schritt)"
 
-        plan.status = "completed" if not any(
-            s.results and s.results.errors for s in plan.steps[:2]
-        ) else "in_progress"
+        # A catalogue search always requires a manual version and axiom check.
+        if not any(s.catalogues is not None or (s.results and s.results.errors)
+                   for s in plan.steps):
+            plan.status = "completed"
 
         return plan
