@@ -31,7 +31,7 @@ The repository redistributes curated, externally authored skills under permissiv
 |---|---|---|---|---|
 | skills/third-party/grilling | mattpocock/skills | Matt Pocock | MIT | Core interrogation protocol. Upstream LICENSE preserved. |
 | skills/third-party/taste-skill | Leonxlnx/taste-skill | Leonxlnx | MIT | Anti-slop frontend skill; copy matches upstream commit 3c7017d (2026-05-26). Upstream LICENSE preserved. |
-| skills/third-party/impeccable | pbakaus/impeccable | Paul Bakaus | Apache-2.0 | Frontend design skill at commit 6a5c946804d4 (2026-12-12), without scripts/ and hooks. Upstream LICENSE and NOTICE.md preserved; changes listed in its SKILL.md. |
+| skills/third-party/impeccable | pbakaus/impeccable | Paul Bakaus | Apache-2.0 | Frontend design skill at commit 6a5c946804d4 (2026-12-13), without scripts/ and hooks. Upstream LICENSE and NOTICE.md preserved; changes listed in its SKILL.md. |
 
 ## Direct Build and Development Dependencies
 
