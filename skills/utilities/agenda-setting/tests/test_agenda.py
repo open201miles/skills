@@ -1,9 +1,11 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 BASE = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(BASE))
@@ -474,6 +476,174 @@ class AgendaTests(unittest.TestCase):
         r_html = self._raw_cli("summary", "--format", "html")
         self.assertEqual(r_html.returncode, 0, r_html.stderr)
         self.assertIn('class="board"', r_html.stdout)
+
+    def _write_mirror_cfg(self, extra_target=None, **top_overrides):
+        target = {
+            "name": "remote-viewer",
+            "enabled": True,
+            "transport": "ssh",
+            "host": "user@192.0.2.10",
+            "remote_path": "~/.agenda/agenda.json",
+            "port": 2222,
+            "identity_file": "~/.ssh/id_test",
+            "connect_timeout": 5,
+            "mode": "0600",
+        }
+        if extra_target:
+            target.update(extra_target)
+        cfg = {
+            "schema": "agent-agenda-mirror.v1",
+            "enabled": True,
+            "auto_on_write": True,
+            "targets": [target],
+        }
+        cfg.update(top_overrides)
+        cfg_path = self.root / "mirror.json"
+        cfg_path.parent.mkdir(parents=True, exist_ok=True)
+        cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+        return cfg_path
+
+    def test_mirror_unconfigured_noop_and_missing_cli_error(self):
+        self.active()
+        res = a.mirror_agenda(self.root, warn_only=True)
+        self.assertFalse(res["configured"])
+        self.assertTrue(res["ok"])
+        r_cli = self._raw_cli("mirror")
+        self.assertEqual(r_cli.returncode, 2)
+        self.assertIn("error", json.loads(r_cli.stdout))
+
+    def test_mirror_ssh_scp_atomic_chmod_and_category_filter(self):
+        self.active()
+        self.cli("add", "Privater Termin", if_revision=3, category="gesundheit")
+        self.cli("add", "Projektarbeit", if_revision=4, category="technik")
+        self._write_mirror_cfg(extra_target={"exclude_categories": ["gesundheit"]})
+
+        calls = []
+        captured_payloads = []
+
+        def fake_run(cmd, **kwargs):
+            calls.append((cmd, kwargs))
+            if cmd[0] == "scp":
+                src = Path(cmd[-2])
+                captured_payloads.append(json.loads(src.read_text(encoding="utf-8")))
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        res = a.mirror_agenda(self.root, warn_only=False, runner=fake_run)
+        self.assertTrue(res["configured"])
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["revision"], 5)
+        self.assertEqual(len(calls), 3)
+
+        # 1. mkdir + chmod 700 on remote_dir
+        cmd_dir, kw_dir = calls[0]
+        self.assertEqual(cmd_dir[0], "ssh")
+        self.assertIn("-p", cmd_dir)
+        self.assertIn("2222", cmd_dir)
+        self.assertIn("user@192.0.2.10", cmd_dir)
+        self.assertIn('mkdir -p "$HOME"/.agenda && chmod 700 "$HOME"/.agenda', cmd_dir[-1])
+        self.assertEqual(kw_dir["timeout"], 15)
+
+        # 2. scp to hidden temp file inside ~/.agenda
+        cmd_scp, _ = calls[1]
+        self.assertEqual(cmd_scp[0], "scp")
+        self.assertIn("-P", cmd_scp)
+        self.assertIn("2222", cmd_scp)
+        self.assertTrue(cmd_scp[-1].startswith("user@192.0.2.10:~/.agenda/.agenda.json.tmp."))
+
+        # 3. chmod 600 + atomic mv -f
+        cmd_mv, _ = calls[2]
+        self.assertEqual(cmd_mv[0], "ssh")
+        self.assertIn("chmod 600", cmd_mv[-1])
+        self.assertIn('mv -f "$HOME"/.agenda/.agenda.json.tmp.', cmd_mv[-1])
+        self.assertTrue(cmd_mv[-1].endswith('"$HOME"/.agenda/agenda.json'))
+
+        # Category filter only affected mirrored copy; local authoritative state keeps all items.
+        self.assertEqual(len(captured_payloads), 1)
+        mirrored_cats = {i.get("category") for i in captured_payloads[0]["items"]}
+        self.assertNotIn("gesundheit", mirrored_cats)
+        self.assertIn("technik", mirrored_cats)
+        self.assertEqual(len(a.read(self.root)["items"]), 4)
+        self.assertEqual(res["targets"][0]["items_count"], 3)
+        self.assertEqual(res["targets"][0]["mode"], "0600")
+
+    def test_mirror_auto_on_write_and_fail_soft_when_offline(self):
+        self.active()
+        self._write_mirror_cfg()
+
+        def offline_run(cmd, **kwargs):
+            if cmd[0] == "ssh":
+                raise subprocess.TimeoutExpired(cmd, timeout=15)
+            return subprocess.CompletedProcess(cmd, 255, stdout="", stderr="Connection timed out")
+
+        with mock.patch("agenda.subprocess.run", side_effect=offline_run):
+            updated = a.mutate(
+                self.root,
+                3,
+                lambda d: d["items"].append(
+                    {"id": "A3", "text": "Offline-Test", "weight": 60, "status": "pending", "plans": []}
+                ),
+            )
+        # Local authority write succeeded despite offline mirror target.
+        self.assertEqual(updated["revision"], 4)
+        self.assertEqual(len(updated["items"]), 3)
+        self.assertFalse((self.root / "agenda.lock").exists())
+        self.assertIn("mirror", updated)
+        self.assertFalse(updated["mirror"]["ok"])
+        self.assertTrue(updated["mirror"]["warnings"])
+        # Private item text must never leak into mirror warnings.
+        self.assertNotIn("Offline-Test", json.dumps(updated["mirror"]))
+
+        # When auto_on_write is false, mutate does not invoke subprocess.run.
+        self._write_mirror_cfg(auto_on_write=False)
+        with mock.patch("agenda.subprocess.run", side_effect=AssertionError("must not run")) as mocked:
+            updated2 = a.mutate(self.root, 4, lambda d: d.update(name="Neue Agenda"))
+        self.assertEqual(mocked.call_count, 0)
+        self.assertNotIn("mirror", updated2)
+
+    def test_mirror_cli_strict_vs_fail_soft_and_scp_cleanup(self):
+        self.active()
+        self._write_mirror_cfg()
+        seen_cmds = []
+
+        def fail_mv_run(cmd, **kwargs):
+            seen_cmds.append(cmd)
+            if cmd[0] == "ssh" and "mv -f" in cmd[-1]:
+                return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="permission denied")
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        res = a.mirror_agenda(self.root, warn_only=False, runner=fail_mv_run)
+        self.assertFalse(res["ok"])
+        self.assertIn("ssh chmod/mv failed", res["warnings"][0])
+        self.assertTrue(any(c[0] == "ssh" and "rm -f" in c[-1] for c in seen_cmds))
+
+        # Validation rejects option injection / path traversal.
+        self._write_mirror_cfg(extra_target={"host": "-oProxyCommand=evil"})
+        with self.assertRaises(ValueError):
+            a.mirror_agenda(self.root, warn_only=False)
+        self._write_mirror_cfg(extra_target={"remote_path": "~/.agenda/../etc/passwd"})
+        with self.assertRaises(ValueError):
+            a.mirror_agenda(self.root, warn_only=False)
+
+        # CLI --strict exits 2 when target unreachable (using empty PATH to simulate missing ssh deterministically).
+        self._write_mirror_cfg(extra_target={"host": "user@192.0.2.10", "connect_timeout": 1})
+        env = dict(os.environ, PATH="")
+        r_soft = subprocess.run(
+            [sys.executable, str(BASE / "agenda.py"), "mirror", "--root", str(self.root)],
+            capture_output=True,
+            encoding="utf-8",
+            env=env,
+        )
+        self.assertEqual(r_soft.returncode, 0, r_soft.stderr)
+        self.assertFalse(json.loads(r_soft.stdout)["ok"])
+        self.assertIn("WARNUNG", r_soft.stderr)
+
+        r_strict = subprocess.run(
+            [sys.executable, str(BASE / "agenda.py"), "mirror", "--root", str(self.root), "--strict"],
+            capture_output=True,
+            encoding="utf-8",
+            env=env,
+        )
+        self.assertEqual(r_strict.returncode, 2)
 
 
 if __name__ == "__main__":

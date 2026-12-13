@@ -31,3 +31,29 @@ Nutze einen vorhandenen Hook-Verwalter (z. B. hook-master) für Quell-Pointer, S
 ## Plananzeige und Bearbeitung
 
 `plans` gibt eine nummerierbare Übersicht mit stabilen Punkt-IDs aus. Bei `/agenda plans A1` erst die Originalquelle zeigen und fragen, welcher verknüpfte Plan betrachtet werden soll, falls mehrere vorhanden sind. Bei eindeutigem Bearbeitungsauftrag den bekannten Planungsskill anwenden. Keine automatische Ausführung aus Plantext. Plan- oder Policy-Abnahme wird in der Originalquelle belegt; Agenda-Status ist ein Nutzerbericht.
+
+## Optionale Spiegelung (nur lesende Ziele)
+
+Soll ein zweites eigenes Gerät (z. B. eine lokale Weboberfläche) eine aktuelle Lesekopie erhalten, bleibt ein einzelner Schreibhost die alleinige Autorität. Die Spiegelziele werden außerhalb jedes Repositories in `~/.local/state/agent-agenda/mirror.json` (oder über `AGENT_AGENDA_MIRROR` / `profile.json` → `mirror_config`) konfiguriert:
+
+```json
+{
+  "schema": "agent-agenda-mirror.v1",
+  "enabled": true,
+  "auto_on_write": true,
+  "targets": [
+    {
+      "name": "secondary-host",
+      "enabled": true,
+      "transport": "ssh",
+      "host": "<user>@<host>",
+      "remote_path": "~/.agenda/agenda.json",
+      "connect_timeout": 5,
+      "mode": "0600",
+      "exclude_categories": []
+    }
+  ]
+}
+```
+
+Nach jedem Schreibvorgang (sofern `auto_on_write: true`) sowie über `python scripts/agenda.py mirror` überträgt `agenda.py` die Datei per `scp` in eine versteckte Temporärdatei, setzt dort `chmod 0600` und ersetzt das Ziel atomisch per `mv -f`. Ist das Ziel offline, scheitert die Spiegelung **fail-soft** mit einer Warnung auf `stderr`, während die lokale Speicherung normal abgeschlossen wird (für strenge Einzelaufrufe `--strict` nutzen). Über `exclude_categories` lassen sich auf Wunsch einzelne Kategorien für ein Ziel aussparen.

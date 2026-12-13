@@ -50,6 +50,7 @@ Jede Änderung benötigt die zuletzt gelesene `--if-revision N` (erstmals 0). Be
 | `/agenda prios A1=100; A2=60` | `prios 'A1=100; A2=60'`: gemeinsame Gewichte 1–100 setzen |
 | `/agenda prios` | Gemeinsame Gewichte anzeigen |
 | `/agenda plans [A1]` | `plans [A1]`: Übersicht der Planverweise mit Auswahl |
+| — | `mirror [--target NAME] [--strict]`: optionales Spiegelziel per SSH/SCP bedienen |
 
 Eine reine Datumsangabe gilt einschließlich dieses Tages in UTC. Nenne diese Zeitzone beim Bestätigen; für lokale Tagesgrenzen verwende einen Zeitstempel mit Offset. Eine abgelaufene Agenda wird nicht mehr gewichtet. Verlängerung benötigt einen Nutzerauftrag. Das Laden aktiviert nichts.
 
@@ -92,4 +93,4 @@ python scripts/agenda.py plans A1 --path /ABSOLUT/PLAN.md --kind plan --planner 
 
 Installiere Hooks nur über den vorhandenen Hook-Verwalter und die Zustimmungsschnittstelle des Anbieters. Anbieterverträge und genaue Aufrufe stehen in [Integration](references/integration.md). Keine anderen SessionStart-Hooks als Test auslösen. Codex: `$agenda-setting`; Claude kann `/agenda` über einen dünnen Befehlswrapper anbieten. Ein Codex-Promptalias kann `/prompts:agenda` heißen; `/agenda` ist kein zugesicherter nativer Codex-Befehl.
 
-Private Profile, Zustandsdateien und Agendabeispiele bleiben außerhalb des neutralen Kerns. Alle kooperierenden Agenten müssen auf dieselbe kanonische Quelle zeigen. Cloud-Dateisynchronisierung stellt keine verteilte Transaktion dar: für mehrere Rechner einen gemeinsamen zuverlässig gesperrten Speicher oder einen einzigen Schreibhost verwenden. Siehe Integration, bevor Schreibzugriffe über mehrere Hosts eingerichtet werden.
+Private Profile, Zustandsdateien und Agendabeispiele bleiben außerhalb des neutralen Kerns. Alle kooperierenden Agenten müssen auf dieselbe kanonische Quelle zeigen. Cloud-Dateisynchronisierung stellt keine verteilte Transaktion dar: für mehrere Rechner einen gemeinsamen zuverlässig gesperrten Speicher oder einen einzigen Schreibhost verwenden. Optionale schreibgeschützte Spiegelziele (z. B. `~/.agenda/agenda.json` auf einem Zweitgerät) lassen sich privat in `~/.local/state/agent-agenda/mirror.json` (`agent-agenda-mirror.v1`) konfigurieren; nach jedem Schreibvorgang spiegelt `agenda.py` fail-soft per `scp` + `chmod 600` + atomischem `mv` (oder manuell über `mirror`). Siehe Integration, bevor Schreibzugriffe über mehrere Hosts eingerichtet werden.

@@ -10,8 +10,11 @@ import hashlib
 import html
 import json
 import os
+import posixpath
 import re
+import shlex
 import shutil
+import subprocess
 import sys
 import tempfile
 import uuid
@@ -25,8 +28,12 @@ BASE_CONFIG_NAME = "agenda-config.json"
 VALID_OWNERS = ("user", "self", "team", "shared")
 VALID_SUMMARY_FORMATS = ("markdown", "text", "html", "json")
 VALID_GROUP_BY = ("timeframe", "category", "owner")
+MIRROR_SCHEMA = "agent-agenda-mirror.v1"
 _OWNER_ORDER = {"user": 0, "self": 1, "team": 2, "shared": 3}
 _CLEAR_SENTINELS = frozenset({"", "-", "none"})
+_MIRROR_HOST_RE = re.compile(r"^[A-Za-z0-9._@-]{1,200}$")
+_MIRROR_REMOTE_PATH_RE = re.compile(r"^[A-Za-z0-9._/~-]{1,400}$")
+_MIRROR_MODE_RE = re.compile(r"^0?[0-7]{3}$")
 _EMPTY_GROUP_HEADINGS = {
     "timeframe": "Ohne Zeitraum",
     "category": "Ohne Kategorie",
@@ -403,7 +410,371 @@ def atomic_write(path: Path, data: dict) -> None:
     atomic_write_text(path, json.dumps(data, ensure_ascii=False, indent=2))
 
 
-def mutate(root: Path, expected: int, change) -> dict:
+def _subprocess_kwargs() -> dict[str, Any]:
+    if os.name == "nt" and hasattr(subprocess, "CREATE_NO_WINDOW"):
+        return {"creationflags": subprocess.CREATE_NO_WINDOW}
+    return {}
+
+
+def mirror_config_path(
+    root: Path,
+    settings: Mapping[str, Any] | None = None,
+    override: Path | None = None,
+) -> Path:
+    if override is not None:
+        return override.expanduser()
+    if settings and settings.get("mirror_config"):
+        return Path(str(settings["mirror_config"])).expanduser()
+    env_path = os.environ.get("AGENT_AGENDA_MIRROR", "").strip()
+    if env_path:
+        return Path(env_path).expanduser()
+    return root / "mirror.json"
+
+
+def _validate_mirror_target(raw: Any, index: int) -> dict[str, Any]:
+    if not isinstance(raw, dict):
+        raise ValueError(f"Mirror target #{index + 1} must be an object")
+    name = str(raw.get("name") or f"target-{index + 1}").strip()
+    if not name or len(name) > 80:
+        raise ValueError(f"Invalid mirror target name at #{index + 1}")
+    enabled = raw.get("enabled", True)
+    if type(enabled) is not bool:
+        raise ValueError(f"Mirror target {name!r}: enabled must be boolean")
+    transport = str(raw.get("transport") or "ssh").strip().lower()
+    if transport != "ssh":
+        raise ValueError(f"Mirror target {name!r}: unsupported transport {transport!r}")
+    host = raw.get("host")
+    if not isinstance(host, str) or host.startswith("-") or not _MIRROR_HOST_RE.fullmatch(host):
+        raise ValueError(f"Mirror target {name!r}: invalid SSH host")
+    remote_path = raw.get("remote_path")
+    if (
+        not isinstance(remote_path, str)
+        or remote_path.startswith("-")
+        or not _MIRROR_REMOTE_PATH_RE.fullmatch(remote_path)
+        or ".." in remote_path.split("/")
+    ):
+        raise ValueError(f"Mirror target {name!r}: invalid remote_path")
+    remote_dir, remote_file = posixpath.split(remote_path)
+    if not remote_file or remote_file in {".", "..", "~"}:
+        raise ValueError(f"Mirror target {name!r}: remote_path must name a file")
+    port = raw.get("port")
+    if port is not None and (type(port) is not int or not 1 <= port <= 65535):
+        raise ValueError(f"Mirror target {name!r}: invalid port")
+    identity_file = raw.get("identity_file")
+    if identity_file is not None:
+        if not isinstance(identity_file, str) or not identity_file.strip() or identity_file.strip().startswith("-"):
+            raise ValueError(f"Mirror target {name!r}: invalid identity_file")
+        identity_file = identity_file.strip()
+    connect_timeout = raw.get("connect_timeout", 5)
+    if type(connect_timeout) is not int or not 1 <= connect_timeout <= 120:
+        raise ValueError(f"Mirror target {name!r}: connect_timeout must be 1..120")
+    raw_mode = str(raw.get("mode") or "0600").strip()
+    if not _MIRROR_MODE_RE.fullmatch(raw_mode):
+        raise ValueError(f"Mirror target {name!r}: mode must be octal (e.g. 0600)")
+    mode_octal = f"{int(raw_mode, 8):03o}"
+    raw_excl = raw.get("exclude_categories") or []
+    if not isinstance(raw_excl, list):
+        raise ValueError(f"Mirror target {name!r}: exclude_categories must be a list")
+    exclude_categories = [validate_category(cat) for cat in raw_excl]
+    return {
+        "name": name,
+        "enabled": enabled,
+        "transport": transport,
+        "host": host,
+        "remote_path": remote_path,
+        "remote_dir": remote_dir,
+        "remote_file": remote_file,
+        "port": port,
+        "identity_file": identity_file,
+        "connect_timeout": connect_timeout,
+        "mode": mode_octal,
+        "exclude_categories": exclude_categories,
+    }
+
+
+def load_mirror_config(path: Path) -> dict[str, Any]:
+    raw = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(raw, dict) or raw.get("schema") != MIRROR_SCHEMA:
+        raise ValueError("Invalid mirror config schema")
+    enabled = raw.get("enabled", True)
+    auto_on_write = raw.get("auto_on_write", True)
+    targets_raw = raw.get("targets")
+    if type(enabled) is not bool or type(auto_on_write) is not bool or not isinstance(targets_raw, list):
+        raise ValueError("Invalid mirror config structure")
+    targets = [_validate_mirror_target(entry, idx) for idx, entry in enumerate(targets_raw)]
+    return {
+        "schema": MIRROR_SCHEMA,
+        "enabled": enabled,
+        "auto_on_write": auto_on_write,
+        "targets": targets,
+    }
+
+
+def _remote_shell_expr(remote_path: str) -> str:
+    if remote_path == "~":
+        return '"$HOME"'
+    if remote_path.startswith("~/"):
+        return '"$HOME"/' + shlex.quote(remote_path[2:])
+    return shlex.quote(remote_path)
+
+
+def _ssh_base_args(target: Mapping[str, Any], *, scp: bool = False) -> list[str]:
+    args = [
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        f"ConnectTimeout={target['connect_timeout']}",
+    ]
+    if target.get("port") is not None:
+        args.extend(["-P" if scp else "-p", str(target["port"])])
+    if target.get("identity_file"):
+        args.extend(["-i", str(Path(target["identity_file"]).expanduser())])
+    return args
+
+
+def _build_mirror_payload(
+    source_file: Path,
+    state_data: Mapping[str, Any],
+    exclude_categories: list[str],
+) -> tuple[Path, bool, int]:
+    if not exclude_categories:
+        return source_file, False, len(state_data["items"])
+    excluded = frozenset(exclude_categories)
+    filtered = copy.deepcopy(dict(state_data))
+    filtered["items"] = [
+        item for item in state_data["items"] if str(item.get("category") or "").lower() not in excluded
+    ]
+    fd, tmp_name = tempfile.mkstemp(dir=source_file.parent, prefix=".agenda-mirror-", suffix=".tmp")
+    try:
+        os.chmod(tmp_name, 0o600)
+    except OSError:
+        pass
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            stream.write(json.dumps(filtered, ensure_ascii=False, indent=2))
+            stream.flush()
+    except Exception:
+        Path(tmp_name).unlink(missing_ok=True)
+        raise
+    return Path(tmp_name), True, len(filtered["items"])
+
+
+def _format_cmd_failure(step: str, proc: subprocess.CompletedProcess[str]) -> str:
+    detail = (proc.stderr or proc.stdout or "").strip().splitlines()
+    tail = detail[-1][:200] if detail else f"exit={proc.returncode}"
+    return f"{step} failed (rc={proc.returncode}): {tail}"
+
+
+def _mirror_one_target(
+    source_file: Path,
+    state_data: Mapping[str, Any],
+    target: Mapping[str, Any],
+    *,
+    runner=None,
+) -> dict[str, Any]:
+    run = runner or subprocess.run
+    sub_kw = _subprocess_kwargs()
+    timeout_ssh = int(target["connect_timeout"]) + 10
+    timeout_scp = int(target["connect_timeout"]) + 30
+    remote_dir = target["remote_dir"]
+    remote_file = target["remote_file"]
+    remote_path = target["remote_path"]
+    tmp_name = f".{remote_file}.tmp.{uuid.uuid4().hex[:12]}"
+    remote_tmp = posixpath.join(remote_dir, tmp_name) if remote_dir else tmp_name
+    dest_expr = _remote_shell_expr(remote_path)
+    tmp_expr = _remote_shell_expr(remote_tmp)
+
+    payload_path, is_temp, items_count = _build_mirror_payload(
+        source_file, state_data, target["exclude_categories"]
+    )
+    scp_started = False
+    try:
+        payload_bytes = payload_path.stat().st_size
+        ssh_args = _ssh_base_args(target, scp=False)
+        scp_args = _ssh_base_args(target, scp=True)
+
+        if remote_dir and remote_dir not in {".", "~", "/"}:
+            dir_expr = _remote_shell_expr(remote_dir)
+            mkdir_cmd = f"mkdir -p {dir_expr} && chmod 700 {dir_expr}"
+            proc_dir = run(
+                ["ssh", *ssh_args, target["host"], mkdir_cmd],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout_ssh,
+                **sub_kw,
+            )
+            if proc_dir.returncode != 0:
+                return {
+                    "name": target["name"],
+                    "ok": False,
+                    "remote_path": remote_path,
+                    "warning": _format_cmd_failure("ssh mkdir", proc_dir),
+                }
+
+        scp_started = True
+        proc_scp = run(
+            ["scp", *scp_args, str(payload_path), f"{target['host']}:{remote_tmp}"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout_scp,
+            **sub_kw,
+        )
+        if proc_scp.returncode != 0:
+            return {
+                "name": target["name"],
+                "ok": False,
+                "remote_path": remote_path,
+                "warning": _format_cmd_failure("scp", proc_scp),
+            }
+
+        finish_cmd = f"chmod {target['mode']} {tmp_expr} && mv -f {tmp_expr} {dest_expr}"
+        proc_mv = run(
+            ["ssh", *ssh_args, target["host"], finish_cmd],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout_ssh,
+            **sub_kw,
+        )
+        if proc_mv.returncode != 0:
+            try:
+                run(
+                    ["ssh", *ssh_args, target["host"], f"rm -f {tmp_expr}"],
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    timeout=timeout_ssh,
+                    **sub_kw,
+                )
+            except (OSError, subprocess.SubprocessError):
+                pass
+            return {
+                "name": target["name"],
+                "ok": False,
+                "remote_path": remote_path,
+                "warning": _format_cmd_failure("ssh chmod/mv", proc_mv),
+            }
+
+        return {
+            "name": target["name"],
+            "ok": True,
+            "remote_path": remote_path,
+            "bytes": payload_bytes,
+            "items_count": items_count,
+            "mode": f"0{target['mode']}",
+        }
+    except (OSError, subprocess.SubprocessError) as exc:
+        if scp_started:
+            try:
+                run(
+                    ["ssh", *_ssh_base_args(target, scp=False), target["host"], f"rm -f {tmp_expr}"],
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    timeout=timeout_ssh,
+                    **sub_kw,
+                )
+            except (OSError, subprocess.SubprocessError):
+                pass
+        return {
+            "name": target["name"],
+            "ok": False,
+            "remote_path": remote_path,
+            "warning": f"{type(exc).__name__}: {exc}",
+        }
+    finally:
+        if is_temp:
+            payload_path.unlink(missing_ok=True)
+
+
+def mirror_agenda(
+    root: Path,
+    *,
+    settings: Mapping[str, Any] | None = None,
+    mirror_config: Path | None = None,
+    target_name: str | None = None,
+    warn_only: bool = True,
+    runner=None,
+) -> dict[str, Any]:
+    cfg_path = mirror_config_path(root, settings, mirror_config)
+    if not cfg_path.exists():
+        if not warn_only:
+            raise ValueError(f"Mirror config not found: {cfg_path}")
+        return {"configured": False, "ok": True, "targets": [], "warnings": []}
+
+    try:
+        cfg = load_mirror_config(cfg_path)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        if not warn_only:
+            raise
+        return {
+            "configured": True,
+            "enabled": True,
+            "ok": False,
+            "targets": [],
+            "warnings": [f"Mirror config invalid ({cfg_path.name}): {exc}"],
+        }
+
+    if not cfg["enabled"]:
+        return {"configured": True, "enabled": False, "ok": True, "targets": [], "warnings": []}
+
+    source_file = root / "agenda.json"
+    if not source_file.is_file():
+        if not warn_only:
+            raise ValueError("Agenda state file does not exist yet")
+        return {
+            "configured": True,
+            "enabled": True,
+            "ok": False,
+            "targets": [],
+            "warnings": ["Agenda state file missing; mirror skipped"],
+        }
+
+    state_data = read(root)
+    selected = [
+        t for t in cfg["targets"] if t["enabled"] and (target_name is None or t["name"] == target_name)
+    ]
+    if target_name is not None and not selected:
+        if not warn_only:
+            raise ValueError(f"Unknown or disabled mirror target: {target_name}")
+        return {
+            "configured": True,
+            "enabled": True,
+            "ok": False,
+            "targets": [],
+            "warnings": [f"Mirror target {target_name!r} not enabled/found"],
+        }
+
+    results = [_mirror_one_target(source_file, state_data, t, runner=runner) for t in selected]
+    warnings = [f"{r['name']}: {r['warning']}" for r in results if not r["ok"]]
+    return {
+        "configured": True,
+        "enabled": True,
+        "auto_on_write": cfg["auto_on_write"],
+        "revision": state_data["revision"],
+        "items_count": len(state_data["items"]),
+        "ok": not warnings,
+        "targets": results,
+        "warnings": warnings,
+    }
+
+
+def mutate(
+    root: Path,
+    expected: int,
+    change,
+    *,
+    settings: Mapping[str, Any] | None = None,
+    mirror_config: Path | None = None,
+    auto_mirror: bool = True,
+) -> dict:
     root.mkdir(parents=True, exist_ok=True)
     lock = root / "agenda.lock"
     fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
@@ -420,9 +791,31 @@ def mutate(root: Path, expected: int, change) -> dict:
         history.mkdir(exist_ok=True)
         atomic_write(history / f"{expected:08d}.json", current)
         atomic_write(root / "agenda.json", updated)
-        return view(read(root))
+        result = view(read(root))
     finally:
         lock.unlink()
+
+    if auto_mirror:
+        cfg_path = mirror_config_path(root, settings, mirror_config)
+        if cfg_path.exists():
+            should_run = True
+            try:
+                cfg_meta = load_mirror_config(cfg_path)
+                should_run = bool(cfg_meta["enabled"] and cfg_meta["auto_on_write"] and cfg_meta["targets"])
+            except (OSError, ValueError, json.JSONDecodeError):
+                should_run = True
+            if should_run:
+                mirror_res = mirror_agenda(
+                    root,
+                    settings=settings,
+                    mirror_config=mirror_config,
+                    warn_only=True,
+                )
+                if mirror_res.get("configured"):
+                    result["mirror"] = mirror_res
+                    for warning in mirror_res.get("warnings", []):
+                        print(f"WARNUNG (Spiegelung): {warning}", file=sys.stderr)
+    return result
 
 
 def select(data: dict, item_id: str) -> dict:
@@ -667,11 +1060,15 @@ def main(argv=None) -> int:
             "pending",
             "prios",
             "plans",
+            "mirror",
         ],
     )
     parser.add_argument("text", nargs="?", default="")
     parser.add_argument("--root", type=Path)
     parser.add_argument("--profile", type=Path)
+    parser.add_argument("--mirror-config", type=Path, default=None)
+    parser.add_argument("--target", default=None)
+    parser.add_argument("--strict", action="store_true")
     parser.add_argument("--if-revision", type=int)
     parser.add_argument("--note", default="")
     parser.add_argument("--weight", type=int, default=None)
@@ -698,9 +1095,22 @@ def main(argv=None) -> int:
         max_items = int(cfg_display.get("max_items", 100))
         eff_format = args.output_format or str(cfg_display.get("default_format") or "markdown")
         eff_group_by = args.group_by or str(cfg_display.get("default_group_by") or "timeframe")
-        root = state_root(args.root, profile(args.profile))
+        settings = profile(args.profile)
+        root = state_root(args.root, settings)
         if args.action == "show":
             result = view(read(root))
+        elif args.action == "mirror":
+            mirror_res = mirror_agenda(
+                root,
+                settings=settings,
+                mirror_config=args.mirror_config,
+                target_name=args.target,
+                warn_only=False,
+            )
+            for warning in mirror_res.get("warnings", []):
+                print(f"WARNUNG (Spiegelung): {warning}", file=sys.stderr)
+            print(json.dumps(mirror_res, ensure_ascii=False, indent=2))
+            return 2 if (args.strict and not mirror_res["ok"]) else 0
         elif args.action == "summary":
             if args.text.strip():
                 raise ValueError("summary takes filter flags (--timeframe, --owner, --category, --group-by, --format)")
@@ -898,7 +1308,7 @@ def main(argv=None) -> int:
                     item = select(data, args.text)
                     item["plans"] = [p for p in item["plans"] if p["path"] != link["path"]] + [link]
 
-            result = mutate(root, args.if_revision, change)
+            result = mutate(root, args.if_revision, change, settings=settings, mirror_config=args.mirror_config)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (ValueError, OSError, KeyError, TypeError) as error:
