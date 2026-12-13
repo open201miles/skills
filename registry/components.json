@@ -8833,7 +8833,7 @@
       "path": "skills/web/recent-voices-research/SKILL.md",
       "version": "0.1.0",
       "status": "active",
-      "description": "Verwenden, wenn wissen will, was Nutzer in den letzten Wochen zu einem Thema, Produkt oder Werkzeug sagen (z. B. 'was sagen Leute gerade über X', 'Nutzerstimmen der letzten 30 Tage', 'Stimmung zu Y', /recent-voices-research). Sammelt belegte Stimmen aus freien, offiziellen Schnittstellen und gewichtet nach Reaktionen. NICHT verwenden für Literaturrecherche (deep-research) oder Antworten in Threads (community-outreach).",
+      "description": "Verwenden, wenn man wissen will, was Nutzer in den letzten Wochen zu einem Thema, Produkt oder Werkzeug sagen (z. B. 'was sagen Leute gerade über X', 'Nutzerstimmen der letzten 30 Tage', 'Stimmung zu Y', /recent-voices-research). Sammelt belegte Stimmen aus freien, offiziellen Schnittstellen und gewichtet nach Reaktionen. NICHT verwenden für Literaturrecherche (deep-research) oder Antworten in Threads (community-outreach).",
       "languages": [
         "de"
       ],
@@ -8842,7 +8842,7 @@
           "language": "de",
           "path": "skills/web/recent-voices-research/SKILL.md",
           "title": "Aktuelle Nutzerstimmen",
-          "description": "Verwenden, wenn wissen will, was Nutzer in den letzten Wochen zu einem Thema, Produkt oder Werkzeug sagen (z. B. 'was sagen Leute gerade über X', 'Nutzerstimmen der letzten 30 Tage', 'Stimmung zu Y', /recent-voices-research). Sammelt belegte Stimmen aus freien, offiziellen Schnittstellen und gewichtet nach Reaktionen. NICHT verwenden für Literaturrecherche (deep-research) oder Antworten in Threads (community-outreach)."
+          "description": "Verwenden, wenn man wissen will, was Nutzer in den letzten Wochen zu einem Thema, Produkt oder Werkzeug sagen (z. B. 'was sagen Leute gerade über X', 'Nutzerstimmen der letzten 30 Tage', 'Stimmung zu Y', /recent-voices-research). Sammelt belegte Stimmen aus freien, offiziellen Schnittstellen und gewichtet nach Reaktionen. NICHT verwenden für Literaturrecherche (deep-research) oder Antworten in Threads (community-outreach)."
         }
       ]
     },

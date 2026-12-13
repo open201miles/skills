@@ -5,7 +5,7 @@ type: skill
 author: Ocean Contributors
 created: 2026-12-13
 updated: 2026-12-13
-description: "Verwenden, wenn wissen will, was Nutzer in den letzten Wochen zu einem Thema, Produkt oder Werkzeug sagen (z. B. 'was sagen Leute gerade über X', 'Nutzerstimmen der letzten 30 Tage', 'Stimmung zu Y', /recent-voices-research). Sammelt belegte Stimmen aus freien, offiziellen Schnittstellen und gewichtet nach Reaktionen. NICHT verwenden für Literaturrecherche (deep-research) oder Antworten in Threads (community-outreach)."
+description: "Verwenden, wenn man wissen will, was Nutzer in den letzten Wochen zu einem Thema, Produkt oder Werkzeug sagen (z. B. 'was sagen Leute gerade über X', 'Nutzerstimmen der letzten 30 Tage', 'Stimmung zu Y', /recent-voices-research). Sammelt belegte Stimmen aus freien, offiziellen Schnittstellen und gewichtet nach Reaktionen. NICHT verwenden für Literaturrecherche (deep-research) oder Antworten in Threads (community-outreach)."
 category: web
 tags: [recherche, nutzerstimmen, hacker-news, stack-exchange, github, mastodon, marktforschung, web]
 language: de
