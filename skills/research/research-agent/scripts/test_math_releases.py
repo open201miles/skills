@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from .sources import math_releases as mr
+from .sources.base import Article, SearchResult
 from .workflows.literature_review import LiteratureReview
 
 REF = "1" * 40
@@ -63,6 +64,17 @@ class CatalogueTests(unittest.TestCase):
         row = mr.search_catalogues(["zeta"], limit=1, get=read)[0]
         self.assertEqual((row["status"], row["matched"], len(row["hits"])), ("partial", 2, 1))
         self.assertIn("history_error", row)
+
+    def test_review_uses_german_heading_and_counts_each_article_once(self):
+        plan = LiteratureReview([]).create_plan("Riemann", math=True)
+        a = Article("42", "One paper", [], "", "arXiv")
+        b = Article("42", "Another paper", [], "", "PubMed")
+        plan.steps[0].results = SearchResult("broad", "arXiv", [a], 1)
+        plan.steps[1].results = SearchResult("specific", "combined", [a, b], 2)
+        self.assertIn("## 1. Überblick", plan.to_markdown())
+        self.assertEqual(plan.to_dict()["steps"][0]["phase"], "Überblick")
+        self.assertEqual(plan.to_dict()["total_articles"], 2)
+        self.assertEqual(plan.all_articles, [a, b])
 
     def test_planning_and_non_math(self):
         review = LiteratureReview([])

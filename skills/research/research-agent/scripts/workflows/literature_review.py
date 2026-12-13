@@ -53,11 +53,8 @@ class ReviewPlan:
 
     @property
     def total_articles(self) -> int:
-        count = 0
-        for step in self.steps:
-            if step.results:
-                count += len(step.results.articles)
-        return count
+        # Count the same (source, id) pairs as the rendered bibliography.
+        return len(self.all_articles)
 
     @property
     def all_articles(self) -> List[Article]:
@@ -148,7 +145,7 @@ class LiteratureReview:
 
         steps = [
             ReviewStep(
-                phase="Ueberblick",
+                phase="Überblick",
                 description=f"Breitbandsuche nach '{topic}' in {source_names}",
             ),
             ReviewStep(
