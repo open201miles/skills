@@ -35,6 +35,7 @@
     "skills/production/textproduction/SKILL.ru.md: translation name must equal the canonical skill identity",
     "skills/production/textproduction/SKILL.zh.md: translation name must equal the canonical skill identity",
     "skills/third-party/grilling/SKILL.md: missing meaningful localized H1 title",
+    "skills/third-party/impeccable/SKILL.md: missing meaningful localized H1 title",
     "skills/utilities/llm-text-hygiene/SKILL.fr.md: translation name must equal the canonical skill identity"
   ]
 }
