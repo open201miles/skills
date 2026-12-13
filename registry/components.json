@@ -5757,7 +5757,7 @@
       "type": "skill",
       "category": "production",
       "path": "skills/production/marketing-umbrella/SKILL.md",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "status": "active",
       "description": "Verwenden, wenn bei Marketing, Launch, Store-Eintrag, Preis, SEO oder Nutzerstimmen unklar ist, welcher Skill passt, oder wenn deutsche Rechtsgrenzen berührt sind (z. B. 'Marketing für mein Produkt', 'welcher Marketing-Skill', 'darf ich diese Mail schicken', /marketing-umbrella). Routet zur Skill-Familie und nennt feste Rechtswarnungen mit Quelle. NICHT verwenden für Rechtsberatung.",
       "languages": [
@@ -5841,7 +5841,7 @@
       "type": "skill",
       "category": "production",
       "path": "skills/production/store-listing-optimization/SKILL.md",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "status": "active",
       "description": "Verwenden, wenn ein App-Store-Eintrag geschrieben oder verbessert werden soll (z. B. 'Store-Beschreibung schreiben', 'Suchbegriffe für den Microsoft Store', 'warum wird meine App nicht gefunden', /store-listing-optimization). Prüft Titel, Kurzbeschreibung, Suchbegriffe, Bilder und Trailer gegen belegte Feldgrenzen. NICHT verwenden für die Einreichung selbst oder Webseiten-SEO (seo-audit).",
       "languages": [

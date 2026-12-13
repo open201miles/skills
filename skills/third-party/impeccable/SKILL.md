@@ -72,7 +72,7 @@ Utilities: `.claude/skills/impeccable/scripts/impeccable pin <pin|unpin> <comman
 
 ## Local additions (not upstream)
 
-This copy is vendored from `pbakaus/impeccable` at commit `6a5c946804d4429fbc04662917b5f1d1cd276be9` (2026-12-12, skill version 4.13.8), Apache-2.0. Changes against upstream, as Apache-2.0 section 4 requires:
+This copy is vendored from `pbakaus/impeccable` at commit `6a5c946804d4429fbc04662917b5f1d1cd276be9` (2026-12-13, skill version 4.13.8), Apache-2.0. Changes against upstream, as Apache-2.0 section 4 requires:
 
 - Frontmatter: `license` written as the SPDX identifier `Apache-2.0` (upstream: `Apache 2.0`); `third_party`, `upstream`, `category` and `language` added. The upstream text below the frontmatter is unchanged up to this section.
 - **Not included:** the `scripts/` folder (launcher, native engine download, browser scripts, font index; about 1.8 MB) and the upstream project hooks (`.claude/settings.json`). The launcher fetches a binary at run time; this library does not redistribute that. Consequence: every `scripts/impeccable ...` command in the text is unavailable here. Follow the "Launcher unavailable" path in Setup: read PRODUCT.md and DESIGN.md directly and use the `reference/` files and `reference/degraded/` as written. To get the full tool (checks, screenshots, live mode), install upstream yourself and review its hooks first.

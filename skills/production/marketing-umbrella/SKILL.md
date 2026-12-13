@@ -1,6 +1,6 @@
 ---
 name: marketing-umbrella
-version: 0.1.0
+version: 0.1.1
 type: skill
 author: Ocean Contributors
 created: 2026-12-13
@@ -71,7 +71,7 @@ Diese Punkte sind **Quellenhinweise, keine Rechtsberatung**. Bei Unsicherheit ei
 
 **4. Werbung als Werbung kennzeichnen (§ 5a Abs. 4 UWG).** Unlauter handelt, wer den **kommerziellen Zweck** einer geschäftlichen Handlung nicht kenntlich macht, wenn er sich nicht unmittelbar aus den Umständen ergibt und geeignet ist, eine geschäftliche Entscheidung zu beeinflussen; ein Entgelt oder eine ähnliche Gegenleistung wird vermutet, wenn der Handelnde nicht glaubhaft macht, dass es keine gab (Abs. 4). → Empfehlungen, Rezensionen und Beiträge mit Gegenleistung klar als Werbung zeigen; **keine gekauften oder erfundenen Bewertungen**. Quelle: gesetze-im-internet.de/uwg_2004/__5a.html.
 
-**5. KI-Inhalte kennzeichnen (Art. 50 KI-Verordnung, VO (EU) 2024/1689).** Anbieter von KI-Systemen, die synthetische Audio-, Bild-, Video- oder Textinhalte erzeugen, haben die Ausgaben **maschinenlesbar zu kennzeichnen** (Abs. 2); **Betreiber** von Systemen, die Bild-, Ton- oder Videoinhalte erzeugen oder manipulieren, die ein Deepfake sind, müssen die künstliche Erzeugung offenlegen (Abs. 4; bei offensichtlich künstlerischen, kreativen, satirischen oder fiktionalen Werken in geeigneter, das Werk nicht störender Form). Für **veröffentlichte Texte zur Information über Angelegenheiten von öffentlichem Interesse** besteht die Offenlegungspflicht **nicht**, wenn der Text einer menschlichen Überprüfung oder redaktionellen Kontrolle unterzogen wurde und eine Person die redaktionelle Verantwortung trägt (Abs. 4). Pflichten betreffen je nach Rolle Anbieter oder Betreiber. Die abgerufene Fassung ist die im Amtsblatt veröffentlichte (12.7.2024); **Anwendungsbeginn und spätere Änderungen sind hier nicht geprüft** → vor Veröffentlichung gegen den aktuellen Stand prüfen. Praxis dieser Bibliothek: kurzer, freiwilliger Herkunftsvermerk (siehe `open-source-launch`, Abschnitt „KI-Herkunftsvermerk“). Quelle: eur-lex.europa.eu, VO (EU) 2024/1689, Art. 50.
+**5. KI-Inhalte kennzeichnen (Art. 50 KI-Verordnung, VO (EU) 2024/1689).** Anbieter von KI-Systemen, die synthetische Audio-, Bild-, Video- oder Textinhalte erzeugen, haben die Ausgaben **maschinenlesbar zu kennzeichnen** (Abs. 2); **Betreiber** von Systemen, die Bild-, Ton- oder Videoinhalte erzeugen oder manipulieren, die ein Deepfake sind, müssen die künstliche Erzeugung offenlegen (Abs. 4; bei offensichtlich künstlerischen, kreativen, satirischen oder fiktionalen Werken in geeigneter, das Werk nicht störender Form). Für **veröffentlichte Texte zur Information über Angelegenheiten von öffentlichem Interesse** besteht die Offenlegungspflicht **nicht**, wenn der Text einer menschlichen Überprüfung oder redaktionellen Kontrolle unterzogen wurde und eine Person die redaktionelle Verantwortung trägt (Abs. 4). Pflichten betreffen je nach Rolle Anbieter oder Betreiber. Grundfassung ist die im Amtsblatt veröffentlichte (12.7.2024). **Geändert durch den KI-Omnibus:** Verordnung (EU) 2026/1744 vom 8.7.2026 (Amtsblatt Reihe L, 24.7.2026; in Kraft am dritten Tag nach Veröffentlichung, also 27.7.2026) fügt in Art. 111 einen Abs. 4 an: Anbieter von KI-Systemen, die synthetische Audio-, Bild-, Video- oder Textinhalte erzeugen und **vor dem 2.8.2026** in Verkehr gebracht wurden, müssen Art. 50 Abs. 2 bis zum **2.12.2026** einhalten (Altsysteme). Außerdem wird Art. 50 Abs. 7 (Verhaltenskodizes, Durchführungsrechtsakt nur noch bei unzureichendem Kodex) neu gefasst; der Wortlaut von Abs. 2 und Abs. 4 bleibt unverändert, ebenso der allgemeine Anwendungsbeginn der Verordnung (2.8.2026). Stand der Prüfung 2026-12-13, spätere Änderungen sind nicht geprüft. Praxis dieser Bibliothek: kurzer, freiwilliger Herkunftsvermerk (siehe `open-source-launch`, Abschnitt „KI-Herkunftsvermerk“). Quellen: [VO (EU) 2024/1689, Art. 50](https://eur-lex.europa.eu/eli/reg/2024/1689/oj); [VO (EU) 2026/1744 (Digital-Omnibus zur KI), Art. 1 Nr. 20 und Nr. 39, Art. 4](https://eur-lex.europa.eu/eli/reg/2026/1744/oj).
 
 **6. Preisangaben (PAngV) und Kleinunternehmer (UStG).** Gesamtpreis einschließlich Umsatzsteuer, Hinweis auf § 19 UStG bei Kleinunternehmern → Details und Quellen in `pricing-and-packaging`.
 
@@ -89,6 +89,9 @@ Diese Punkte sind **Quellenhinweise, keine Rechtsberatung**. Bei Unsicherheit ei
 Rechtsquellen ändern sich: Daten der Abfrage nachführen, abweichende Fassungen hier eintragen. Neue Marketing-Skills in der Tabelle ergänzen, nicht als Einzelskill verteilen, solange ihre Beschreibung dauerhaft Kontext kostet. Familienpflege: `skill-family-care`.
 
 ## Changelog
+
+### 0.1.1 (2026-12-13)
+- Art. 50 KI-VO: Änderung durch VO (EU) 2026/1744 nachgetragen (Übergangsfrist Altsysteme bis 2.12.2026, Abs. 7 neu gefasst), mit Amtsblatt-Quelle.
 
 ### 0.1.0 (2026-12-13)
 - Erstfassung. Familien-Router mit festen Rechtswarnungen (§ 7 UWG, § 25 TDDDG, § 5 DDG, § 5a UWG, Art. 50 KI-VO) und Verweis auf die Nachschlagewerke.

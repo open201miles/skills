@@ -1,6 +1,6 @@
 ---
 name: store-listing-optimization
-version: 0.1.0
+version: 0.1.1
 type: skill
 author: Ocean Contributors
 created: 2026-12-13
@@ -39,9 +39,9 @@ Zuerst `product-marketing-context` lesen (`MARKETING-KONTEXT.md`); fehlt die Dat
 | Feld | Grenze laut Microsoft Learn |
 |---|---|
 | Beschreibung | Pflicht, bis 10.000 Zeichen, reiner Text |
-| Kurzbeschreibung | optional, Feld bis 1.000 Zeichen; in manchen Ansichten nur die ersten 270 sichtbar → Kernaussage in 270 Zeichen; ohne Eintrag wird der erste Absatz der Beschreibung (bis 500 Zeichen) verwendet |
+| Kurzbeschreibung | optional, Feld bis 1.000 Zeichen; in manchen Ansichten nur die ersten 270 sichtbar → Kernaussage in 270 Zeichen; ohne Eintrag wird der erste Absatz der Beschreibung verwendet, **bis 500 Zeichen** laut [MSIX-Seite](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-and-edit-store-listing-info) (ebenso PWA), **die ersten 100 Zeichen** laut [MSI/EXE-Seite](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msi/add-and-edit-store-listing-info) → Widerspruch bei Microsoft Learn, Kurzbeschreibung deshalb immer selbst füllen |
 | Funktionsliste (Features) | bis 20 Einträge, je höchstens 200 Zeichen, wenige Wörter, keine eigenen Aufzählungszeichen |
-| Suchbegriffe | bis 7 Begriffe, je bis 30 Zeichen (FAQ „Submit your app“); Hinweis: Learn-Seiten und Partner Center können abweichen, **im Formular zählt, was es annimmt** |
+| Suchbegriffe | bis 7 Begriffe, höchstens 21 Wörter insgesamt; je Begriff **30 Zeichen** laut [FAQ „Submit your app“](https://github.com/MicrosoftDocs/windows-dev-docs/blob/a3812316d9d6/hub/apps/publish/faq/submit-your-app.md) und [Store-Submission-API](https://learn.microsoft.com/en-us/windows/apps/publish/store-submission-api), **40 Zeichen** laut [„Add additional information“](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/add-additional-information) (MSIX, ebenso PWA) → Widerspruch bei Microsoft Learn; im Zweifel 30 einhalten, **im Formular zählt, was es annimmt** |
 | Screenshots | mindestens 1 Pflicht; bis 10 Desktop, bis 8 je andere Geräteklasse; PNG, höchstens 50 MB; Desktop ab 1366 × 768 (4K bis 3840 × 2160); empfohlen: mindestens 4 je Gerätefamilie, die FAQ empfiehlt 5–8 |
 | Store-Logo / App-Kachel-Icon | Logo Pflicht; 1:1-Kachel 300 × 300 empfohlen (wird dem Paket-Icon vorgezogen) |
 | Trailer | optional, bis 15; MP4 oder MOV, 1920 × 1080; Vorschaubild PNG 1920 × 1080; Untertitel als WebVTT (< 50 MB), Audiobeschreibung als MP3 (< 500 MB) |
@@ -89,6 +89,9 @@ Apple App Store und Google Play haben andere Felder und Grenzen. Das Nachschlage
 Neue Feldgrenzen zuerst gegen die Microsoft-Learn-Seite prüfen und mit Datum in der Tabelle eintragen. Abweichende Beobachtungen aus dem Partner Center haben Vorrang vor dieser Tabelle.
 
 ## Changelog
+
+### 0.1.1 (2026-12-13)
+- Beide Widersprüche bei Microsoft Learn benannt, mit Links (Ersatz der Kurzbeschreibung 500 gegen 100 Zeichen; Suchbegriffe 30 gegen 40 Zeichen). Gegenprüfung am 2026-12-13 gegen den Quelltext (`a3812316d9d6`) und die Learn-Seiten; die FAQ-Seite ist nur im Quelltext prüfbar, ihre Learn-Adresse leitet derzeit auf die Übersicht um.
 
 ### 0.1.0 (2026-12-13)
 - Erstfassung. Feldgrenzen aus Microsoft Learn (Stand 2026-10-14); Vorlage für die Aufgabenstruktur aus der Analyse von `aso` und `directory-submissions` (`coreyhaines31/marketingskills`, MIT, Kopf `64d38bd2457a`), Text eigenständig.
