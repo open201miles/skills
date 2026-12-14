@@ -2,7 +2,7 @@
 name: kalender
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "当安排、管理或查询日常约会、日历事件及周期性待办事务时使用（例如 '添加日程约会'、'查看我的日历'、'列出明天的活动'、/kalender）。通过本地 SQLite 或配置的 MCP 后端（Google Calendar、Routinika、UpToday）自适应管理事件。切勿用于软件开发项目里程碑排期（使用 dev/dev-cycle）。"

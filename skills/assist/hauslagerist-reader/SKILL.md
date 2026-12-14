@@ -2,7 +2,7 @@
 name: hauslagerist-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Verwenden, wenn Inventarlisten, Vorratsübersichten oder Lager-Exporte analysiert und strukturiert werden sollen (z. B. 'Bestandsliste auswerten', 'Vorratsinventar prüfen', 'Lagerliste analysieren', /hauslagerist-reader). Analysiert Bestände, Mindestmengen und Exportdateien unabhängig von spezifischer Lagersoftware. NICHT verwenden für physische Dateisystem-Bereinigungen (dafür utilities/speicherbereinigung)."

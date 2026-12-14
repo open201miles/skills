@@ -2,7 +2,7 @@
 name: system-onboarding
 version: 1.2.0
 type: skill
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-05-16
 updated: 2026-11-09
 description: "当为智能体与开发环境配置全新或刚重装的工作站终端时使用（例如 '配置新开发机'、'工作站接入初始化'、'搭建智能体开发环境'、/system-onboarding）。安全配置操作系统先决环境、运行时、共享规则及便携技能，严防凭据泄露。切勿用于单个代码仓库的接入（使用 dev/project-onboarding）。"

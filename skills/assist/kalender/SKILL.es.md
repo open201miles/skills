@@ -2,7 +2,7 @@
 name: kalender
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "Usar cuando se programen, gestionen o consulten citas, eventos del calendario y compromisos periódicos (ej. 'añadir cita', 'consultar mi calendario', 'eventos para mañana', /kalender). Administra eventos de forma adaptable mediante SQLite local o servidores MCP (Google Calendar, Routinika, UpToday). NO usar para hitos de proyectos de software (usar dev/dev-cycle)."

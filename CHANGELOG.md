@@ -1,5 +1,25 @@
 # Changelog
 
+## [Unreleased] - 2026-12-13
+
+- **Marketing family:** new skills `product-marketing-context`, `store-listing-optimization` (Microsoft Store field limits with Microsoft Learn sources), `open-source-launch`, `pricing-and-packaging` (PAngV, UStG section 19) and `marketing-umbrella` (router with fixed German legal warnings: UWG sections 7 and 5a, TDDDG section 25, DDG section 5, KI-VO Art. 50, each with its source) under `skills/production/`, plus `seo-audit` and `recent-voices-research` under `skills/web/`. The large third-party collections (`marketingskills`, `claude-seo`, `instagram-skills`) are deliberately not deployed; they stay as local reading material outside this repository.
+- **`skills/third-party/impeccable`** (Apache-2.0, `pbakaus/impeccable` at `6a5c946804d4`): Claude Code package without `scripts/` and without upstream hooks; `LICENSE` and upstream `NOTICE.md` preserved, changes listed in its `SKILL.md`.
+- **`skills/third-party/taste-skill`:** compared with upstream `952435f63ace` (2.5.1). The copy matches upstream commit `3c7017d` (2026-05-26) apart from frontmatter and banner; the 2.5 line (scripts, 37 MB assets with mixed photo licenses, Stop hook running node) is not taken over. Origin commit recorded in `THIRD_PARTY_LICENSES.*`.
+- Docs: `THIRD_PARTY_LICENSES.md/.txt`, `NOTICE` and `README.md` list `taste-skill` and `impeccable`.
+
+## [Unreleased] - 2026-11-29
+
+- Packaging: `pip install .[dev]` works again (SPDX `license = "MIT"`, `setuptools>=77.0.0`, `packages = []`, new `dev` extra with pytest, jsonschema and ruff).
+- Hygiene: `MARKETING-LOG.txt` is no longer tracked (internal agent log, now in `.gitignore`); the badge, `llms.txt` entry, project URL and the tests that referred to it are removed, and the repo privacy gate treats a tracked marketing/status log as a blocking finding.
+- Hygiene: the `decision-draw` examples (short and detailed form, German and English) now use a fictitious club-website case instead of real internal decisions; `github-repo-care` and `repo-publish-check` no longer name a private repo or internal folders.
+- Hygiene: the `decision-path` example graph and its node-ID rule (German and English) use the same fictitious club-website case instead of an excerpt of real internal decisions.
+
+- Docs: `skill-extractor` (all language versions) and `agent-config-sync` name the current `skill_sync.py` command form (`deploy --provider claude <name>`; writing needs `--apply --confirm DEPLOY`).
+
+## [Unreleased] - 2026-11-15
+
+- **Trigger first in the skill list:** Claude Code caps every entry of the skill list and, on overflow of the total budget, drops whole descriptions of the least-used skills (code.claude.com/docs/en/skills, "Skill descriptions are cut short"). Rule added: the trigger ("Use when ..." with 2-3 example phrasings) belongs in the first 250 characters of the `description` (`docs/CONVENTIONS.md`, `ellmos-skill-creator` 0.3.1). `testing/skill_frontmatter_gate.py` additionally reports skills whose trigger starts only after the first 250 characters (`skills_ausloeser_zu_spaet`, a hint that never blocks). No existing description is changed here.
+
 ## [Unreleased] - 2026-11-03
 
 - Restrict review-sandbox cleanup to its own registered worktrees using non-forced `git worktree remove`; preserve unrelated unavailable worktree registrations instead of pruning the repository globally. Refuse cleanup from inside the sandbox and preserve Git-locked checkouts. Add real Git regression fixtures for these safety boundaries; version remains unchanged.
@@ -15,7 +35,7 @@
 ## [Unreleased] - 2026-10-09
 
 - **Technical Hygiene, Dependabot Lifecycle Automation, Multi-Host OS Defense & Contract Hardening (Pfad A)**:
-  - Version freeze maintained strictly at `1.4.4` per `T-20260920-167562623` (no version bumping during Pfad A maintenance).
+  - Version freeze maintained strictly at `1.4.4` (no version bumping during Pfad A maintenance).
   - Provisioned `.github/dependabot.yml` for automated weekly updates of `github-actions` and `pip` dependencies (Europe/Berlin timezone, limit: 3 PRs, `dependencies` & `github-actions` / `python` labels), closing the Dependabot monitoring gap for `ellmos-ai/skills`.
   - Added `dependencies` (#0366d6), `github-actions` (#24292e), and `python` (#3572a5) labels to `.github/labels.yml` for seamless integration with `label-sync.yml` and `dependabot.yml`.
   - Hardened `.github/workflows/stale.yml` with concurrency group (`cancel-in-progress: true`) for uniform lifecycle protection across all CI workflows.
@@ -27,9 +47,9 @@
 ## 2026-10-03
 
 - **Technical Hygiene, Bilingual Contributing Guidelines, Multi-Host Sync Defense & Contract Hardening (Pfad A)**:
-  - Version freeze maintained strictly at `1.4.4` per `T-20260920-167562623` (no version bumping during Pfad A maintenance).
+  - Version freeze maintained strictly at `1.4.4` (no version bumping during Pfad A maintenance).
   - Introduced bilingual `CONTRIBUTING.md` guidelines (EN/DE) with full specification of all 10 governance and runtime invariants (`INV-LOCAL-01` to `INV-SLA-10`), unprivileged `RunAsInvoker` user-mode non-elevation (`INV-UNPRIV-03`), Plan D local development workflow, quality gates, § 521 BGB statutory liability limitation (*Gefälligkeitsrecht*), and 48h Security Response SLA.
-  - Hardened `.gitignore` against multi-host Ideapad collisions (`*-IDEAPAD*`, `*-IDEAPAD-GEI*`, `*-IDEAPAD-GEI.*`), extended multi-agent lock patterns (`LOCK.dev.*`, `LOCK.antigravity.*`, `LOCK.bugsearch.*`), task planning files (`TASKPLAN_*.md`, `*-TASKPLAN*`), OS artifacts (`ehthumbs.db`), editor swap files (`*.swo`, `*.swp`), and test temp directories (`.pytest_temp/`, `.pytest_tmp*/`).
+  - Hardened `.gitignore` against multi-host Ideapad collisions (`*-IDEAPAD*`), extended multi-agent lock patterns (`LOCK.dev.*`, `LOCK.antigravity.*`, `LOCK.bugsearch.*`), task planning files (`TASKPLAN_*.md`, `*-TASKPLAN*`), OS artifacts (`ehthumbs.db`), editor swap files (`*.swo`, `*.swp`), and test temp directories (`.pytest_temp/`, `.pytest_tmp*/`).
   - Extended PEP 621 metadata in `pyproject.toml` with `Contributing`, `Plain-Text Licenses`, and `Level 1 SBOM` URLs under `[project.urls]`, and extended `[tool.pytest.ini_options]` `norecursedirs` with `.hypothesis`, `.turbo`, `.nyc_output`, `.tox`, and `.pytest_temp`.
   - Re-audited Level 1 SBOM plain-text companion `THIRD_PARTY_LICENSES.txt` and `THIRD_PARTY_LICENSES.md` Stand 2026-10-03 across all 10 runtime invariants, unprivileged non-elevation, and 0% copyleft guarantee, linking to `CONTRIBUTING.md`.
   - Synchronized documentation badges, `llms.txt` context index (`Last-checked: 2026-10-03`), and local `MARKETING-LOG.txt` Pfad A audit ledger.
@@ -38,7 +58,7 @@
 ## 2026-10-01
 
 - **Repository Discoverability, Visual Architecture, Level 1 SBOM Re-Audit & Test Parity (Pfad B)**:
-  - Version freeze maintained strictly at `1.4.4` per `T-20260920-167562623` (no version bumping during Pfad A/B maintenance).
+  - Version freeze maintained strictly at `1.4.4` (no version bumping during Pfad A/B maintenance).
   - Full test suite baseline verified: 455 passed and 186 subtests passed across all test suites (100% green).
   - Re-audited Level 1 SBOM plain-text companion `THIRD_PARTY_LICENSES.txt` and `THIRD_PARTY_LICENSES.md` Stand 2026-10-01 across all 10 governance and runtime invariants (`INV-LOCAL-01` to `INV-SLA-10`).
   - Re-verified Zero-Copyleft isolation guarantee (100% Python standard library core runtime, zero external runtime dependencies, permissive open-source stack) and unprivileged `RunAsInvoker` non-elevation certification (`INV-UNPRIV-03`).
@@ -51,7 +71,7 @@
 ## 2026-09-29
 
 - **Repository Discoverability, Visual Architecture, 18-Point Navigation Parity & Level 1 SBOM Companion (Pfad B)**:
-  - Version freeze maintained strictly at `1.4.4` per `T-20260920-167562623` (no version bumping during Pfad A/B maintenance).
+  - Version freeze maintained strictly at `1.4.4` (no version bumping during Pfad A/B maintenance).
   - Synchronized test execution baseline across documentation and metadata: Pytest suite expanded to 455 passing tests and 186 passing subtests (100% green).
   - Introduced Section 05: ASCII Four-View Architectural Topology in `README.md` and `README_de.md` detailing Runtime-Dispatch, Multi-Agent Clients, Governance Boundaries, and Domain Topology.
   - Expanded Quick Navigation to 18 points with full bilingual parity and dual anchor tags (`sec-01` to `sec-18` plus semantic IDs) across `README.md` and `README_de.md`.
@@ -64,7 +84,7 @@
 
 ## 2026-09-24
 
-- **Scope Skills宝 link to Chinese with a lang-only marker (T-20260926-967984806, follow-up)**:
+- **Scope Skills宝 link to Chinese with a lang-only marker (follow-up)**:
   Per user feedback, Skills宝 (skilery.com) is only relevant to Chinese users and should not
   have been translated into all six language files (see the entry directly below). Removed
   the translated copies from `README_de.md`/`README_es.md`/`README_ja.md`/`README_ru.md` and
@@ -72,7 +92,7 @@
   `<!-- lang-only: zh --> ... <!-- /lang-only -->` HTML-comment marker (no established single
   standard exists for this narrow case). The `bilingual-doc-sync` skill's parity tooling
   recognizes and respects this marker — see that skill's own changelog for details.
-- **Restore Skills宝 discovery link (T-20260926-967984806)**: The community-contributed
+- **Restore Skills宝 discovery link**: The community-contributed
   line "Chinese users can also search and install skills through [Skills宝](https://skilery.com)"
   (PR #1, merged as `db3a117` on 2026-04-30) was lost during a full git history rewrite of
   this repository — `db3a117` shares no common ancestor with current `master` (both lines
@@ -83,7 +103,7 @@
   (`README.md`, `README_de.md`, `README_zh.md`, `README_es.md`, `README_ja.md`,
   `README_ru.md`).
 - **Repository discoverability, architecture diagrams & notice attribution (Pfad B)**:
-  - Version freeze maintained strictly at `1.4.4` per `T-20260920-167562623` (no version bumping during Pfad A/B maintenance).
+  - Version freeze maintained strictly at `1.4.4` (no version bumping during Pfad A/B maintenance).
   - Synchronized `System Architecture` flowchart in `README.md` and `README_de.md` with exact live metrics: updated public catalog count to 142 (380 tracked), corrected domain counts across all 11 categories (`dev (25)`, `infrastructure (32)`, `utilities (29)`), and updated Pytest suite node to 305 passing tests (186 subtests).
   - Anchored all 16 Quick Navigation sections in `README.md` and `README_de.md` with explicit `<a id="..."></a>` HTML anchor tags ensuring robust navigation parity across markdown viewers.
   - Added root `NOTICE` file establishing formal open-source copyright notices and attribution for Lukas Geiger, `ellmos-ai`, and `open-bricks` under the MIT License.
@@ -161,8 +181,7 @@
 
 - **`skills/third-party/grill-me` + `skills/third-party/grilling`**: first
   occupants of the third-party areal. Vendored from `mattpocock/skills`
-  (MIT, upstream `https://github.com/mattpocock/skills`) per Ticket
-  T-20260824-594031458 — a user asked whether a "grill me" skill (adversarial
+  (MIT, upstream `https://github.com/mattpocock/skills`) because a user asked whether a "grill me" skill (adversarial
   interrogation of a still-open plan/idea, distinct from this library's
   artifact-review skills such as `code-review`/`3agenten-review`/
   `7phasen-review`/`caveman-review`) already existed; none did, and this
@@ -186,9 +205,7 @@
   efficiency as the primary criterion when `default_worker_model` is unset.
   Cross-references the new `sparmodus`/`notaus` skills and the
   `token_budget.json` statusline bridge as an additional `report_path`
-  source. No change to the documented zero-config default. Delta build for
-  ticket T-20260824-552689035 (a prior ticket, T-20260816-884283125, already
-  shipped the base resource-profile mechanism in 1.2.0).
+  source. No change to the documented zero-config default. Delta build (builds on the base resource-profile mechanism in 1.2.0).
 
 ## 2026-08-23
 
@@ -285,7 +302,7 @@
   `file-collect-sort-action`; also restored a `reissverschluss-merge` routing row and a
   `version:` field that only existed in the deployed copy (`~/.claude/skills/`) but not in
   this repo's source — closing the same source-vs-deployment drift pattern found and fixed
-  elsewhere in T-20260818-730952791.
+  elsewhere.
 
 ## 2026-08-17
 
@@ -302,7 +319,7 @@
   - Added automated metadata, manifest, and component parity test suite (`testing/test_metadata.py`) verifying schema v1 integrity, component existence, `llms.txt` synchronization, and multilingual README consistency.
   - Synchronized Shields.io badges in `README.md` and `README_de.md` (Pytest: 100 passed, Python >=3.10, `ellmos-ai` ecosystem, `open-bricks` umbrella, 132 public catalog components / 376 tracked skills, `llms.txt`).
   - Integrated interactive bilingual Mermaid System Architecture and execution fabric diagrams in both English and German READMEs.
-  - Linked sibling tools and ecosystem matrix (`BACH`, `ellmos-core`, `ellmos-controlcenter-mcp`, `system-explorer`, `workflowhooker`, `sqlite-transit-sync`, `DevCenter`, `CodeBox`).
+  - Linked sibling tools and ecosystem matrix (`BACH`, `ellmos-controlcenter-mcp`, `system-explorer`, `workflowhooker`, `sqlite-transit-sync`, `DevCenter`, `CodeBox`).
   - Updated `llms.txt` with latest 2026-08-16 timestamp, 100 passing tests, and updated category breakdown.
   - Rebuilt public catalog index `registry/components.json` with 132 public skills.
   - Verified full test suite 100% green (100 passed, 180 subtests passed in pytest; ruff check 100% clean).

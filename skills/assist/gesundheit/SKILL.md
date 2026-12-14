@@ -2,7 +2,7 @@
 name: gesundheit
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Verwenden, wenn persönliche Gesundheitsnotizen, Symptomverläufe oder Arztfragen strukturiert vorbereitet werden sollen (z. B. 'Arztgespräch vorbereiten', 'Symptomtagebuch strukturieren', 'Gesundheitsnotizen ordnen', /gesundheit). Ordnet bereitgestellte Gesundheitsdaten neutral und bereitet gezielte Fragen für medizinisches Fachpersonal vor. NICHT verwenden für medizinische Diagnosen, Therapieempfehlungen oder Notfallhilfe."

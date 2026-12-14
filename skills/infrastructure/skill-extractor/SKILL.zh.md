@@ -15,7 +15,7 @@ tags: [skills, extraction, transcript, chatverlauf, meta, dedup, neutralisierung
 language: zh
 status: active
 dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
-provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None', 'origin_repo': 'github.com/ellmos-ai/skills', 'last_sync_from_origin': 'None', 'last_sync_to_origin': 'None', 'local_changes_since_sync': False}
+provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None', 'origin_repo': 'github.com/open201miles/skills', 'last_sync_from_origin': 'None', 'last_sync_to_origin': 'None', 'local_changes_since_sync': False}
 ---
 
 <img src="banner.png" width="100%" alt="skill-extractor banner">
@@ -90,7 +90,7 @@ provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None'
 
 ### 7. 注册与测试
 
-- 保存至库中（正确的分类）并部署至运行环境（此处：`python skill_sync.py deploy <name>` — 首次安装需要明确指定名称）。
+- 保存至库中（正确的分类）并部署至运行环境（此处：`python skill_sync.py deploy --provider claude <name> --apply --confirm DEPLOY` — 首次安装需要明确指定名称）。
 - 触发测试：构思 2–3 个应触发该 Skill 的真实 Prompt，检查 description 是否生效。
 - 对于完整的评估循环（测试用例、基线对比、描述优化），如果已安装则使用 `skill-creator` — 本 Skill 是提取器，而非测试实验室。
 - 索引/路由维护：更新 Skill 查找器/索引 Skill（如果存在，此处为：`code-skill-index`、`skill-finder` 路由表）。

@@ -15,7 +15,7 @@ tags: [skills, extraction, transcript, chatverlauf, meta, dedup, neutralisierung
 language: en
 status: active
 dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
-provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None', 'origin_repo': 'github.com/ellmos-ai/skills', 'last_sync_from_origin': 'None', 'last_sync_to_origin': 'None', 'local_changes_since_sync': False}
+provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None', 'origin_repo': 'github.com/open201miles/skills', 'last_sync_from_origin': 'None', 'last_sync_to_origin': 'None', 'local_changes_since_sync': False}
 ---
 
 <img src="banner.png" width="100%" alt="skill-extractor banner">
@@ -94,7 +94,7 @@ If the skill should be invoked directly on a regular basis, create a slash comma
 
 ### 7. Register and Test
 
-- Place in the library (correct category) and deploy to environment (here: `python skill_sync.py deploy <name>` — initial installation requires the explicit name).
+- Place in the library (correct category) and deploy to environment (here: `python skill_sync.py deploy --provider claude <name> --apply --confirm DEPLOY` — initial installation requires the explicit name).
 - Trigger test: Formulate 2–3 realistic prompts that should trigger the skill, and check if the description takes effect.
 - For a full evaluation loop (test cases, baseline comparison, description optimization), use `skill-creator` if installed — this skill here is the extractor, not the test lab.
 - Index/Routing maintenance: Update skill finder/index skills if present (here: `code-skill-index`, `skill-finder` routing table).

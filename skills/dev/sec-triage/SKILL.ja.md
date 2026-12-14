@@ -5,7 +5,7 @@ type: skill
 author: Lukas Geiger + Claude
 created: 2026-10-31
 updated: 2026-10-31
-description: "既存の所見（スキャナーのレポート、SARIF、GitHub code scanning、Dependabot、チケット）を ellmos セキュリティファミリーの findings.json 形式に変換し、id で重複を除き、リポジトリのセキュリティポリシー（SECURITY.md）に照らして重大度と優先度を設定し、チケットを紐付ける。静的な評価のみ。「このスキャン結果を分類して」「Dependabot のアラートに優先順位を付けて」「code scanning の所見を取り込んで」「セキュリティ所見のバックログを整理して」といった場面で使う。新しい脆弱性の発見は sec-scan、反証や再現は sec-validate、レポートは sec-report。"
+description: "既存の所見（スキャナーのレポート、SARIF、GitHub code scanning、Dependabot、チケット）を open201miles セキュリティファミリーの findings.json 形式に変換し、id で重複を除き、リポジトリのセキュリティポリシー（SECURITY.md）に照らして重大度と優先度を設定し、チケットを紐付ける。静的な評価のみ。「このスキャン結果を分類して」「Dependabot のアラートに優先順位を付けて」「code scanning の所見を取り込んで」「セキュリティ所見のバックログを整理して」といった場面で使う。新しい脆弱性の発見は sec-scan、反証や再現は sec-validate、レポートは sec-report。"
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-triage
 
-ellmos セキュリティファミリーのフェーズ 4。コントラクト：`sec-scan/references/contract.md`（ファイル 1、ライフサイクル 2、重大度 3、id 4、ルール 6）。バリデーター：`sec-scan/scripts/secfind.py`。**静的な証拠のみ：** 新たな発見（`sec-scan`）も、実行時の検証（`sec-validate`）も行わない。
+open201miles セキュリティファミリーのフェーズ 4。コントラクト：`sec-scan/references/contract.md`（ファイル 1、ライフサイクル 2、重大度 3、id 4、ルール 6）。バリデーター：`sec-scan/scripts/secfind.py`。**静的な証拠のみ：** 新たな発見（`sec-scan`）も、実行時の検証（`sec-validate`）も行わない。
 
 ## 入力
 

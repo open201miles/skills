@@ -2,7 +2,7 @@
 name: system-onboarding
 version: 1.2.0
 type: skill
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-05-16
 updated: 2026-11-09
 description: "Use when setting up and configuring a new or freshly reinstalled workstation for agent development environments (e.g. 'onboard new workstation', 'setup developer machine', 'system onboarding', /system-onboarding). Provisions OS prerequisites, runtimes, shared rule files, and portable skills safely without credential leakage. Do NOT use for single repository onboarding (use dev/project-onboarding)."

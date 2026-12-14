@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Generic, repository-agnostic check for private-repo links in public docs
-(T-20260926-820252321).
+"""Generic, repository-agnostic check for private-repo links in public docs.
 
 Extracted as its own reusable module -- like `repo_privacy_gate.py` -- so it
 can be called both from this repository's `privacy_gate.py` and, as a
 documented step, from the portable `github-repo-care` skill playbook (which
 is used across many repos, not just this one).
 
-Reference case: PR #38 in this repo (T-20260926-413198651) ported an
+Reference case: PR #38 in this repo ported an
 "Ecosystem & Sibling Projects" table row linking `ellmos-ai/ellmos-core` into
 all 6 README language versions. That repo is PRIVATE -- the row had already
 been in README.md/README_de.md before the PR and nobody had ever checked
@@ -22,7 +21,7 @@ lookup.
   answers is "can a stranger reading this public doc actually reach the
   linked repo?" `GET https://api.github.com/repos/<org>/<repo>` with NO
   token returns 200 for a public repo and 404 for a private one (measured:
-  `ellmos-ai/ellmos-core` -> 404, `ellmos-ai/usmc` -> 200) -- and 404 also
+  `ellmos-ai/ellmos-core` -> 404, `open201miles/usmc` -> 200) -- and 404 also
   means "does not exist", but a public-facing link pointing at a
   nonexistent repo is equally wrong, so both cases are a confirmed finding,
   not "unknown". Unauthenticated GitHub API calls are capped at 60/hour per

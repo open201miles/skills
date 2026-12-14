@@ -15,7 +15,7 @@ tags: [skills, extraction, transcript, chatverlauf, meta, dedup, neutralisierung
 language: es
 status: active
 dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
-provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None', 'origin_repo': 'github.com/ellmos-ai/skills', 'last_sync_from_origin': 'None', 'last_sync_to_origin': 'None', 'local_changes_since_sync': False}
+provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None', 'origin_repo': 'github.com/open201miles/skills', 'last_sync_from_origin': 'None', 'last_sync_to_origin': 'None', 'local_changes_since_sync': False}
 ---
 
 <img src="banner.png" width="100%" alt="skill-extractor banner">
@@ -90,7 +90,7 @@ Si el skill se va a invocar directamente de forma regular, crea un comando de ba
 
 ### 7. Registrar y probar
 
-- Guardar en la biblioteca (categoría correcta) y desplegar en el entorno (aquí: `python skill_sync.py deploy <name>` — la instalación inicial requiere el nombre explícito).
+- Guardar en la biblioteca (categoría correcta) y desplegar en el entorno (aquí: `python skill_sync.py deploy --provider claude <name> --apply --confirm DEPLOY` — la instalación inicial requiere el nombre explícito).
 - Prueba de activación: Formular 2 o 3 prompts realistas que deberían activar el skill y verificar si la descripción surte efecto.
 - Para un bucle de evaluación completo (casos de prueba, comparación con línea base, optimización de descripción), usa `skill-creator` si está instalado — este skill es el extractor, no el laboratorio de pruebas.
 - Mantenimiento de índice/enrutamiento: Actualizar los skills de búsqueda/índice de skills si existen (aquí: `code-skill-index`, tabla de enrutamiento de `skill-finder`).

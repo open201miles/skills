@@ -1,12 +1,11 @@
 ---
 name: skill-explorer
-version: 1.1.1
+version: 1.1.3
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-06-17
-updated: 2026-08-24
-description: "Manages your own skill landscape: surveys and compares existing skills (Audit mode), researches the web for new skills/plugins (Explore mode), and is at the same time the installer that generates lean subskills (Skill-Finder, family umbrella, maintenance skills) instead of loading a monolith. Use this skill for \"compare/audit skills\", \"which skills are duplicated\", \"form skill families\", \"clean up/consolidate skills\", \"maintain the skill register\", \"find skills/plugins for topic X\", \"install new skills\", \"browse the skill marketplace\", or for `/skill-explorer`. Delivers a sub-report per family and a globally numbered decision list; installs/uninstalls only after a security check and explicit approval."
-
+updated: 2026-11-27
+description: "Use this skill for \"compare/audit skills\", \"which skills are duplicated\", \"form skill families\", \"clean up/consolidate skills\", \"maintain the skill register\", \"find skills/plugins for topic X\", \"install new skills\", \"browse the skill marketplace\", or for `/skill-explorer`. Manages your own skill landscape: surveys and compares existing skills (Audit mode), researches the web for new skills/plugins (Explore mode), and is at the same time the installer that generates lean subskills (Skill-Finder, family umbrella, maintenance skills) instead of loading a monolith. Delivers a sub-report per family and a globally numbered decision list; installs/uninstalls only after a security check and explicit approval."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -17,7 +16,7 @@ language: de
 status: active
 visibility: public
 dependencies: {'tools': ['git'], 'services': ['websearch'], 'protocols': [], 'python': []}
-provenance: {'origin': 'custom', 'origin_path': '~/.claude/skills/skill-explorer/', 'origin_version': '1.0.0', 'origin_repo': 'github.com/ellmos-ai/skills', 'last_sync_from_origin': None, 'last_sync_to_origin': None, 'local_changes_since_sync': False}
+provenance: {'origin': 'custom', 'origin_path': '~/.claude/skills/skill-explorer/', 'origin_version': '1.0.0', 'origin_repo': 'github.com/open201miles/skills', 'last_sync_from_origin': None, 'last_sync_to_origin': None, 'local_changes_since_sync': False}
 ---
 
 <img src="banner.png" width="100%" alt="skill-explorer banner">
@@ -107,6 +106,9 @@ beauftragen und als Orchestrator nur konsolidieren/prüfen (Spezialist-Schwarm).
   `assets/skill-register-template.md`, `assets/config.example.json`, `assets/branch-header.example.md`
 
 ## Changelog
+
+### 1.1.2 (2026-11-22)
+- Sprachhinweis korrigiert
 
 ### 1.1.1 (2026-08-24)
 - Der Inventarhelfer akzeptiert nun auch ältere, einzeilig serialisierte

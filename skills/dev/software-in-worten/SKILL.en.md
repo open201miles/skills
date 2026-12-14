@@ -2,7 +2,7 @@
 name: software-in-worten
 version: 1.0.0
 type: method
-author: ellmos (from a design conversation with Lukas Geiger, 2026-08-02)
+author: open201miles (from a design conversation with Lukas Geiger, 2026-08-02)
 created: 2026-08-02
 description: >
   Translates between a user interface and text — in both directions. From

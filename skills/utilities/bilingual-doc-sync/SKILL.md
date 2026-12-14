@@ -1,21 +1,11 @@
 ---
 name: bilingual-doc-sync
-version: 1.2.2
+version: 1.2.3
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-07-03
-updated: 2026-09-26
-description: >
-  Parallel geführte Sprachfassungen eines Dokuments (Paper DE/EN, README + README_de,
-  SKILL.md + SKILL.en.md, Website-Texte) synchron halten: fehlende Fassung nachziehen,
-  Abschnitts-Parallelität prüfen, Divergenzen beheben — mit klarer Leitsprache-Regel und
-  kontrolliertem Rücktransfer, wenn die Nebenfassung etwas besser löst. Nutze diesen Skill
-  bei „sind DE und EN synchron?", „zieh die englische/deutsche Version nach",
-  „Übersetzung ist veraltet", bei zweisprachigen Papers/READMEs/Skills, oder als
-  periodischen Check über einen Dokumentbestand. Enthält auch das Expansions-Audit:
-  bewerten, ob ein Projekt/Dokument WEITERE Sprachen verdient (i18n-Eignung nach
-  Zielgruppe, technische Vorbereitung, kein blindes Massenübersetzen).
-
+updated: 2026-11-27
+description: "Nutze diesen Skill bei „sind DE und EN synchron?\", „zieh die englische/deutsche Version nach\", „Übersetzung ist veraltet\", bei zweisprachigen Papers/READMEs/Skills, oder als periodischen Check über einen Dokumentbestand. Parallel geführte Sprachfassungen eines Dokuments (Paper DE/EN, README + README_de, SKILL.md + SKILL.en.md, Website-Texte) synchron halten: fehlende Fassung nachziehen, Abschnitts-Parallelität prüfen, Divergenzen beheben — mit klarer Leitsprache-Regel und kontrolliertem Rücktransfer, wenn die Nebenfassung etwas besser löst. Enthält auch das Expansions-Audit: bewerten, ob ein Projekt/Dokument WEITERE Sprachen verdient (i18n-Eignung nach Zielgruppe, technische Vorbereitung, kein blindes Massenübersetzen)."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -37,7 +27,7 @@ provenance:
   origin: "custom"
   origin_path: null
   origin_version: null
-  origin_repo: "github.com/ellmos-ai/skills"
+  origin_repo: "github.com/open201miles/skills"
   last_sync_from_origin: null
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -63,9 +53,9 @@ nur in einer Fassung existiert** (externer Beitrag/PR in einer Nicht-Leitsprache
 Änderung, die zuerst in der Nebenfassung ankam, oder Content-Verlust durch einen
 History-Rewrite o. ä.). Das ursprüngliche Verfahren kannte nur „in EN oder DE eintragen,
 dann an alle ausliefern" — keinen Fall, in dem etwas nur in einer Fassung steht. Belegfall:
-`ellmos-ai/skills` PR #1 fügte einen chinesischsprachigen Discovery-Link nur in README.md
+`open201miles/skills` PR #1 fügte einen chinesischsprachigen Discovery-Link nur in README.md
 ein; ein späterer History-Rewrite verlor ihn wieder, weil kein Schritt geprüft hat, ob
-Inhalt existiert, der in keiner anderen Fassung steht (T-20260926-967984806).
+Inhalt existiert, der in keiner anderen Fassung steht.
 
 - **Prüfen, nicht annehmen:** Vor dem eigentlichen Abgleich (Schritt 3) einen Diff gegen
   den letzten bekannten synchronisierten Stand (oder gegen die anderen Fassungen direkt)
@@ -91,7 +81,7 @@ Inhalt existiert, der in keiner anderen Fassung steht (T-20260926-967984806).
   (a) **übersetzen und in ALLE Fassungen übernehmen** — der Normalfall bei allgemein
   relevantem Inhalt;
   (b) **bewusst auf eine/mehrere Sprache(n) beschränkt** ("lang-only") — wenn der Inhalt nur
-  für diese Zielgruppe gilt (Belegfall T-20260926-967984806: ein chinesischsprachiger
+  für diese Zielgruppe gilt (Belegfall: ein chinesischsprachiger
   Discovery-Link ist für DE/ES/JA/RU-Leser:innen nicht relevant, eine Übersetzung in alle
   sechs Fassungen wäre selbst falsch gewesen — Nutzerkorrektur nach der ersten Fassung
   dieses Schritts). Markierung: **`<!-- lang-only: <code>[,<code>...] --> … <!-- /lang-only -->`**
@@ -213,7 +203,7 @@ Auftrag: „Prüf, ob das Paper in DE und EN synchron ist."
   `README_zh-CN.md` und `README_zh_CN.md` liefern beide `zh-cn`.
 
 ### 1.2.0 (2026-09-26)
-- Schritt 0 „Einsprachigen Inhalt erkennen" ergänzt (T-20260926-967984806): Divergenz kann
+- Schritt 0 „Einsprachigen Inhalt erkennen" ergänzt: Divergenz kann
   neuer, noch nicht propagierter Inhalt sein statt Veralterung; drei Auswege (übersetzen+
   überall / lang-only markieren / als Konflikt eskalieren), nie stille Löschung. Neue
   `<!-- lang-only: <code> -->`-Markierung für bewusst zielgruppenbeschränkten Inhalt.

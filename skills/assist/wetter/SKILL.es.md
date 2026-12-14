@@ -2,7 +2,7 @@
 name: wetter
 version: 0.1.0
 type: expert
-author: ellmos
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "Usar cuando se consulten las condiciones meteorológicas actuales o el pronóstico para los próximos 3 días de una localidad o coordenadas (ej. 'qué tiempo hace en...', 'pronóstico del tiempo para mañana', 'probabilidad de lluvia hoy', /wetter). Obtiene datos meteorológicos en tiempo real a través de wttr.in sin necesidad de clave de API. NO usar para datos de investigación climática histórica ni astronomía."

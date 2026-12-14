@@ -2,7 +2,7 @@
 name: formbuilder-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Verwenden, wenn Formularbeschreibungen, Formular-JSON oder Schemata auf Struktur, Barrierefreiheit und Validierung geprüft werden sollen (z. B. 'Formularstruktur prüfen', 'Formularvalidierung analysieren', 'Barrierefreiheit von Formular', /formbuilder-reader). Prüft Eingabefelder, Fehlermeldungen, Usability und Barrierefreiheitsstandards (WCAG). NICHT verwenden für die dynamische Ausführung von Web-Workflows (dafür web/web-reading)."

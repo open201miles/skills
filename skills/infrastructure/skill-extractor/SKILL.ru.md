@@ -15,7 +15,7 @@ tags: [skills, extraction, transcript, chatverlauf, meta, dedup, neutralisierung
 language: ru
 status: active
 dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
-provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None', 'origin_repo': 'github.com/ellmos-ai/skills', 'last_sync_from_origin': 'None', 'last_sync_to_origin': 'None', 'local_changes_since_sync': False}
+provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None', 'origin_repo': 'github.com/open201miles/skills', 'last_sync_from_origin': 'None', 'last_sync_to_origin': 'None', 'local_changes_since_sync': False}
 ---
 
 <img src="banner.png" width="100%" alt="skill-extractor banner">
@@ -90,7 +90,7 @@ provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None'
 
 ### 7. Регистрация и тестирование
 
-- Разместить в библиотеке (правильная категория) и развернуть в окружении (здесь: `python skill_sync.py deploy <name>` — для первичной установки требуется явное указание имени).
+- Разместить в библиотеке (правильная категория) и развернуть в окружении (здесь: `python skill_sync.py deploy --provider claude <name> --apply --confirm DEPLOY` — для первичной установки требуется явное указание имени).
 - Тест триггера: Сформулируйте 2–3 реалистичных промпта, которые должны активировать навык, и проверьте, срабатывает ли description.
 - Для полного цикла оценки (тестовые случаи, сравнение с базовым уровнем, оптимизация описания) используйте `skill-creator`, если он установлен — данный навык является экстрактором, а не тестовой лабораторией.
 - Ведение индекса/маршрутизации: Обновите навыки поиска/индекса навыков при их наличии (здесь: `code-skill-index`, таблица маршрутизации `skill-finder`).

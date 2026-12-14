@@ -2,7 +2,7 @@
 name: foerderplaner
 version: 2.0.0
 type: skill
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Use when planning individual educational support plans, differentiated learning activities, or pedagogical interventions (e.g. 'create learning support plan', 'differentiate lesson', 'plan individual support goals', /foerderplaner). Designs structured, neutral pedagogical support concepts without personal data leaks. Do NOT use for generating standalone worksheets (use worksheet-generator)."

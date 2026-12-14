@@ -2,7 +2,7 @@
 name: medizin-daten
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "Use when recording medical records, lab results, diagnoses, and examination schedules in a strictly private local SQLite store (e.g. 'store private medical record', 'track lab values locally', 'save clinical examination plan', /medizin-daten). Maintains medical history locally with zero cloud transmission. Do NOT use for automated clinical diagnoses or acute medical triage."

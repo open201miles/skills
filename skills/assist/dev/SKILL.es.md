@@ -2,7 +2,7 @@
 name: dev
 version: 0.1.0
 type: expert
-author: ellmos
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "Usar cuando se necesite una vista general rápida de desarrollo de un proyecto mediante escaneo sin interfaz y enrutar a las herramientas de código disponibles (ej. 'escanear estado del proyecto', 'analizar estructura del repo', 'enrutar a herramientas de código', /dev). Proporciona inspección rápida y direccionamiento hacia CodeCommander y ellmos-code-tools sin almacén persistente. NO usar para bucles de desarrollo autónomos (usar dev/dev-soft-agent)."

@@ -5,7 +5,7 @@ type: skill
 author: Lukas Geiger + Claude
 created: 2026-10-31
 updated: 2026-10-31
-description: "Escaneo de seguridad, independiente del proveedor, de un repositorio propio: modelo de amenazas, división por límite de confianza, revisión dirigida por paquete (injection, authn/authz, secretos, criptografía, deserialización, rutas, SSRF, configuración, uso de dependencias vulnerables), candidatos con evidencia en findings.json y un coverage.json honesto. Modos standard y deep. Usar para 'security scan', 'revisar este repo en busca de vulnerabilidades', 'security review', 'escaneo completo', 'importar el resultado de un escáner al formato ellmos'. Incluye el adaptador para /claude-security y codex-security. Solo cambios/PR: sec-diff-scan. Refutar candidatos: sec-validate. Importar informes ajenos: sec-triage. Informe: sec-report."
+description: "Escaneo de seguridad, independiente del proveedor, de un repositorio propio: modelo de amenazas, división por límite de confianza, revisión dirigida por paquete (injection, authn/authz, secretos, criptografía, deserialización, rutas, SSRF, configuración, uso de dependencias vulnerables), candidatos con evidencia en findings.json y un coverage.json honesto. Modos standard y deep. Usar para 'security scan', 'revisar este repo en busca de vulnerabilidades', 'security review', 'escaneo completo', 'importar el resultado de un escáner al formato open201miles'. Incluye el adaptador para /claude-security y codex-security. Solo cambios/PR: sec-diff-scan. Refutar candidatos: sec-validate. Importar informes ajenos: sec-triage. Informe: sec-report."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-scan
 
-Núcleo de la familia de seguridad ellmos. El contrato común (fases, archivos, ciclo de vida, severidad, reglas, adaptadores) está en `references/contract.md`, los esquemas en `schemas/`, el validador en `scripts/secfind.py` + `scripts/seclib.py` (solo biblioteca estándar). Este skill cita el contrato y no lo repite. Vecinos: `sec-threat-model`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`.
+Núcleo de la familia de seguridad open201miles. El contrato común (fases, archivos, ciclo de vida, severidad, reglas, adaptadores) está en `references/contract.md`, los esquemas en `schemas/`, el validador en `scripts/secfind.py` + `scripts/seclib.py` (solo biblioteca estándar). Este skill cita el contrato y no lo repite. Vecinos: `sec-threat-model`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`.
 
 ## Modos
 

@@ -2,7 +2,7 @@
 name: finanz-versicherung
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Utiliser pour organiser et synthétiser des documents financiers, polices d'assurance ou contrats personnels/professionnels (ex. 'classer mes contrats d'assurance', 'structurer mes documents financiers', 'suivi des échéances de contrats', /finanz-versicherung). Établit des vues d'ensemble neutres, calendriers d'échéances et check-lists sans conseil financier ou juridique. Ne PAS utiliser pour du conseil fiscal ou des recommandations d'investissement."

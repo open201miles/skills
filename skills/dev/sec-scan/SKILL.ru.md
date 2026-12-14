@@ -5,7 +5,7 @@ type: skill
 author: Lukas Geiger + Claude
 created: 2026-10-31
 updated: 2026-10-31
-description: "Независимое от провайдера сканирование безопасности собственного репозитория: модель угроз, разделение по границам доверия, целевая проверка по пакетам (injection, authn/authz, секреты, криптография, десериализация, пути, SSRF, конфигурация, использование уязвимых зависимостей), кандидаты с доказательствами в findings.json и честный coverage.json. Режимы standard и deep. Использовать для 'security scan', 'проверить репозиторий на уязвимости', 'security review', 'полное сканирование', 'импортировать результат сканера в формат ellmos'. Включает адаптер для /claude-security и codex-security. Только изменения/PR: sec-diff-scan. Опровержение кандидатов: sec-validate. Импорт чужих отчётов: sec-triage. Отчёт: sec-report."
+description: "Независимое от провайдера сканирование безопасности собственного репозитория: модель угроз, разделение по границам доверия, целевая проверка по пакетам (injection, authn/authz, секреты, криптография, десериализация, пути, SSRF, конфигурация, использование уязвимых зависимостей), кандидаты с доказательствами в findings.json и честный coverage.json. Режимы standard и deep. Использовать для 'security scan', 'проверить репозиторий на уязвимости', 'security review', 'полное сканирование', 'импортировать результат сканера в формат open201miles'. Включает адаптер для /claude-security и codex-security. Только изменения/PR: sec-diff-scan. Опровержение кандидатов: sec-validate. Импорт чужих отчётов: sec-triage. Отчёт: sec-report."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-scan
 
-Ядро семейства навыков безопасности ellmos. Общий контракт (фазы, файлы, жизненный цикл, серьёзность, правила, адаптеры) находится в `references/contract.md`, схемы - в `schemas/`, валидатор - в `scripts/secfind.py` + `scripts/seclib.py` (только стандартная библиотека). Этот навык ссылается на контракт и не повторяет его. Соседи: `sec-threat-model`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`.
+Ядро семейства навыков безопасности open201miles. Общий контракт (фазы, файлы, жизненный цикл, серьёзность, правила, адаптеры) находится в `references/contract.md`, схемы - в `schemas/`, валидатор - в `scripts/secfind.py` + `scripts/seclib.py` (только стандартная библиотека). Этот навык ссылается на контракт и не повторяет его. Соседи: `sec-threat-model`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`.
 
 ## Режимы
 

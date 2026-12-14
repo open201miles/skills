@@ -5,7 +5,7 @@ type: skill
 author: Lukas Geiger + Claude
 created: 2026-10-31
 updated: 2026-10-31
-description: "对自有代码仓库做与供应商无关的安全扫描：威胁模型、按信任边界拆分、逐包定向审查（注入、认证/授权、密钥、加密、反序列化、路径、SSRF、配置、已知漏洞依赖的使用方式），将带证据的候选项写入 findings.json，并给出如实的 coverage.json。提供 standard 与 deep 两种模式。适用于「安全扫描」「检查这个仓库有没有漏洞」「安全审查」「完整扫描」「把扫描器结果导入 ellmos 格式」。包含 /claude-security 与 codex-security 的适配器。仅针对变更/PR：sec-diff-scan。反驳候选项：sec-validate。导入外部报告：sec-triage。报告：sec-report。"
+description: "对自有代码仓库做与供应商无关的安全扫描：威胁模型、按信任边界拆分、逐包定向审查（注入、认证/授权、密钥、加密、反序列化、路径、SSRF、配置、已知漏洞依赖的使用方式），将带证据的候选项写入 findings.json，并给出如实的 coverage.json。提供 standard 与 deep 两种模式。适用于「安全扫描」「检查这个仓库有没有漏洞」「安全审查」「完整扫描」「把扫描器结果导入 open201miles 格式」。包含 /claude-security 与 codex-security 的适配器。仅针对变更/PR：sec-diff-scan。反驳候选项：sec-validate。导入外部报告：sec-triage。报告：sec-report。"
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-scan
 
-ellmos 安全技能家族的核心。共享契约（阶段、文件、生命周期、严重度、规则、适配器）位于 `references/contract.md`，模式（schema）位于 `schemas/`，校验器位于 `scripts/secfind.py` + `scripts/seclib.py`（仅使用标准库）。本技能引用该契约而不重复其内容。相邻技能：`sec-threat-model`、`sec-diff-scan`、`sec-validate`、`sec-triage`、`sec-report`。
+open201miles 安全技能家族的核心。共享契约（阶段、文件、生命周期、严重度、规则、适配器）位于 `references/contract.md`，模式（schema）位于 `schemas/`，校验器位于 `scripts/secfind.py` + `scripts/seclib.py`（仅使用标准库）。本技能引用该契约而不重复其内容。相邻技能：`sec-threat-model`、`sec-diff-scan`、`sec-validate`、`sec-triage`、`sec-report`。
 
 ## 模式
 

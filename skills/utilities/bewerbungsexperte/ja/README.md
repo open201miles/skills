@@ -2,7 +2,7 @@
 name: bewerbungsexperte
 version: 1.1.0
 type: expert
-author: BACH Team / ellmos (standalone port)
+author: BACH Team / open201miles (standalone port)
 created: 2026-01-25
 updated: 2026-06-22
 description: 応募プロセス全体のためのスペシャリスト。求人情報の分析、プロフィール（LinkedIn/CV）の最適化、テーラーメイドのカバーレターの生成を行います。SQLiteデータベースとフォルダ構造からASCII履歴書を生成します。cv_generator.py はスタンドアロンで移植されており、BACHランタイムは不要です。

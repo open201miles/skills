@@ -1,10 +1,10 @@
 # Third-Party Licenses & Software Inventory
 
-Project: ellmos-skills (ellmos-ai/skills)
+Project: open201miles/skills (package: ellmos-skills, formerly ellmos)
 Audited: 2026-10-09 against Level 1 SBOM and runtime invariants.
 License: MIT License (see LICENSE and NOTICE)
 Contributing: CONTRIBUTING.md
-Repository: https://github.com/ellmos-ai/skills
+Repository: https://github.com/open201miles/skills
 Umbrella Collective: open-bricks (https://github.com/open-bricks)
 
 ## Project License
@@ -30,6 +30,8 @@ The repository redistributes curated, externally authored skills under permissiv
 | Skill / Path | Upstream Repository | Upstream Author | License | Notice & Boundary |
 |---|---|---|---|---|
 | skills/third-party/grilling | mattpocock/skills | Matt Pocock | MIT | Core interrogation protocol. Upstream LICENSE preserved. |
+| skills/third-party/taste-skill | Leonxlnx/taste-skill | Leonxlnx | MIT | Anti-slop frontend skill; copy matches upstream commit 3c7017d (2026-05-26). Upstream LICENSE preserved. |
+| skills/third-party/impeccable | pbakaus/impeccable | Paul Bakaus | Apache-2.0 | Frontend design skill at commit 6a5c946804d4 (2026-12-13), without scripts/ and hooks. Upstream LICENSE and NOTICE.md preserved; changes listed in its SKILL.md. |
 
 ## Direct Build and Development Dependencies
 
@@ -39,7 +41,7 @@ The following tools are utilized exclusively for offline automated testing, code
 |---|---|---|---|---|
 | pytest | Development test runner | >=7.0 | MIT | https://pytest.org/ |
 | ruff | Development linter | >=0.1.0 | MIT / Apache-2.0 | https://github.com/astral-sh/ruff |
-| setuptools | Build backend | >=61.0 | MIT | https://github.com/pypa/setuptools |
+| setuptools | Build backend | >=77.0.0 | MIT | https://github.com/pypa/setuptools |
 
 ## Zero-Copyleft Guarantee & Unprivileged Execution
 

@@ -36,7 +36,7 @@ provenance:
   origin: "custom"
   origin_path: null
   origin_version: null
-  origin_repo: "github.com/ellmos-ai/skills"
+  origin_repo: "github.com/open201miles/skills"
   last_sync_from_origin: null
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -62,10 +62,10 @@ genuino que hasta ahora solo existe en una versión** (una contribución externa
 idioma no principal, un cambio que llegó primero a la versión secundaria, o pérdida de
 contenido por una reescritura de historial, etc.). El proceso original solo conocía
 "añadirlo en EN o DE y luego distribuirlo a todos" — ningún caso para contenido que existe
-solo en una versión. Caso de referencia: el PR #1 de `ellmos-ai/skills` añadió un enlace de
+solo en una versión. Caso de referencia: el PR #1 de `open201miles/skills` añadió un enlace de
 descubrimiento en chino solo en README.md; una reescritura de historial posterior lo
 volvió a perder porque ningún paso comprobaba si existía contenido sin equivalente en
-ninguna otra versión (T-20260926-967984806).
+ninguna otra versión.
 
 - **Comprobar, no asumir:** Antes de la comparación real (Paso 3), comparar contra el
   último estado sincronizado conocido (o directamente contra las otras versiones) y buscar
@@ -91,7 +91,7 @@ ninguna otra versión (T-20260926-967984806).
   (a) **traducir y adoptar en TODAS las versiones** — el caso normal para contenido
   relevante en general;
   (b) **deliberadamente limitado a uno/varios idioma(s)** ("lang-only") — cuando el
-  contenido solo aplica a ese público (caso de referencia T-20260926-967984806: un enlace
+  contenido solo aplica a ese público (caso de referencia: un enlace
   de descubrimiento en chino no es relevante para lectores de DE/ES/JA/RU; traducirlo a las
   seis versiones fue en sí el error — corrección del usuario tras la primera versión de
   este paso). Marca: **`<!-- lang-only: <código>[,<código>...] --> … <!-- /lang-only -->`**
@@ -214,7 +214,7 @@ Tarea: "Comprobar si el artículo está sincronizado en DE y EN."
   idioma: `README_zh-CN.md` y `README_zh_CN.md` producen ambos `zh-cn`.
 
 ### 1.2.0 (2026-09-26)
-- Añadido el Paso 0 "Detectar contenido en un solo idioma" (T-20260926-967984806): la
+- Añadido el Paso 0 "Detectar contenido en un solo idioma": la
   divergencia puede ser contenido nuevo aún no propagado en vez de desactualización; tres
   salidas (traducir a todas partes / marcar lang-only / escalar como conflicto), nunca
   borrado silencioso. Nueva marca `<!-- lang-only: <código> -->` para contenido

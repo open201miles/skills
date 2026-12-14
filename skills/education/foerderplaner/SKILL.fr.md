@@ -2,7 +2,7 @@
 name: foerderplaner
 version: 2.0.0
 type: skill
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Utiliser pour concevoir des plans d'accompagnement éducatif individualisés, des activités différenciées ou des interventions pédagogiques (ex. 'créer un plan d'aide individualisé', 'différencier la séance', 'définir des objectifs de soutien', /foerderplaner). Élabore des propositions d'accompagnement neutres et structurées sans fuite de données personnelles. Ne PAS utiliser pour générer de simples fiches d'exercices (utiliser worksheet-generator)."

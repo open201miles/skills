@@ -2,7 +2,7 @@
 name: medizin-daten
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "当在高度隐私的本地 SQLite 数据库中记录就诊病历、化验结果、诊断报告及体检复查日程时使用（例如 '本地保存个人就诊记录'、'本地跟踪化验指标'、'制定临床检查计划'、/medizin-daten）。在本地严密保护敏感医疗历史数据，绝不上传云端。切勿用于自动化临床诊断或急症分诊。"

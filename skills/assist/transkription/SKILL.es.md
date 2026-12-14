@@ -2,7 +2,7 @@
 name: transkription
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "Usar cuando se transcriban archivos de audio o vídeo locales a texto escrito (ej. 'transcribir archivo de audio', 'convertir voz en texto', 'transcribir nota de voz', /transkription). Emplea Whisper o Vosk como motor local sin conexión con respaldo automático. NO usar para descargar subtítulos de YouTube en línea (usar utilities/video-transcriber)."

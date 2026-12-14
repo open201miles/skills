@@ -5,7 +5,7 @@ type: skill
 author: Lukas Geiger + Claude
 created: 2026-10-31
 updated: 2026-10-31
-description: "Convierte hallazgos existentes (informes de escáneres, SARIF, GitHub code scanning, Dependabot, tickets) al formato findings.json de la familia de seguridad ellmos, los deduplica por id, fija severidad y prioridad según la política de seguridad del repositorio (SECURITY.md) y enlaza tickets. Solo evaluación estática. Usar para 'clasificar estos resultados de escaneo', 'priorizar alertas de Dependabot', 'importar hallazgos de code scanning', 'ordenar el backlog de hallazgos de seguridad'. Encontrar nuevas vulnerabilidades: sec-scan. Refutar o reproducir: sec-validate. Informe: sec-report."
+description: "Convierte hallazgos existentes (informes de escáneres, SARIF, GitHub code scanning, Dependabot, tickets) al formato findings.json de la familia de seguridad open201miles, los deduplica por id, fija severidad y prioridad según la política de seguridad del repositorio (SECURITY.md) y enlaza tickets. Solo evaluación estática. Usar para 'clasificar estos resultados de escaneo', 'priorizar alertas de Dependabot', 'importar hallazgos de code scanning', 'ordenar el backlog de hallazgos de seguridad'. Encontrar nuevas vulnerabilidades: sec-scan. Refutar o reproducir: sec-validate. Informe: sec-report."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-triage
 
-Fase 4 de la familia de seguridad ellmos. Contrato: `sec-scan/references/contract.md` (archivos 1, ciclo de vida 2, severidad 3, id 4, reglas 6). Validador: `sec-scan/scripts/secfind.py`. **Solo evidencia estática:** sin nuevos descubrimientos (`sec-scan`), sin validación en tiempo de ejecución (`sec-validate`).
+Fase 4 de la familia de seguridad open201miles. Contrato: `sec-scan/references/contract.md` (archivos 1, ciclo de vida 2, severidad 3, id 4, reglas 6). Validador: `sec-scan/scripts/secfind.py`. **Solo evidencia estática:** sin nuevos descubrimientos (`sec-scan`), sin validación en tiempo de ejecución (`sec-validate`).
 
 ## Entrada
 

@@ -2,7 +2,7 @@
 name: voice
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Verwenden, wenn Sprachaufnahmen, Transkriptionen und Text-to-Speech (TTS) zu einer durchgängigen Sprach-Pipeline kombiniert werden sollen (z. B. 'Sprachausgabe planen', 'Voice-Pipeline einrichten', 'Sprachinteraktion konfigurieren', /voice). Koordiniert modulare Audiowerkzeuge für Aufnahme, Transkription und Sprachsynthese. NICHT verwenden für reine Audio-Transkription bestehender Dateien (dafür assist/transkription)."

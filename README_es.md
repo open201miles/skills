@@ -1,4 +1,4 @@
-<img src="assets/banner_v2.svg" width="100%" alt="Banner de ellmos skills">
+<img src="assets/banner_v2.svg" width="100%" alt="Banner de open201miles skills">
 
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/Language-English-2563eb" alt="English"></a>
@@ -9,17 +9,19 @@
   <a href="README_zh.md"><img src="https://img.shields.io/badge/语言-简体中文-059669" alt="简体中文"></a>
 </p>
 
-# ellmos skills
+# open201miles skills
+
+> *Anteriormente conocido como **ellmos skills** (`ellmos-skills`) — parte del ecosistema **open201miles** (`mile201`).*
 
 **Documentación en seis idiomas** · [Contexto legible por máquinas](llms.txt) · **🗺️ [Explora la biblioteca de skills online](https://ellmos-ai.github.io/skills.html)** — lee y copia cualquier skill público en el navegador
 
 > Biblioteca portátil de skills de IA para flujos `SKILL.md` al estilo Claude Code, configuraciones de agentes compatibles con Codex, BACH y otros entornos de agentes LLM local-first.
 
-[![CI: Tests](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml)
+[![CI: Tests](https://github.com/open201miles/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/skills/actions/workflows/tests.yml)
 [![Licencia: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Skills: 120 registrados](https://img.shields.io/badge/Skills-120%20Tracked-brightgreen.svg)](SKILLS-MAP.md)
 [![Python: >=3.10 | 3.13](https://img.shields.io/badge/Python->=3.10%20|%203.13-3776AB.svg?logo=python&logoColor=white)](https://python.org)
-[![Organización: ellmos-ai](https://img.shields.io/badge/organizaci%C3%B3n-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
+[![Organización: open201miles](https://img.shields.io/badge/organizaci%C3%B3n-open201miles-blue.svg)](https://github.com/open201miles)
 [![Paraguas: open-bricks](https://img.shields.io/badge/paraguas-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![Preparado para LLM: llms.txt](https://img.shields.io/badge/LLM--Ready-llms.txt-purple.svg)](llms.txt)
 
@@ -28,13 +30,13 @@
 
 > [!IMPORTANT]
 > **¿Estás leyendo una copia?** La versión canónica y siempre actualizada vive en
-> **[github.com/ellmos-ai/skills](https://github.com/ellmos-ai/skills)**.
+> **[github.com/open201miles/skills](https://github.com/open201miles/skills)**.
 > Los forks y espejos **no** se actualizan automáticamente y pueden estar muchos commits
 > atrasados. Comprueba la fuente antes de basarte en su contenido.
 
 **Enlaces rápidos:** [Primeros pasos](#primeros-pasos) · [Skills destacados](#skills-destacados) · [Skills](skills/) · [Mapa de skills](SKILLS-MAP.md) · [Convenciones](docs/CONVENTIONS.md) · [Cambios](CHANGELOG.md)
 
-Este repositorio es el catálogo reutilizable de skills del ecosistema ellmos. Contiene procesos independientes, flujos de desarrollo, asistentes de investigación, métodos orientados a terapia, manuales de infraestructura y utilidades en un formato `SKILL.md` compatible con Anthropic. Cada skill incluye sus metadatos en el frontmatter YAML para que los entornos puedan inspeccionar procedencia, compatibilidad y dependencias sin una registry central.
+Este repositorio es el catálogo reutilizable de skills del ecosistema open201miles (anteriormente ellmos). Contiene procesos independientes, flujos de desarrollo, asistentes de investigación, métodos orientados a terapia, manuales de infraestructura y utilidades en un formato `SKILL.md` compatible con Anthropic. Cada skill incluye sus metadatos en el frontmatter YAML para que los entornos puedan inspeccionar procedencia, compatibilidad y dependencias sin una registry central.
 
 ## Arquitectura del sistema
 
@@ -144,11 +146,11 @@ Estos skills son buenos puntos de entrada porque coordinan herramientas, reducen
 
 Las carpetas públicas contienen únicamente métodos portátiles y assets neutrales. Adaptadores ligados a apps o hosts, cuentas, bases de datos, rutas locales, datos reales y preferencias personales pertenecen a un perfil o fork privado. El gate de privacidad rechaza rutas de usuario concretas, hosts privados conocidos, patrones de token y archivos ignorados añadidos por error.
 
-`foerderplaner` solo cubre planificación educativa y de apoyo. La generación general de informes vive en [`report-forge`](https://github.com/ellmos-ai/report-forge); las plantillas personales de informes permanecen privadas.
+`foerderplaner` solo cubre planificación educativa y de apoyo. La generación general de informes vive en [`report-forge`](https://github.com/open201miles/report-forge); las plantillas personales de informes permanecen privadas.
 
 `build-your-users-mind` y `decision-avatar` son los núcleos públicos para modelos autorizados de usuario; los avatares personales identificados son privados. Los flujos operativos de Store son exclusivamente privados y no se distribuyen. `law-checker` es el módulo público de orientación jurídica; los flujos privados de departamento jurídico tampoco se publican.
 
-El catálogo público contiene únicamente skills propios de Ellmos. Los skills de terceros no se republican con un autor de Ellmos. Por ello, `registry/components.json` es solo un índice público reducido; las evaluaciones internas, clasificaciones de privacidad y la registry completa permanecen en un repositorio No-Push separado.
+El catálogo público contiene únicamente skills propios de open201miles (anteriormente Ellmos). Los skills de terceros no se republican con un autor de open201miles. Por ello, `registry/components.json` es solo un índice público reducido; las evaluaciones internas, clasificaciones de privacidad y la registry completa permanecen en un repositorio No-Push separado.
 
 ## Skills educativos
 
@@ -196,20 +198,20 @@ aquí a medida que están disponibles (no ejecutadas ni encargadas por este proy
 
 ## Contexto de búsqueda
 
-Usa la cadena canónica `ellmos-ai/skills` al enlazar o indexar el proyecto. Es un catálogo reutilizable, no un servidor MCP, un SaaS, un marketplace ni un instalador de skills privados.
+Usa la cadena canónica `open201miles/skills` al enlazar o indexar el proyecto. Es un catálogo reutilizable, no un servidor MCP, un SaaS, un marketplace ni un instalador de skills privados.
 
 ## Proyectos relacionados
 
 | Proyecto | Organización | Función |
 |---|---|---|
 | [BACH](https://github.com/ellmos-ai/bach) | `ellmos-ai` | Sistema operativo textual completo para LLM |
-| [ellmos-controlcenter-mcp](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | `ellmos-ai` | Servidor MCP unificado de herramientas y perfiles |
-| [system-explorer](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | Composición de flotas de agentes y exploración del sistema |
-| [workflowhooker](https://github.com/ellmos-ai/workflowhooker) | `ellmos-ai` | Despachador transaccional de hooks de flujo de trabajo |
-| [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | `ellmos-ai` | Sincronización offline-first y retención de snapshots |
-| [MarbleRun](https://github.com/ellmos-ai/MarbleRun) | `ellmos-ai` | Framework de automatización local-first para cadenas de agentes LLM |
-| [gardener](https://github.com/ellmos-ai/gardener) | `ellmos-ai` | Índice de memoria curado multi-fuente para sistemas agénticos |
-| [usmc](https://github.com/ellmos-ai/usmc) | `ellmos-ai` | Memoria SQLite local y contexto compartido entre agentes |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `open201miles` | Servidor MCP unificado de herramientas y perfiles |
+| [system-explorer](https://github.com/open201miles/system-explorer) | `open201miles` | Composición de flotas de agentes y exploración del sistema |
+| [workflowhooker](https://github.com/open201miles/workflowhooker) | `open201miles` | Despachador transaccional de hooks de flujo de trabajo |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `open201miles` | Sincronización offline-first y retención de snapshots |
+| [MarbleRun](https://github.com/open201miles/marblerun) | `open201miles` | Framework de automatización local-first para cadenas de agentes LLM |
+| [gardener](https://github.com/open201miles/gardener) | `open201miles` | Índice de memoria curado multi-fuente para sistemas agénticos |
+| [usmc](https://github.com/open201miles/usmc) | `open201miles` | Memoria SQLite local y contexto compartido entre agentes |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | Suite de estación de trabajo para desarrolladores de escritorio |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | Editor de código multilenguaje y entorno sandbox |
 

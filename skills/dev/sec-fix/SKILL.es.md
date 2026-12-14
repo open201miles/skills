@@ -24,7 +24,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-fix - parche de seguridad mínimo
 
-La fase «fix» de la familia de seguridad ellmos. Contrato: `sec-scan/references/contract.md` (directorio §1, ciclo de vida §2, reglas §6). Aquí solo se describe la aplicación.
+La fase «fix» de la familia de seguridad open201miles. Contrato: `sec-scan/references/contract.md` (directorio §1, ciclo de vida §2, reglas §6). Aquí solo se describe la aplicación.
 
 ## Cuándo (y cuándo no)
 

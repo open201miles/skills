@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ellmos-ai/skills/schemas/public-component-v1.schema.json",
+  "$id": "https://github.com/open201miles/skills/schemas/public-component-v1.schema.json",
   "title": "Ellmos public skill catalog",
   "type": "object",
   "additionalProperties": false,
@@ -45,6 +45,9 @@
           "version": {"type": "string"},
           "status": {"type": "string"},
           "description": {"type": "string"},
+          "third_party": {"type": "boolean"},
+          "upstream": {"type": "string"},
+          "license": {"type": "string"},
           "localizations": {
             "description": "Additive documentation-discovery metadata, not a language-quality certification.",
             "type": "array",

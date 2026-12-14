@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-report
 
-Fase final de la familia de seguridad ellmos. Contrato: `sec-scan/references/contract.md` (archivos 1, severidad 3, cobertura 5, reglas 6). El script importa `seclib` de la carpeta hermana `sec-scan/scripts` (en el repo `skills/dev/` y en un despliegue plano `~/.claude/skills/`; ambas carpetas deben estar una junto a la otra). Solo biblioteca estándar.
+Fase final de la familia de seguridad open201miles. Contrato: `sec-scan/references/contract.md` (archivos 1, severidad 3, cobertura 5, reglas 6). El script importa `seclib` de la carpeta hermana `sec-scan/scripts` (en el repo `skills/dev/` y en un despliegue plano `~/.claude/skills/`; ambas carpetas deben estar una junto a la otra). Solo biblioteca estándar.
 
 ## Uso
 

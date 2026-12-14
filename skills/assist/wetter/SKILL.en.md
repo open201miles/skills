@@ -2,7 +2,7 @@
 name: wetter
 version: 0.1.0
 type: expert
-author: ellmos
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "Use when querying current weather conditions or 3-day weather forecasts for a city or coordinates (e.g. 'what is the weather in...', 'weather forecast for tomorrow', 'rain forecast today', /wetter). Fetches real-time weather and forecasts via wttr.in with zero API key requirement. Do NOT use for historical climate research data or astronomical models."

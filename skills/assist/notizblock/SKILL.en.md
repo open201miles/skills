@@ -2,7 +2,7 @@
 name: notizblock
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Use when capturing, structuring, or synthesizing spontaneous notes, thoughts, and text snippets app-agnostically (e.g. 'quick note', 'organize thoughts', 'summarize scratch notes', /notizblock). Captures and condenses freeform notes without dependency on specific proprietary note apps. Do NOT use for deep research briefings (use assist/dossier-briefing) or incident logs (use infrastructure/incident-notes)."

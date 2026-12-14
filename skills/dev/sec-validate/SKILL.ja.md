@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-validate
 
-ellmos セキュリティファミリーのフェーズ 3。コントラクト：`sec-scan/references/contract.md`（ライフサイクル 2、重大度 3、ルール 6）。バリデーター：`sec-scan/scripts/secfind.py`。姿勢：**確認するのではなく、反証する。** 反証の試みが失敗したときに限り、候補は `validated` とみなされる。
+open201miles セキュリティファミリーのフェーズ 3。コントラクト：`sec-scan/references/contract.md`（ライフサイクル 2、重大度 3、ルール 6）。バリデーター：`sec-scan/scripts/secfind.py`。姿勢：**確認するのではなく、反証する。** 反証の試みが失敗したときに限り、候補は `validated` とみなされる。
 
 ## 入力と独立性
 

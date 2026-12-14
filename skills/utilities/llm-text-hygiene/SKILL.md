@@ -1,10 +1,10 @@
 ---
 name: llm-text-hygiene
-version: 1.2.0
+version: 1.2.1
 type: skill
 author: Lukas Geiger
 created: 2026-07-04
-updated: 2026-11-06
+updated: 2026-11-22
 description: "Verwenden, wenn ein fertiger Text (Paper, Abschlussarbeit, README, Newsletter, Doku, Sprachfassungen) veröffentlicht oder hochgeladen werden soll und noch Spuren seiner Entstehung tragen könnte: Chat-Reste ('wie besprochen', 'Hier ist die überarbeitete Fassung'), Platzhalter (TODO, '[Quelle einfügen]'), Dank an ChatGPT & Co., LLM-Stilmarker ('delve', 'es ist wichtig zu betonen') oder eine fehlende bzw. nicht mehr zutreffende KI-Offenlegung: 'vor dem Upload prüfen', 'nimm die KI-Reste raus', 'sind noch Platzhalter drin', 'passt die KI-Offenlegung', /llm-text-hygiene. Scannt, bereinigt eindeutige Fälle vorsichtig über alle Sprachfassungen, korrigiert die Offenlegung und listet Stilbefunde nur auf; ändert nie den Inhalt und schreibt nicht die Stimme der Autorin bzw. des Autors um. NICHT verwenden, um neuen Text zu schreiben (Bewerbungen: bewerbungsexperte), kaputte Kodierung oder Umlaute zu reparieren oder zwischen Optionen zu wählen (decide)."
 standalone: true
 anthropic_compatible: true
@@ -18,12 +18,7 @@ dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
 
 <img src="banner.png" width="100%" alt="llm-text-hygiene banner">
 
-> **Deutsch** — Offizielle Deutsch-Version / Documento Oficial en Deutsch.
-
-
-> **English Translation** — Official English version of `llm-text-hygiene`.
-
-
+> Deutsche Originalfassung. Weitere Sprachen: [EN](SKILL.en.md) · [FR](SKILL.fr.md) · [ES](SKILL.es.md) · [JA](SKILL.ja.md) · [RU](SKILL.ru.md) · [ZH](SKILL.zh.md)
 
 # LLM-Text-Hygiene — KI-Spuren aus fertigen Texten entfernen (Deutsch)
 
@@ -99,7 +94,7 @@ Skills; das Ziel ist ein Text ohne Fremdkörper.
    Projekt pro Lauf, Registry als Gedächtnis).
 
 **Optionales Werkzeug für Klasse 5 und AI-Disclosure:** Auf ausdrücklichen Nutzerwunsch —
-nie automatisch — kann [`pasta-press`](https://github.com/ellmos-ai/pasta-press)
+nie automatisch — kann [`pasta-press`](https://github.com/open201miles/pasta-press)
 (öffentliches Repo, 100 % lokal über Ollama) zur Stilveredelung eingesetzt werden:
 `pastapress process <datei>` bzw. `pastapress text "…"`. Grenze aus den Red Flags oben:
 Dieser Skill poliert nicht selbst — pasta-press ersetzt nicht den Lese-Pass, und die
@@ -151,18 +146,21 @@ Auftrag: „Prüf das Paper vor dem Upload auf KI-Rückstände."
 - `bilingual-doc-sync` — Synchronhaltung der Sprachfassungen, in die Fixes eingepflegt werden.
 - `rotation-check` — Gerüst für den periodischen Lauf über einen Dokumentbestand.
 - `textproduction` — Text-Erzeugung (dieser Skill ist die QA danach).
-- [`pasta-press`](https://github.com/ellmos-ai/pasta-press) — externes, öffentliches Werkzeug
+- [`pasta-press`](https://github.com/open201miles/pasta-press) — externes, öffentliches Werkzeug
   (kein Skill dieser Bibliothek): lokale KI-Textpresse via Ollama für Stilveredelung,
   Übersetzung und Marker-Entfernung. Optional für Klasse 5, nur auf Nutzerwunsch — dieser
   Skill poliert nicht selbst (siehe Red Flags und Ablauf).
 
 ## Änderungsprotokoll
 
+### 1.2.1 (2026-11-22)
+- Sprachhinweis korrigiert
+
 ### 1.2.0 (2026-11-06)
 - Beschreibung mit klarem Auslöser und Abgrenzung neu gefasst (Regel aus docs/CONVENTIONS.md): Einsatzsituation, typische Nutzerformulierungen und Slash-Befehl vorn, Nachbar-Skills in einer NICHT-verwenden-Klausel.
 
 ### 1.1.0 (2026-09-27)
-- `pasta-press` (öffentliches Repo `ellmos-ai/pasta-press`) als optionales Werkzeug für
+- `pasta-press` (öffentliches Repo `open201miles/pasta-press`) als optionales Werkzeug für
   Klasse 5 (Stilmuster) und AI-Disclosure-Veredelung aufgenommen — nur auf Nutzerwunsch,
   Markerbereinigung bleibt Prüfentscheidung dieses Skills. Abschnitt „Verwandte Skills"
   zu „Verwandte Skills & Werkzeuge" erweitert. Alle sieben Sprachfassungen synchron

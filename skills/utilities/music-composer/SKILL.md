@@ -1,14 +1,11 @@
 ---
 name: music-composer
-version: 1.0.0
+version: 1.0.1
 type: tool
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-31
-updated: 2026-07-31
-description: >
-  Komponiert video-synchronisierte Hintergrundmusik aus einem Storyline-JSON
-  per lokaler Waveform-Synthese (numpy + ffmpeg). Stile: Chiptune, Ambient,
-  Electronic. Deterministisch, offline, kein Cloud-Dienst.
+updated: 2026-11-27
+description: "Verwenden, wenn zu einem Video passende Hintergrundmusik komponiert werden soll (z. B. 'Hintergrundmusik für das Video', 'Soundtrack aus Storyline', 'Chiptune-/Ambient-/Electronic-Musik erzeugen'). Komponiert video-synchronisierte Musik aus einem Storyline-JSON per lokaler Waveform-Synthese (numpy + ffmpeg); Stile Chiptune, Ambient, Electronic; deterministisch, offline, kein Cloud-Dienst."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -30,7 +27,7 @@ provenance:
     Verfahren rekonstruiert aus einem video-synchronisierten Score, komponiert
     für ein 179,5-s-Erklärvideo (5 Musikabschnitte aus 7 Story-Akten
     gemappt). Kanonische Engine: ai-media-editor-Repo, tools/compose_music.py
-    (github.com/ellmos-ai/ai-media-editor). Eine eigenständige Kopie liegt
+    (github.com/open201miles/ai-media-editor). Eine eigenständige Kopie liegt
     hier für Offline-Nutzung bei.
 ---
 

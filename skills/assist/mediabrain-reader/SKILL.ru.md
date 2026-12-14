@@ -2,7 +2,7 @@
 name: mediabrain-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Используйте для анализа и каталогизации медиатек, списков книг, фильмов или метаданных медиафайлов (например, 'анализ медиаколлекции', 'каталогизировать книги и фильмы', 'структурировать список к просмотру', /mediabrain-reader). Обрабатывает каталоги медиа независимо от сторонних приложений. НЕ используйте для скачивания субтитров к видео (используйте utilities/video-transcriber)."

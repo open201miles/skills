@@ -2,7 +2,7 @@
 name: kontaktbuch
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Use when managing address books, updating contact details, or deduplicating contact records privacy-consciously (e.g. 'save contact info', 'update address entry', 'find duplicate contacts', /kontaktbuch). Structures contact records and detects duplicate entries locally without data leakage. Do NOT use for automated public social outreach (use dev/community-outreach)."

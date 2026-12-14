@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-threat-model
 
-Фаза 1 семейства навыков безопасности ellmos (`sec-threat-model`, `sec-scan`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`). Общий контракт: `sec-scan/references/contract.md` (раздел 1 каталог сканирования, раздел 6 правила). Здесь не повторяется.
+Фаза 1 семейства навыков безопасности open201miles (`sec-threat-model`, `sec-scan`, `sec-diff-scan`, `sec-validate`, `sec-triage`, `sec-report`). Общий контракт: `sec-scan/references/contract.md` (раздел 1 каталог сканирования, раздел 6 правила). Здесь не повторяется.
 
 ## Правила
 

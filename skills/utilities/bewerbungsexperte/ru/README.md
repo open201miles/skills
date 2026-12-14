@@ -2,7 +2,7 @@
 name: bewerbungsexperte
 version: 1.1.0
 type: expert
-author: BACH Team / ellmos (standalone port)
+author: BACH Team / open201miles (standalone port)
 created: 2026-01-25
 updated: 2026-06-22
 description: Специалист по всему процессу подачи заявок на работу. Анализирует вакансии, оптимизирует профили (LinkedIn/CV) и создает индивидуальные сопроводительные письма. Генерирует резюме в формате ASCII из базы данных SQLite и структуры папок. cv_generator.py перенесен автономно -- среда выполнения BACH не требуется.

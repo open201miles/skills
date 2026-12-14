@@ -2,7 +2,7 @@
 name: foerderplaner
 version: 2.0.0
 type: skill
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Usar cuando se elaboren planes de apoyo educativo individual, actividades diferenciadas o intervenciones pedagógicas (ej. 'crear plan de apoyo educativo', 'diferenciar actividades de clase', 'planificar objetivos pedagógicos', /foerderplaner). Diseña propuestas de apoyo pedagógico estructuradas y neutrales sin exponer datos personales. NO usar para generar fichas de trabajo individuales (usar worksheet-generator)."

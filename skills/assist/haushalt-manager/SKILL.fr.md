@@ -2,7 +2,7 @@
 name: haushalt-manager
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Utiliser pour planifier les tâches ménagères, les routines d'entretien, la maintenance des équipements et la répartition des corvées (ex. 'planning des tâches ménagères', 'organiser l'entretien du logement', 'calendrier de maintenance maison', /haushalt-manager). Établit des plannings de gestion domestique clairs et indépendants de toute application. Ne PAS utiliser pour les dossiers administratifs (utiliser assist/buero) ou l'inventaire des stocks (utiliser assist/hauslagerist-reader)."

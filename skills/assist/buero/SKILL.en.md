@@ -2,7 +2,7 @@
 name: buero
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Use when organizing office paperwork, business correspondence, administrative tasks, and deadlines (e.g. 'organize office tasks', 'draft business letter', 'manage administrative deadlines', /buero). Structures office workflows, formal correspondence, and deadlines vendor-neutrally. Do NOT use for casual personal emails (use privat-mail-writer) or marketing campaigns."

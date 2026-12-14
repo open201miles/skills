@@ -2,7 +2,7 @@
 name: hauslagerist-reader
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "在庫管理シート、パントリー備蓄リスト、または出力された倉庫データを分析・整理する場合に使用する（例：'在庫エクスポートを検査'、'備蓄レベルを分析'、'在庫品リストを照合'、/hauslagerist-reader）。特定の在庫管理ソフトに縛られず、数量、最小基準値、品目リストを評価する。PCのディスク容量削減（utilities/speicherbereinigung）には使用しない。"

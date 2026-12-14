@@ -24,7 +24,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-fix - 最小化安全补丁
 
-ellmos 安全技能家族的「fix」阶段。契约：`sec-scan/references/contract.md`（目录 §1，生命周期 §2，规则 §6）。此处只描述其应用方式。
+open201miles 安全技能家族的「fix」阶段。契约：`sec-scan/references/contract.md`（目录 §1，生命周期 §2，规则 §6）。此处只描述其应用方式。
 
 ## 何时使用（以及何时不用）
 

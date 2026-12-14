@@ -2,7 +2,7 @@
 name: finanz-versicherung
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "当梳理、归档和核对个人或企业的财务单据、保险保单与合同文本时使用（例如 '整理保险保单'、'梳理财务资料'、'核对合同续约期限'、/finanz-versicherung）。在不提供法律或投资咨询的前提下输出中立清单、截止日期时间表与审查清单。切勿用于具备法律效力的税务或投资建言。"

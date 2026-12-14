@@ -2,7 +2,7 @@
 name: system-onboarding
 version: 1.2.0
 type: skill
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-05-16
 updated: 2026-11-09
 description: "新規または再インストールされたワークステーションをエージェント開発環境向けにセットアップ・初期設定する場合に使用する（例：'新しいPCをセットアップ'、'ワークステーションのオンボーディング'、'エージェント開発環境の構築'、/system-onboarding）。資格情報の漏洩を防ぎながら、OS前提条件、ランタイム、共通ルール、ポータブルスキルを安全に配備する。単一リポジトリの導入（dev/project-onboarding）には使用しない。"

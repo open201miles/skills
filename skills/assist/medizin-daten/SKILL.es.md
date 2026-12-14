@@ -2,7 +2,7 @@
 name: medizin-daten
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "Usar cuando se registren historiales médicos, resultados de laboratorio o calendarios de revisiones en una base de datos SQLite estrictamente local y privada (ej. 'guardar historial médico privado', 'registrar analíticas localmente', 'plan de revisiones clínicas', /medizin-daten). Almacena datos médicos sensibles en local sin conexión a la nube. NO usar para diagnósticos médicos automatizados ni triaje de emergencias."

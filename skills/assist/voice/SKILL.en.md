@@ -2,7 +2,7 @@
 name: voice
 version: 2.0.0
 type: assist
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Use when designing, configuring, or chaining audio recording, transcription, and text-to-speech (TTS) voice workflows (e.g. 'setup voice pipeline', 'configure TTS voice output', 'plan speech interaction', /voice). Coordinates modular audio tools for capture, transcription, and speech synthesis. Do NOT use for standalone file transcription (use assist/transkription)."

@@ -2,7 +2,7 @@
 name: transkription
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "当需要将本地音视频文件转录为书面文本时使用（例如 '转录音频文件'、'语音转文字'、'转录语音备忘录'、/transkription）。采用 Whisper 或 Vosk 作为本地离线语音识别后端，具备自动回退保障。切勿用于下载 YouTube 在线字幕（使用 utilities/video-transcriber）。"

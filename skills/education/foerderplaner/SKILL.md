@@ -2,7 +2,7 @@
 name: foerderplaner
 version: 2.0.0
 type: skill
-author: ellmos contributors
+author: open201miles contributors
 created: 2026-07-30
 updated: 2026-11-09
 description: "Verwenden, wenn Förderpläne, differenzierte Lernangebote oder sonderpädagogische Fördermaßnahmen konzipiert werden sollen (z. B. 'Förderplan erstellen', 'Lernangebote differenzieren', 'Förderziele formulieren', /foerderplaner). Erstellt neutrale, strukturierte Förderkonzepte ohne Personenbezug und Vorlagenzwang. NICHT verwenden für die Erstellung reiner Arbeitsblätter (dafür worksheet-generator)."

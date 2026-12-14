@@ -2,7 +2,7 @@
 name: tageszeitung
 version: 0.1.0
 type: assist
-author: ellmos-ai
+author: open201miles
 created: 2026-06-22
 updated: 2026-11-09
 description: "当从 RSS 订阅源和网络来源汇编定制版每日早报或个性化新闻简报时使用（例如 '制作每日早报'、'整理晨间新闻'、'导出新闻简报 PDF'、/tageszeitung）。将配置的订阅源聚合到本地 SQLite 数据库，并通过 Edge Headless 导出排版精美的 PDF。切勿用于学术文献检索综述（使用 research/research-agent）。"

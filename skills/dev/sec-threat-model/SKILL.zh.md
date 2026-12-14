@@ -23,7 +23,7 @@ provenance: {'origin': 'custom', 'origin_path': null, 'origin_version': null, 'o
 
 # sec-threat-model
 
-ellmos 安全技能家族的第 1 阶段（`sec-threat-model`、`sec-scan`、`sec-diff-scan`、`sec-validate`、`sec-triage`、`sec-report`）。共享契约：`sec-scan/references/contract.md`（第 1 节 扫描目录，第 6 节 规则）。此处不重复。
+open201miles 安全技能家族的第 1 阶段（`sec-threat-model`、`sec-scan`、`sec-diff-scan`、`sec-validate`、`sec-triage`、`sec-report`）。共享契约：`sec-scan/references/contract.md`（第 1 节 扫描目录，第 6 节 规则）。此处不重复。
 
 ## 规则
 
