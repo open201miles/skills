@@ -45,7 +45,7 @@ A provider-, LLM-, and OS-neutral skill for automated, solution-driven recommend
      [
        {
          "text_anchor": "exact substring from Textvorschlag making the software claim",
-         "repo": "ellmos-ai/workflowhooker",
+         "repo": "open201miles/workflowhooker",
          "file": "workflowhooker/cli.py",
          "lines": "103-106",
          "verbatim_code": "exact contiguous code excerpt from that file and line window"
@@ -63,16 +63,17 @@ A provider-, LLM-, and OS-neutral skill for automated, solution-driven recommend
 3. **Natural Human Comment & Anti-AI-Style Gate (Mandatory since 2026-11-03):**
    * Every draft must inspect 3–5 neighboring comments (`- **Umgebungs-Check (Ton & Länge):**`) and avoid AI-essay patterns (no Markdown headings `###`, no bold markup `**...**`, no em-dashes `—`, no structured 3+ bullet lists, max 1–3 short paragraphs, `<= 1,200` chars on Reddit/YouTube).
 4. **Organization Governance & Scope Rules (Mandatory since 2026-11-09):**
-   * **Primary Focus (`primary_orgs`):** `ellmos-ai` and Open-Bricks (`dev-bricks`, `file-bricks`, `doc-bricks`, `open-bricks`).
+   * **Primary Focus (`primary_orgs`):** `open201miles` and `13upto200`, which took over the former repositories of `ellmos-ai` and Open-Bricks (`dev-bricks`, `file-bricks`, `doc-bricks`, `open-bricks`); `ellmos-ai` still hosts `bach`. Links to any of these organizations count as sister repositories.
    * **Permanent Exclusion of `biotec-line` (`excluded_orgs: ["biotec-line"]`):** Strictly excluded from catalog sync, candidate selection, preview, verification, and outbound execution for legal/regulatory compliance.
    * **Discourse Positioning Mode for `research-line` (`discourse_only_orgs: ["research-line"]`):** Used specifically for scientific/technical discourse rather than routine tool pitches.
-5. **Anti-Spam, 2-Year Thread Age Limit & Blacklist Protection:**
+5. **Anti-Spam, 100% Relevance ("Better no post than an irrelevant one"), 2-Year Thread Age Limit & Blacklist Protection:**
    * Every post directly solves an actual technical problem raised in the target thread (< 24 months old).
+   * Strict adherence to all board and community guidelines with transparent attribution.
    * Rejected proposals, restricted subreddits, blocked platforms (`dev.to`), and excluded organizations (`biotec-line`) are enforced via `rejected_proposals.json` and `BLACKLIST.md`.
 6. **Strict Duplicate Prevention:**
    * Global `POSTVERZEICHNIS.md` index tracks every published thread URL; no thread or video is ever targeted twice.
 7. **3-Stage Quality & Attention Selection Model (`selection_tier` 1 → 2 → 3) & Platform Rotation:**
-   * **Tier 1:** Best module repositories by code quality and standalone idea with low-to-medium human attention (`views_unique_14d <= 6` and unpromoted), PLUS core ecosystem flagships (`ellmos-ai/bach`, `ellmos-ai/open-ocean`, `ellmos-ai/skills`), PLUS 17 curated standout skills (`SPECIFIC_SKILL_PROFILES`).
+   * **Tier 1:** Best module repositories by code quality and standalone idea with low-to-medium human attention (`views_unique_14d <= 6` and unpromoted), PLUS core ecosystem flagships (`ellmos-ai/bach`, `open201miles/201miles-adaptive-installer`, `open201miles/skills`), PLUS 17 curated standout skills (`SPECIFIC_SKILL_PROFILES`). All keys are the repository ids GitHub resolves today.
    * **Tier 2:** High-quality module repositories that already have higher attention (`views_unique_14d > 6` or prior promotions).
    * **Tier 3:** Smaller repositories, specialty modules, seeds, and helper tools.
 8. **Cut-and-Clue Self-Archiving:**
@@ -82,9 +83,9 @@ A provider-, LLM-, and OS-neutral skill for automated, solution-driven recommend
 
 ## 🔄 4-Phase Execution Cycle
 
-1. **Phase 1 (Monitoring Inventory):** Counts published history records as threads requiring review.
-2. **Phase 2 (Outbound Execution):** Validates approved entries, organization exclusions, blacklist, exact URL duplicates, code evidence, deterministic Claim-to-Code Evidence Contract, natural human style, and an injected publisher. Only a verified `PublishReceipt` causes local state changes.
-3. **Phase 3 (Research Task):** Selects the next repository via Fair Round-Robin and returns `needs-action`.
+1. **Phase 1 (Monitoring Inventory):** Counts published history records as threads requiring review. The core does not retrieve platform replies; that requires a separate authorized inbound adapter.
+2. **Phase 2 (Outbound Execution):** Validates approved entries, organization exclusions, blacklist, exact URL duplicates, code evidence, deterministic Claim-to-Code Evidence Contract, natural human style, and an injected publisher. Only a verified `PublishReceipt` causes local state changes. The bundled CLI adapter does not publish by itself.
+3. **Phase 3 (Research Task):** Selects the next repository via the selection model above and returns `needs-action`. A separate research step must persist a reviewed draft with a real, current, unused target URL; the core creates no placeholder target.
 4. **Phase 4 (Self-Archiving):** Moves the oldest complete entries into `_archive/`, keeps the newest entries live, and is idempotent.
 
 `--dry-run` is a pure planning mode: it does not invoke a publisher, change a file, or create a directory.
@@ -94,10 +95,19 @@ Deploy the relative, host-agnostic runtime files with `python scripts/deploy_run
 
 ---
 
+## ⚙️ Multi-Scheduler & Multi-Agent Operations
+
+- **Antigravity Sidecar:** Registered as native background task running when the IDE is active.
+- **Codex & Claude Code:** Run via cron, CLI scripts, or workflow loops.
+- **Windows Task Scheduler & Unix Crontab:** Native OS-level scheduling options.
+
+---
+
 ## Changelog
 
 ### 1.6.0 (2026-11-13)
 - Added deterministic Claim-to-Code Evidence Contract (`#### Claim-Beleg-Vertrag (Verifiziert):` and `compliance.require_claim_contract`) verifying verbatim source code, line windows, `git ls-files` tracking, full software-sentence coverage, sister-repository mentions, and `zero-dependency` manifest consistency across `verify_proposals`, `preview_post`, and `phase2_outbound_execution`.
+- The selection model, flagship profiles and sister-repo check use the repository ids GitHub resolves after the move to `open201miles` and `13upto200`; `local_repos_root` falls back to `$REPOS_ROOT` and `./repos` again.
 
 ### 1.5.0 (2026-11-09)
 - Added 3-stage quality & attention selection model (`selection_tier` 1 -> 2 -> 3), re-activated `ellmos-ai/skills` alongside `ellmos-ai/bach`, `ellmos-ai/open-ocean`, and 17 standout skills (`SPECIFIC_SKILL_PROFILES`), and added skill-subpath resolution to `verify_proposals`.
@@ -112,7 +122,9 @@ Deploy the relative, host-agnostic runtime files with `python scripts/deploy_run
 - Added mandatory `- **Code-Beleg (Verifiziert):**` source-file verification gate (`--verify-proposals`) and `rejected_proposals.json` blacklist enforcement.
 
 ### 1.1.0 (2026-08-29)
-- Added one canonical core with a thin runtime adapter, fail-closed `PublishReceipt` validation, exact duplicate protection, and write-free dry runs.
+- Added one canonical core with a thin runtime adapter and compatible readers for both earlier data schemas.
+- Added fail-closed `PublishReceipt` validation, exact duplicate protection, byte-preserving queue updates, and restart-safe local projection.
+- Made dry runs write-free, archiving entry-based and idempotent, and Phase 3 truthfully return `needs-action`.
 
 ### 1.0.0 (2026-08-13)
 - Initial release: Universal Community Outreach & Solution Recommender Skill.

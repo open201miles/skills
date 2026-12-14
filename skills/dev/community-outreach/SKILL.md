@@ -46,7 +46,7 @@ Ein anbieter-, LLM- und betriebssystemneutraler Skill zur automatisierten, lösu
      [
        {
          "text_anchor": "exakter Teilstring aus dem Textvorschlag",
-         "repo": "ellmos-ai/workflowhooker",
+         "repo": "open201miles/workflowhooker",
          "file": "workflowhooker/cli.py",
          "lines": "103-106",
          "verbatim_code": "exakter zusammenhängender Originalcode-Ausschnitt aus dieser Datei"
@@ -65,13 +65,14 @@ Ein anbieter-, LLM- und betriebssystemneutraler Skill zur automatisierten, lösu
    * **Umgebungs-Check vor dem Entwurf (`- **Umgebungs-Check (Ton & Länge):**`):** Vor jedem Entwurf müssen 3–5 echte Nachbarkommentare im Ziel-Thread gelesen werden. Länge, Tonfall und Direktheit des Entwurfs müssen sich nahtlos in die bestehenden menschlichen Kommentare einfügen.
    * **Absolutes Verbot von KI-Aufsatz-Formatierung in Kommentaren (`_check_natural_human_style`):**
      * **Keine Markdown-Überschriften (`#`, `##`, `###`)** innerhalb eines Kommentars (`markdown-headings-forbidden`).
-     * **Kein Fettdruck (`**Begriff**`)** (`bold-markup-forbidden`).
+     * **Kein Fettdruck (`**Begriff**`)** — weder als fettgedruckte Aufzählungs-Labels (`- **Punkt:**`) noch zum Hervorheben einzelner Fachbegriffe im Fließtext (`bold-markup-forbidden`). Ein normaler Entwickler macht sich in einem Reddit-/Forenkommentar nicht die Mühe, Begriffe fett zu formatieren.
      * **Keine Gedankenstrich-Ketten mit Geviertstrich (`—`, Em-Dash)** (`em-dash-forbidden`).
      * **Keine Lehrbuch-Aufzählungslisten (3+ Bullet-/Nummerierungspunkte)** (`structured-list-essay-forbidden`).
      * **Keine KI-Floskeln** wie *"Here are three practical patterns..."*, *"Spot-on thesis..."*, *"Really insightful breakdown..."* oder *"Treating X as Y gives you..."* (`ai-cliche-phrasing`).
      * **Natürliche Kürze:** Maximal **1 bis 3 kurze, lockere Absätze (ca. 250–850 Zeichen, harte technische Obergrenze 1.200 Zeichen auf Reddit/YouTube)** (`excessive-length`).
+   * **Technische Durchsetzung:** `--verify-proposals`, `preview_post` und `phase2_outbound_execution` prüfen jeden Textvorschlag über `_check_natural_human_style()` und blockieren jeden Beitrag mit KI-Formatierungsmerkmalen (`reason: "ai-style-violation"`).
 4. **Organisations-Governance & Scope-Regeln (Pflicht seit 2026-11-09):**
-   * **Primärer Outreach-Fokus (`primary_orgs`):** Regulärer lösungsorientierter Produkt- und Tool-Outreach konzentriert sich primär auf **`ellmos-ai`** sowie die **Open-Bricks-Organisationen** (**`dev-bricks`**, **`file-bricks`**, **`doc-bricks`**, **`open-bricks`**).
+   * **Primärer Outreach-Fokus (`primary_orgs`):** Regulärer lösungsorientierter Produkt- und Tool-Outreach konzentriert sich primär auf **`open201miles`** und **`13upto200`**. Sie haben die früheren Repos von **`ellmos-ai`** und den **Open-Bricks-Organisationen** (**`dev-bricks`**, **`file-bricks`**, **`doc-bricks`**, **`open-bricks`**) übernommen; `ellmos-ai` führt weiterhin `bach`. Links auf alle diese Organisationen gelten als Schwester-Repos.
    * **Permanenter Ausschluss von `biotec-line` (`excluded_orgs: ["biotec-line"]`):** Repositories der Organisation **`biotec-line`** dürfen **niemals** beworben, in `usecases.json` geführt oder vorgeschlagen werden (rechtliche Vorsicht / Vermeidung einer Einstufung als Verbreitung). Die Engine und `githubbot_bridge.py` blockieren `biotec-line` hart (`excluded_org_legal_compliance` / `status: "blacklisted"`).
    * **Diskurs- & Positionierungs-Modus für `research-line` (`discourse_only_orgs: ["research-line"]`):** Repositories unter **`research-line`** sind von der regulären Tool-Pitch-Rotation ausgenommen und dienen gezielt dem **wissenschaftlichen Diskurs (`outreach_mode: "discourse_positioning"`)**.
 5. **Verbindliche Modell-Güte (Kein Flash/Haiku für Outreach-Entwürfe):**
@@ -83,7 +84,7 @@ Ein anbieter-, LLM- und betriebssystemneutraler Skill zur automatisierten, lösu
    * `posts_history.json` und `POSTVERZEICHNIS.md` protokollieren jede durch Receipt belegte Ziel-URL.
    * Kein Thread oder Video wird jemals doppelt adressiert.
 8. **3-Stufiges Qualitäts- & Aufmerksamkeits-Auswahlmodell (`selection_tier` 1 → 2 → 3) & Plattform-Rotation:**
-   * **Stufe 1 (`selection_tier = 1`):** Beste Modul-Repos nach Code-Qualität und eigenständiger Idee mit bisher wenig bis mittlerer menschlicher Aufmerksamkeit (`views_unique_14d <= 6`, `total_promotions == 0`), **Kern-Flaggschiffe** (`ellmos-ai/bach`, `ellmos-ai/open-ocean`, `ellmos-ai/skills`) sowie **17 besondere Einzel-Skills** (`SPECIFIC_SKILL_PROFILES`).
+   * **Stufe 1 (`selection_tier = 1`):** Beste Modul-Repos nach Code-Qualität und eigenständiger Idee mit bisher wenig bis mittlerer menschlicher Aufmerksamkeit (`views_unique_14d <= 6`, `total_promotions == 0`), **Kern-Flaggschiffe** (`ellmos-ai/bach`, `open201miles/201miles-adaptive-installer`, `open201miles/skills`) sowie **17 besondere Einzel-Skills** (`SPECIFIC_SKILL_PROFILES`). Alle Schlüssel sind die Repo-Ids, die GitHub heute auflöst.
    * **Stufe 2 (`selection_tier = 2`):** Dieselbe Kategorie starker Modul-Repos nach Qualität und Idee (`TOP_QUALITY_MODULE_SCORES`), die bereits höhere Aufmerksamkeit oder frühere Outreach-Runden haben (`views_unique_14d > 6` oder `total_promotions > 0`).
    * **Stufe 3 (`selection_tier = 3`):** Weitere kleinere Repos, Spezialmodule, Seeds und Helper-Tools.
    * Plattformen werden abgewechselt (Reddit $\rightarrow$ YouTube $\rightarrow$ GitHub Discussions $\rightarrow$ Foren); 7-Tage-Cooldown ist bindend.
@@ -106,7 +107,7 @@ Der Skill baut in einem Ziel-Verzeichnis (`<workspace_root>/.COMMUNITY_OUTREACH/
 | `POST-AUSGANG.md` | Monitoring veröffentlichter Beiträge und Inbound-Community-Feedback |
 | `POSTVERZEICHNIS.md` | Globaler URL- und Thread-Duplikatschutz-Index |
 | `ACCOUNTVERZEICHNIS.md` | Übersicht autorisierter Profile und SSO-Login-Mechanismen |
-| `config.json` | Instanz-Konfiguration (`require_code_evidence`, `require_claim_contract`, `require_natural_style`, `local_repos_root`) |
+| `config.json` | Instanz-Konfiguration (`require_code_evidence`, `require_claim_contract`, `require_natural_style`, `local_repos_root`, `excluded_platforms`) |
 
 Die verifizierte Laufzeitbeschreibung liegt in [`references/runtime-readme.md`](references/runtime-readme.md).
 
@@ -152,6 +153,7 @@ python outreach_runner.py --workspace ./outreach_data --full-run --dry-run --jso
 - **Deterministischer Claim-Beleg-Vertrag (`#### Claim-Beleg-Vertrag (Verifiziert):` & `require_claim_contract`):**
   - Jede Software-Aussage im `Textvorschlag` muss über `text_anchor`, `repo`, `file`, `lines` (max. 80 Zeilen) und wortwörtlichen `verbatim_code` direkt am Originalcode bewiesen werden.
   - `_verify_claim_contract` prüft in `verify_proposals`, `preview_post` und `phase2_outbound_execution`: (1) JSON-Schema, (2) exakte Teilstring-Bindung in `Textvorschlag`, (3) Pfad-Sicherheit + `git ls-files`-Tracking + Quellcode-Datei-Pflicht, (4) wortwörtliches Code-Zitat im Zeilenfenster, (5) vollständige Satz- und Dateinamen-Abdeckung aller Software-Aussagen, (6) Cross-Repo-Belegpflicht bei erwähnten Schwester-Repos und (7) Manifest-Widerspruchsschutz gegen falsche `zero-dependency`/`stdlib-only`-Behauptungen via `pyproject.toml` / `package.json`.
+- Auswahlmodell, Flaggschiff-Profile und Schwester-Repo-Prüfung nutzen die Repo-Ids, die GitHub nach dem Umzug nach `open201miles` und `13upto200` auflöst; `local_repos_root` fällt wieder auf `$REPOS_ROOT` und `./repos` zurück.
 
 ### 1.5.0 (2026-11-09)
 - **3-Stufiges Qualitäts- & Aufmerksamkeits-Auswahlmodell (`selection_tier` 1 → 2 → 3):**
@@ -162,13 +164,18 @@ python outreach_runner.py --workspace ./outreach_data --full-run --dry-run --jso
 - **Organisations-Governance (`primary_orgs`, `excluded_orgs`, `discourse_only_orgs`):** Primärer Fokus auf `ellmos-ai` und Open-Bricks, permanenter Ausschluss von `biotec-line`, sowie Diskurs-Modus (`discourse_positioning`) für `research-line`.
 
 ### 1.3.0 (2026-11-03)
-- **Natural Human Comment & Anti-AI-Style Gate (`_check_natural_human_style`)** und verpflichtender `- **Umgebungs-Check (Ton & Länge):**`.
+- **Natural Human Comment & Anti-AI-Style Gate (`_check_natural_human_style`):** Technische Blockade von KI-Aufsatz-Merkmalen in Community-Kommentaren: Verbot von Markdown-Überschriften (`###`), Fettdruck (`**...**`), Geviertstrichen (`—`), strukturierten Bullet-Listen (3+ Punkte), KI-Einleitungs-/Schlussfloskeln und Überlänge (> 1.200 Zeichen auf Reddit/YouTube).
+- **Umgebungs-Check (`- **Umgebungs-Check (Ton & Länge):**`):** Pflicht zur Analyse der bestehenden Nachbarkommentare im Ziel-Thread, damit sich Länge (1–3 kurze Absätze, 250–850 Zeichen) und Tonfall organisch in die Diskussion einfügen.
 
 ### 1.2.0 (2026-11-02)
-- **Code-Fact Verification Gate (`--verify-proposals` & `require_code_evidence`)** und `rejected_proposals.json` Blacklist-Durchsetzung.
+- **Code-Fact Verification Gate (`--verify-proposals` & `require_code_evidence`):** Verpflichtender Nachweis `- **Code-Beleg (Verifiziert):**` mit realer Datei-Existenzprüfung im lokalen Klon (`<LOCAL_DEV_REPOS>/<repo>`).
+- **Blacklist-Durchsetzung (`rejected_proposals.json` & `BLACKLIST.md`):** Technische Blockade abgelehnter Ziel-URLs, Proposal-IDs und ausgeschlossener Plattformen (`dev.to`) in Phase 2, `preview_post` und `verify_proposals`.
+- **Modell-Härtung:** Verbindliche Festlegung auf `Gemini 4 Argon (High)` (`--model=pro`); Verbot von Shortcut-Skripten, die nur `usecases.json` lesen.
 
 ### 1.1.0 (2026-08-29)
-- Kanonischer Core mit dünnem Runtime-Adapter, fail-closed `PublishReceipt`, exaktem Duplikatschutz und schreibfreiem Dry-Run.
+- Kanonischer Core mit dünnem Runtime-Adapter und kompatiblen Lesewegen für beide bisherigen Datenschemata.
+- Fail-closed `PublishReceipt`, exakter Duplikatschutz, byte-erhaltende Queue-Verarbeitung und wiederanlauffähige lokale Projektion.
+- Schreibfreier Dry-Run, eintragsbasierte idempotente Archivierung und wahrheitsgemäßer `needs-action`-Status für Phase 3.
 
 ### 1.0.0 (2026-08-13)
 - Initiales Release: Universeller Community Outreach & Solution Recommender Skill.
