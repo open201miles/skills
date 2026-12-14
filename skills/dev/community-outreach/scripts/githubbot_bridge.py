@@ -399,7 +399,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/infrastructure/skill-extractor",
         "org": "ellmos-ai",
         "name": "skill-extractor",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/infrastructure/skill-extractor",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/skill-extractor",
         "stars": 0,
         "summary": "Skill-Extraktor aus Session-Transkripten: Segmentiert echte Chatverläufe in Stationen, bewertet Wiederverwendbarkeit und destilliert daraus portable SKILL.md-Pakete statt ad-hoc-Prompts.",
         "problems_solved": [
@@ -424,7 +424,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/infrastructure/skill-explorer",
         "org": "ellmos-ai",
         "name": "skill-explorer",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/infrastructure/skill-explorer",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/skill-explorer",
         "stars": 0,
         "summary": "Skill-Landschafts-Manager & Security-Auditor: Inventarisiert lokale Agent-Skills, erkennt Duplikate, bildet schlanke Familien-Router statt Kontext-Monolithen und prüft fremde Skills vor der Installation.",
         "problems_solved": [
@@ -449,7 +449,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/dev/sec-supplychain",
         "org": "ellmos-ai",
         "name": "sec-supplychain",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/dev/sec-supplychain",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/dev/sec-supplychain",
         "stars": 0,
         "summary": "Supply-Chain-Gate für KI-Skills, Plugins, Hooks und MCP-Server: Erzwingt 'Staging-then-promote' mit statischem Musterscanner gegen Prompt-Injection, Exfiltration und versteckte Shell-Payloads.",
         "problems_solved": [
@@ -474,7 +474,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/infrastructure/automation-self-care",
         "org": "ellmos-ai",
         "name": "automation-self-care",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/infrastructure/automation-self-care",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/automation-self-care",
         "stars": 0,
         "summary": "Anbieterneutrales Self-Care-Kernset für geplante KI-Automationen: Verbindet Policy-Linting, Lock-Governance, Readback-Pflicht und Rollback für unbeaufsichtigte Scheduled-Tasks über Claude, Codex und Gemini.",
         "problems_solved": [
@@ -499,7 +499,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/dev/compare-race",
         "org": "ellmos-ai",
         "name": "compare-race",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/dev/compare-race",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/dev/compare-race",
         "stars": 0,
         "summary": "Multi-Modell-Vergleichsrennen (Stoppuhr oder Parallel-Race): Schickt denselben Prompt an mehrere LLMs und lässt das Startmodell Qualität, Korrektheit, Vollständigkeit, Instruktionstreue und Latenz bewerten.",
         "problems_solved": [
