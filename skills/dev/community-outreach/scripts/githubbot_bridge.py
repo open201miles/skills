@@ -71,7 +71,7 @@ DISCOURSE_ONLY_ORGS = {
 SPECIFIC_SKILL_PROFILES = [
     {
         "id": "skills/utilities/lebende-verfassung",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "lebende-verfassung",
         "url": "https://github.com/open201miles/skills/tree/master/skills/utilities/lebende-verfassung",
         "stars": 0,
@@ -105,7 +105,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/dev/software-in-worten",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "software-in-worten",
         "url": "https://github.com/open201miles/skills/tree/master/skills/dev/software-in-worten",
         "stars": 0,
@@ -132,7 +132,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/infrastructure/agents-bridge",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "agents-bridge",
         "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/agents-bridge",
         "stars": 0,
@@ -161,7 +161,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/infrastructure/work-autonomous",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "work-autonomous",
         "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/work-autonomous",
         "stars": 0,
@@ -189,7 +189,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/dev/piggyback-hosting",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "piggyback-hosting",
         "url": "https://github.com/open201miles/skills/tree/master/skills/dev/piggyback-hosting",
         "stars": 0,
@@ -216,7 +216,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/utilities/paveman",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "paveman",
         "url": "https://github.com/open201miles/skills/tree/master/skills/utilities/paveman",
         "stars": 0,
@@ -244,7 +244,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/infrastructure/metacognitive-injectors",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "metacognitive-injectors",
         "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/metacognitive-injectors",
         "stars": 0,
@@ -272,7 +272,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/infrastructure/condition",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "condition",
         "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/condition",
         "stars": 0,
@@ -298,7 +298,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/infrastructure/wayfinding-routing",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "wayfinding-routing",
         "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/wayfinding-routing",
         "stars": 0,
@@ -325,7 +325,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/dev/pipeline-optimizer",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "pipeline-optimizer",
         "url": "https://github.com/open201miles/skills/tree/master/skills/dev/pipeline-optimizer",
         "stars": 0,
@@ -351,7 +351,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/game-dev/using-blender",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "using-blender",
         "url": "https://github.com/open201miles/skills/tree/master/skills/game-dev/using-blender",
         "stars": 0,
@@ -373,7 +373,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/utilities/video-transcriber",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "video-transcriber",
         "url": "https://github.com/open201miles/skills/tree/master/skills/utilities/video-transcriber",
         "stars": 0,
@@ -399,7 +399,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/infrastructure/skill-extractor",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "skill-extractor",
         "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/skill-extractor",
         "stars": 0,
@@ -424,7 +424,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/infrastructure/skill-explorer",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "skill-explorer",
         "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/skill-explorer",
         "stars": 0,
@@ -449,7 +449,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/dev/sec-supplychain",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "sec-supplychain",
         "url": "https://github.com/open201miles/skills/tree/master/skills/dev/sec-supplychain",
         "stars": 0,
@@ -474,7 +474,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/infrastructure/automation-self-care",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "automation-self-care",
         "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/automation-self-care",
         "stars": 0,
@@ -499,7 +499,7 @@ SPECIFIC_SKILL_PROFILES = [
     },
     {
         "id": "skills/dev/compare-race",
-        "org": "ellmos-ai",
+        "org": "open201miles",
         "name": "compare-race",
         "url": "https://github.com/open201miles/skills/tree/master/skills/dev/compare-race",
         "stars": 0,
@@ -552,7 +552,7 @@ CORE_FLAGSHIP_PROFILES = {
         ],
     },
     "open201miles/201miles-adaptive-installer": {
-        "summary": "open-ocean: Local-first, verifizierbarer Kompositions-Installer mit Rollback-Lifecycle, der komplette KI-Agenten-Systeme aus deklarativen Rezepten und Bundles zusammensetzt — das freie Community-Gesamtsystem des ellmos-Ökosystems.",
+        "summary": "201miles-adaptive-installer: Local-first, verifizierbarer Kompositions-Installer mit Rollback-Lifecycle, der komplette KI-Agenten-Systeme aus deklarativen Rezepten und Bundles zusammensetzt — das freie Community-Gesamtsystem des mile201-Ökosystems von open201miles.",
         "problems_solved": [
             "Komplexe lokale Multi-Agenten-Setups lassen sich schwer reproduzierbar installieren, verifizieren und bei Fehlern sauber zurückrollen",
             "Fragmentierte Einzel-Tools, MCP-Server und Skills ohne deklarative Rezept- und Bundle-Komposition",
@@ -561,7 +561,7 @@ CORE_FLAGSHIP_PROFILES = {
         "usecases": [
             "Deklarative Zusammenstellung und Installation kompletter lokaler KI-Agenten-Umgebungen per Rezept",
             "Verifizierbare Updates und atomares Rollback für lokale Agent-Stacks",
-            "Freies Community-Gesamtsystem des ellmos- und open-bricks-Ökosystems",
+            "Freies Community-Gesamtsystem des mile201-Ökosystems (open201miles und 13upto200)",
         ],
         "target_platforms": ["Reddit r/LocalLLaMA", "Reddit r/OpenSource", "Reddit r/AI_Agents", "GitHub Discussions"],
         "search_keywords": [
@@ -571,7 +571,7 @@ CORE_FLAGSHIP_PROFILES = {
         ],
     },
     "open201miles/skills": {
-        "summary": "ellmos skills: Anbieterneutrale, portable SKILL.md-Bibliothek (140+ kuratierte öffentliche Skills mit CI-Quality-Gates, Katalog-CLI & JSON-Registry) für Claude Code, Codex, AGY/Gemini, BACH und lokale LLM-Workflows.",
+        "summary": "open201miles skills: Anbieterneutrale, portable SKILL.md-Bibliothek (140+ kuratierte öffentliche Skills mit CI-Quality-Gates, Katalog-CLI & JSON-Registry) für Claude Code, Codex, AGY/Gemini, mile201 und lokale LLM-Workflows.",
         "problems_solved": [
             "Jeder Coding-Agent (Claude Code, Codex, Gemini/AGY) nutzt eigene Prompt-Ablagen statt einer gemeinsamen, geprüften SKILL.md-Bibliothek",
             "Ungetestete Community-Prompts ohne Frontmatter-Validierung, Sicherheits-Scanner und deterministische Begleitskripte",

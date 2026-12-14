@@ -2056,6 +2056,25 @@ def test_selection_model_uses_current_repository_ids(tmp_path: Path) -> None:
     assert meta["selection_tier"] == 1 and meta["quality_score"] == 99
 
 
+def test_outreach_profile_texts_use_current_brand_not_ellmos() -> None:
+    """Profile texts end up in public drafts: no "ellmos" there (brand rule 2026-11-21 / 2026-12-06).
+
+    Repo ids stay technical (ellmos-ai/bach still lives there), so only the visible text fields are checked.
+    """
+    import githubbot_bridge
+
+    text_fields = ("name", "summary", "problems_solved", "usecases", "target_platforms", "search_keywords")
+    profiles = list(githubbot_bridge.CORE_FLAGSHIP_PROFILES.items())
+    profiles += [(skill["id"], skill) for skill in githubbot_bridge.SPECIFIC_SKILL_PROFILES]
+    for key, profile in profiles:
+        for field in text_fields:
+            value = profile.get(field, "")
+            text = " ".join(value) if isinstance(value, list) else str(value)
+            assert "ellmos" not in text.casefold(), f"{key}.{field}: {text}"
+    for skill in githubbot_bridge.SPECIFIC_SKILL_PROFILES:
+        assert skill["org"] == "open201miles", skill["id"]
+
+
 def test_sister_repo_links_to_current_orgs_need_cross_repo_proof(tmp_path: Path) -> None:
     repos_root = tmp_path / "repos"
     _init_git_repo(

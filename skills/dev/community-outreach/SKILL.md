@@ -154,6 +154,7 @@ python outreach_runner.py --workspace ./outreach_data --full-run --dry-run --jso
   - Jede Software-Aussage im `Textvorschlag` muss über `text_anchor`, `repo`, `file`, `lines` (max. 80 Zeilen) und wortwörtlichen `verbatim_code` direkt am Originalcode bewiesen werden.
   - `_verify_claim_contract` prüft in `verify_proposals`, `preview_post` und `phase2_outbound_execution`: (1) JSON-Schema, (2) exakte Teilstring-Bindung in `Textvorschlag`, (3) Pfad-Sicherheit + `git ls-files`-Tracking + Quellcode-Datei-Pflicht, (4) wortwörtliches Code-Zitat im Zeilenfenster, (5) vollständige Satz- und Dateinamen-Abdeckung aller Software-Aussagen, (6) Cross-Repo-Belegpflicht bei erwähnten Schwester-Repos und (7) Manifest-Widerspruchsschutz gegen falsche `zero-dependency`/`stdlib-only`-Behauptungen via `pyproject.toml` / `package.json`.
 - Auswahlmodell, Flaggschiff-Profile und Schwester-Repo-Prüfung nutzen die Repo-Ids, die GitHub nach dem Umzug nach `open201miles` und `13upto200` auflöst; `local_repos_root` fällt wieder auf `$REPOS_ROOT` und `./repos` zurück.
+- Die Outreach-Profiltexte nennen die aktuellen Namen (`mile201`, `open201miles`) statt der alten Marke; ein Test hält „ellmos“ aus diesen Texten heraus.
 
 ### 1.5.0 (2026-11-09)
 - **3-Stufiges Qualitäts- & Aufmerksamkeits-Auswahlmodell (`selection_tier` 1 → 2 → 3):**

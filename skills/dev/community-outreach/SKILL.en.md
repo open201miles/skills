@@ -108,6 +108,7 @@ Deploy the relative, host-agnostic runtime files with `python scripts/deploy_run
 ### 1.6.0 (2026-11-13)
 - Added deterministic Claim-to-Code Evidence Contract (`#### Claim-Beleg-Vertrag (Verifiziert):` and `compliance.require_claim_contract`) verifying verbatim source code, line windows, `git ls-files` tracking, full software-sentence coverage, sister-repository mentions, and `zero-dependency` manifest consistency across `verify_proposals`, `preview_post`, and `phase2_outbound_execution`.
 - The selection model, flagship profiles and sister-repo check use the repository ids GitHub resolves after the move to `open201miles` and `13upto200`; `local_repos_root` falls back to `$REPOS_ROOT` and `./repos` again.
+- Outreach profile texts use the current names (`mile201`, `open201miles`) instead of the old brand; a test keeps "ellmos" out of these texts.
 
 ### 1.5.0 (2026-11-09)
 - Added 3-stage quality & attention selection model (`selection_tier` 1 -> 2 -> 3), re-activated `ellmos-ai/skills` alongside `ellmos-ai/bach`, `ellmos-ai/open-ocean`, and 17 standout skills (`SPECIFIC_SKILL_PROFILES`), and added skill-subpath resolution to `verify_proposals`.
