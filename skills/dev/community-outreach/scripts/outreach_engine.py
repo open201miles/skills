@@ -1322,12 +1322,15 @@ class CommunityOutreachEngine:
         )
         if configured_root:
             return Path(str(configured_root)).expanduser().resolve()
-        env_root = os.environ.get("OUTREACH_REPOS_ROOT") or os.environ.get("LOCAL_DEV_REPOS")
-        if env_root:
-            candidate = Path(env_root).expanduser().resolve()
-            if candidate.exists():
-                return candidate
-        return None
+        # REPOS_ROOT and the cwd-relative "repos" default are the fallbacks verify_proposals used before 1.6.0
+        env_root = (
+            os.environ.get("OUTREACH_REPOS_ROOT")
+            or os.environ.get("REPOS_ROOT")
+            or os.environ.get("LOCAL_DEV_REPOS")
+            or "repos"
+        )
+        candidate = Path(env_root).expanduser().resolve()
+        return candidate if candidate.exists() else None
 
     def _require_natural_style(self) -> bool:
         config = _read_json(self.config_json, {})
@@ -2168,7 +2171,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--repos-root", default=None,
-        help="Local repositories root directory for code-evidence verification (default: verification.local_repos_root in config.json or $OUTREACH_REPOS_ROOT)",
+        help="Local repositories root directory for code-evidence verification (default: verification.local_repos_root in config.json, then $OUTREACH_REPOS_ROOT, $REPOS_ROOT, $LOCAL_DEV_REPOS or ./repos)",
     )
     parser.add_argument(
         "--org-allow", default="",

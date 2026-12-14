@@ -2088,6 +2088,24 @@ def test_sister_repo_links_to_current_orgs_need_cross_repo_proof(tmp_path: Path)
     assert not any("someone-else" in v for v in violations), violations
 
 
+def test_repos_root_falls_back_to_repos_root_env_and_cwd_repos(
+    temp_workspace: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for name in ("OUTREACH_REPOS_ROOT", "REPOS_ROOT", "LOCAL_DEV_REPOS"):
+        monkeypatch.delenv(name, raising=False)
+    engine = CommunityOutreachEngine(temp_workspace)
+    legacy_root = tmp_path / "legacy-root"
+    legacy_root.mkdir()
+    monkeypatch.setenv("REPOS_ROOT", str(legacy_root))
+    assert engine.verify_proposals()["repos_root"] == str(legacy_root.resolve())
+
+    monkeypatch.delenv("REPOS_ROOT")
+    cwd = tmp_path / "cwd"
+    (cwd / "repos").mkdir(parents=True)
+    monkeypatch.chdir(cwd)
+    assert engine.verify_proposals()["repos_root"] == str((cwd / "repos").resolve())
+
+
 def test_verify_proposals_resolves_specific_skill_paths(tmp_path: Path) -> None:
     workspace = tmp_path / "ws"
     workspace.mkdir()
