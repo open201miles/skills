@@ -1294,9 +1294,9 @@
       "type": "skill",
       "category": "dev",
       "path": "skills/dev/community-outreach/SKILL.md",
-      "version": "1.3.0",
+      "version": "1.6.0",
       "status": "active",
-      "description": "Verwenden, wenn lösungsorientierter Community-Outreach und Repo-Empfehlungen in Foren, Reddit oder GitHub Discussions durchgeführt werden sollen (z. B. 'passenden Thread finden', 'Community-Antwort entwerfen', 'Repo empfehlen', /community-outreach). Führt eine Human-in-the-Loop-Queue mit Code-Fact-Verifikation, Anti-KI-Stilprüfung und Blacklist-Schutz. NICHT verwenden für ungenehmigte automatische Massen-Postings oder Spam.",
+      "description": "Verwenden, wenn lösungsorientierter Community-Outreach und Repo-Empfehlungen in Foren, Reddit oder GitHub Discussions durchgeführt werden sollen (z. B. 'passenden Thread finden', 'Community-Antwort entwerfen', 'Repo empfehlen', 'Queue verifizieren', /community-outreach). Führt eine Human-in-the-Loop-Queue mit Code-Fact-Verifikation, Claim-Beleg-Vertrag am Originalcode (--verify-proposals), 3-stufigem Auswahlmodell, Anti-KI-Stilprüfung und Blacklist-Schutz. NICHT verwenden für ungenehmigte automatische Massen-Postings oder Spam.",
       "languages": [
         "de",
         "en"
@@ -1306,13 +1306,13 @@
           "language": "de",
           "path": "skills/dev/community-outreach/SKILL.md",
           "title": "Community Outreach & Solution Recommender",
-          "description": "Verwenden, wenn lösungsorientierter Community-Outreach und Repo-Empfehlungen in Foren, Reddit oder GitHub Discussions durchgeführt werden sollen (z. B. 'passenden Thread finden', 'Community-Antwort entwerfen', 'Repo empfehlen', /community-outreach). Führt eine Human-in-the-Loop-Queue mit Code-Fact-Verifikation, Anti-KI-Stilprüfung und Blacklist-Schutz. NICHT verwenden für ungenehmigte automatische Massen-Postings oder Spam."
+          "description": "Verwenden, wenn lösungsorientierter Community-Outreach und Repo-Empfehlungen in Foren, Reddit oder GitHub Discussions durchgeführt werden sollen (z. B. 'passenden Thread finden', 'Community-Antwort entwerfen', 'Repo empfehlen', 'Queue verifizieren', /community-outreach). Führt eine Human-in-the-Loop-Queue mit Code-Fact-Verifikation, Claim-Beleg-Vertrag am Originalcode (--verify-proposals), 3-stufigem Auswahlmodell, Anti-KI-Stilprüfung und Blacklist-Schutz. NICHT verwenden für ungenehmigte automatische Massen-Postings oder Spam."
         },
         {
           "language": "en",
           "path": "skills/dev/community-outreach/SKILL.en.md",
           "title": "Community Outreach & Solution Recommender",
-          "description": "Use when conducting helpful community outreach and recommending open-source repositories on Reddit, forums, or GitHub Discussions (e.g. 'find relevant discussions', 'draft community reply', 'recommend project', /community-outreach). Implements a human-in-the-loop pipeline with code-fact verification, natural comment style checks, and blacklist gates. Do NOT use for unsolicited mass marketing or automated spam."
+          "description": "Use when conducting helpful community outreach and recommending open-source repositories on Reddit, forums, or GitHub Discussions (e.g. 'find relevant discussions', 'draft community reply', 'recommend project', 'verify the queue', /community-outreach). Implements a human-in-the-loop pipeline with code-fact verification, a claim-to-code evidence contract (--verify-proposals), a 3-stage selection model, natural comment style checks, and blacklist gates. Do NOT use for unsolicited mass marketing or automated spam."
         }
       ]
     },
