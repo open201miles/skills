@@ -31,10 +31,21 @@ except ModuleNotFoundError:  # pragma: no cover - Python 3.10
 
 DEFAULT_PLATFORM_ROTATION = ["Reddit", "YouTube", "GitHub Discussions", "Foren"]
 DEFAULT_EXCLUDED_ORGS = {"biotec-line"}
-DEFAULT_PRIMARY_ORGS = ("ellmos-ai", "dev-bricks", "file-bricks", "doc-bricks", "open-bricks")
+# open201miles and 13upto200 took over the former ellmos-ai and *-bricks repositories; the old org
+# names stay because GitHub redirects links to them and ellmos-ai still hosts bach.
+DEFAULT_PRIMARY_ORGS = (
+    "open201miles",
+    "13upto200",
+    "ellmos-ai",
+    "dev-bricks",
+    "file-bricks",
+    "doc-bricks",
+    "open-bricks",
+)
 DEFAULT_DISCOURSE_ORGS = {"research-line"}
 DEFAULT_EXCLUDED_REPOS: set[str] = set()
-CORE_ECOSYSTEM_FLAGSHIPS = {"ellmos-ai/bach", "ellmos-ai/open-ocean", "ellmos-ai/skills"}
+# current ids as the GitHub API resolves them (keep in sync with githubbot_bridge.CORE_ECOSYSTEM_FLAGSHIPS)
+CORE_ECOSYSTEM_FLAGSHIPS = {"ellmos-ai/bach", "open201miles/201miles-adaptive-installer", "open201miles/skills"}
 TRACKING_QUERY_KEYS = {
     "fbclid",
     "gclid",

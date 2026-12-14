@@ -1921,11 +1921,11 @@ def test_three_stage_quality_and_attention_selection_model(tmp_path: Path) -> No
     import githubbot_bridge
     from outreach_engine import select_candidate_repository
 
-    # 1. classify_repo activates ellmos-ai/skills ("skills allgemein")
-    reg = {"ellmos-ai/skills": {"github": {"visibility": "public", "fork": False, "archived": False}}}
+    # 1. classify_repo activates open201miles/skills ("skills allgemein")
+    reg = {"open201miles/skills": {"github": {"visibility": "public", "fork": False, "archived": False}}}
     cls_skills = githubbot_bridge.classify_repo(
-        repo_id="ellmos-ai/skills",
-        org="ellmos-ai",
+        repo_id="open201miles/skills",
+        org="open201miles",
         name="skills",
         registry_repos=reg,
         private_set=set(),
@@ -1936,7 +1936,7 @@ def test_three_stage_quality_and_attention_selection_model(tmp_path: Path) -> No
 
     # 2. compute_selection_tier classifies Tier 1, Tier 2, and Tier 3 accurately
     t1_module = {
-        "id": "ellmos-ai/workflowhooker",
+        "id": "open201miles/workflowhooker",
         "total_promotions": 0,
         "traffic": {"views_unique_14d": 0, "clones_unique_14d": 54, "traffic_score": 108},
     }
@@ -1958,14 +1958,14 @@ def test_three_stage_quality_and_attention_selection_model(tmp_path: Path) -> No
     assert githubbot_bridge.compute_selection_tier(t1_skill) == (1, "tier1_standout_skill", 95)
 
     t2_module = {
-        "id": "file-bricks/ExplorerPro",
+        "id": "13upto200/ExplorerPro",
         "total_promotions": 0,
         "traffic": {"views_unique_14d": 15, "clones_unique_14d": 120, "traffic_score": 255},
     }
     assert githubbot_bridge.compute_selection_tier(t2_module) == (2, "tier2_quality_existing_attention", 92)
 
     t3_smaller = {
-        "id": "ellmos-ai/source-resolver",
+        "id": "open201miles/source-resolver",
         "total_promotions": 0,
         "traffic": {"views_unique_14d": 0, "clones_unique_14d": 63, "traffic_score": 126},
     }
@@ -1974,10 +1974,10 @@ def test_three_stage_quality_and_attention_selection_model(tmp_path: Path) -> No
     # 3. select_candidate_repository strictly orders Tier 1 -> Tier 2 -> Tier 3
     candidates = [
         {
-            "id": "ellmos-ai/source-resolver",
+            "id": "open201miles/source-resolver",
             "name": "source-resolver",
-            "org": "ellmos-ai",
-            "url": "https://github.com/ellmos-ai/source-resolver",
+            "org": "open201miles",
+            "url": "https://github.com/open201miles/source-resolver",
             "selection_tier": 3,
             "selection_tier_label": "tier3_smaller_modules",
             "quality_score": 60,
@@ -1986,10 +1986,10 @@ def test_three_stage_quality_and_attention_selection_model(tmp_path: Path) -> No
             "traffic": {"views_unique_14d": 0, "clones_unique_14d": 500, "traffic_score": 1000},
         },
         {
-            "id": "file-bricks/ExplorerPro",
+            "id": "13upto200/ExplorerPro",
             "name": "ExplorerPro",
-            "org": "file-bricks",
-            "url": "https://github.com/file-bricks/ExplorerPro",
+            "org": "13upto200",
+            "url": "https://github.com/13upto200/ExplorerPro",
             "selection_tier": 2,
             "selection_tier_label": "tier2_quality_existing_attention",
             "quality_score": 92,
@@ -1998,10 +1998,10 @@ def test_three_stage_quality_and_attention_selection_model(tmp_path: Path) -> No
             "traffic": {"views_unique_14d": 15, "clones_unique_14d": 300, "traffic_score": 615},
         },
         {
-            "id": "ellmos-ai/workflowhooker",
+            "id": "open201miles/workflowhooker",
             "name": "workflowhooker",
-            "org": "ellmos-ai",
-            "url": "https://github.com/ellmos-ai/workflowhooker",
+            "org": "open201miles",
+            "url": "https://github.com/open201miles/workflowhooker",
             "selection_tier": 1,
             "selection_tier_label": "tier1_quality_low_medium_attention",
             "quality_score": 98,
@@ -2011,14 +2011,81 @@ def test_three_stage_quality_and_attention_selection_model(tmp_path: Path) -> No
         },
     ]
     selected, meta = select_candidate_repository(candidates)
-    assert selected is not None and selected["id"] == "ellmos-ai/workflowhooker"
+    assert selected is not None and selected["id"] == "open201miles/workflowhooker"
     assert meta["selection_tier"] == 1
     assert meta["quality_score"] == 98
 
     # When Tier 1 is removed, Tier 2 beats Tier 3 even if Tier 3 has higher raw clone traffic
     selected2, meta2 = select_candidate_repository(candidates[:2])
-    assert selected2 is not None and selected2["id"] == "file-bricks/ExplorerPro"
+    assert selected2 is not None and selected2["id"] == "13upto200/ExplorerPro"
     assert meta2["selection_tier"] == 2
+
+
+def test_selection_model_uses_current_repository_ids(tmp_path: Path) -> None:
+    """Ids as GitHub resolves them after the move to open201miles / 13upto200 (checked 2026-12-14)."""
+    import githubbot_bridge
+    from outreach_engine import CORE_ECOSYSTEM_FLAGSHIPS, select_candidate_repository
+
+    assert set(githubbot_bridge.CORE_ECOSYSTEM_FLAGSHIPS) == CORE_ECOSYSTEM_FLAGSHIPS
+    assert set(githubbot_bridge.CORE_FLAGSHIP_PROFILES) == CORE_ECOSYSTEM_FLAGSHIPS
+    tier = githubbot_bridge.compute_selection_tier
+    assert tier({"id": "open201miles/skills"}) == (1, "tier1_core_flagship", 101)
+    assert tier({"id": "open201miles/201miles-adaptive-installer"}) == (1, "tier1_core_flagship", 99)
+    assert tier({"id": "ellmos-ai/bach"}) == (1, "tier1_core_flagship", 99)
+    assert tier({"id": "13upto200/CleanMarkdown"}) == (1, "tier1_quality_low_medium_attention", 84)
+
+    # the full sync path: real ids from the traffic report get the flagship profile and their tier
+    traffic = (
+        "**open201miles/skills**\n  Views (14d): 215 gesamt / 63 unique\n  Clones (14d): 1767 gesamt / 513 unique\n\n"
+        "**13upto200/CleanMarkdown**\n  Views (14d): 3 gesamt / 2 unique\n  Clones (14d): 9 gesamt / 4 unique\n"
+    )
+    registry = {repo: {"github": dict(PUBLIC_META)} for repo in ("open201miles/skills", "13upto200/CleanMarkdown")}
+    githubbot, usecases = _githubbot_fixture(tmp_path, registry, traffic)
+    githubbot_bridge.sync_githubbot_traffic(usecases, githubbot_dir=githubbot)
+    repos = {r["id"].casefold(): r for r in json.loads(usecases.read_text(encoding="utf-8"))["repositories"]}
+    skills_hub = repos["open201miles/skills"]
+    assert (skills_hub["selection_tier"], skills_hub["selection_tier_label"]) == (1, "tier1_core_flagship")
+    assert skills_hub["summary"] == githubbot_bridge.CORE_FLAGSHIP_PROFILES["open201miles/skills"]["summary"]
+    cleanmarkdown = repos["13upto200/cleanmarkdown"]
+    assert (cleanmarkdown["selection_tier"], cleanmarkdown["quality_score"]) == (1, 84)
+
+    # an entry that was never synced still counts as a core flagship in the selection
+    _, meta = select_candidate_repository(
+        [{"id": "open201miles/skills", "name": "skills", "github_meta": PUBLIC_META}]
+    )
+    assert meta["selection_tier"] == 1 and meta["quality_score"] == 99
+
+
+def test_sister_repo_links_to_current_orgs_need_cross_repo_proof(tmp_path: Path) -> None:
+    repos_root = tmp_path / "repos"
+    _init_git_repo(
+        repos_root / "super-tool",
+        {"src/engine.py": "class Engine:\n    def run_gate(self) -> bool:\n        return True\n"},
+    )
+    anchor = "We built super-tool with a deterministic Engine class in engine.py."
+    contract = [
+        {
+            "text_anchor": anchor,
+            "repo": "open201miles/super-tool",
+            "file": "src/engine.py",
+            "lines": "L1-L2",
+            "verbatim_code": "class Engine:\n    def run_gate(self) -> bool:",
+        }
+    ]
+    text = (
+        f"{anchor} Routing goes through https://github.com/open201miles/clutch, sync through "
+        "https://github.com/13upto200/ProSync, and we borrowed an idea from https://github.com/someone-else/clutch."
+    )
+    result = outreach_engine._verify_claim_contract(
+        {"claim_contract_raw": json.dumps(contract), "text": text, "repo": "open201miles/super-tool"},
+        repos_root=repos_root,
+        catalog_repos=[],
+        require_contract=True,
+    )
+    violations = result["violations"]
+    assert "unverified-sister-repo:open201miles/clutch" in violations, violations
+    assert "unverified-sister-repo:13upto200/prosync" in violations, violations
+    assert not any("someone-else" in v for v in violations), violations
 
 
 def test_verify_proposals_resolves_specific_skill_paths(tmp_path: Path) -> None:
@@ -2041,7 +2108,7 @@ def test_verify_proposals_resolves_specific_skill_paths(tmp_path: Path) -> None:
 - [x] Genehmigt
 #### Textvorschlag:
 ```text
-We handle session-to-skill distillation in ellmos-ai/skills under skills/infrastructure/skill-extractor by segmenting long transcripts into stations first and scoring each station before generating a SKILL.md package.
+We handle session-to-skill distillation in open201miles/skills under skills/infrastructure/skill-extractor by segmenting long transcripts into stations first and scoring each station before generating a SKILL.md package.
 ```
 """,
         encoding="utf-8",
