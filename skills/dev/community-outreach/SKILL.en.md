@@ -5,7 +5,7 @@ type: skill
 author: Lukas / Antigravity
 created: 2026-08-13
 updated: 2026-11-13
-description: "System-agnostic automation for solution-oriented community outreach and repository recommendation following Human-in-the-Loop principles with a deterministic Claim-to-Code Evidence Contract, 3-stage quality & attention selection model, organization governance, natural human comment style gate, and blacklist enforcement. Use when drafting, verifying (--verify-proposals), or auditing community outreach responses across Reddit, YouTube, GitHub Discussions, and developer forums."
+description: "Use when conducting helpful community outreach and recommending open-source repositories on Reddit, forums, or GitHub Discussions (e.g. 'find relevant discussions', 'draft community reply', 'recommend project', 'verify the queue', /community-outreach). Implements a human-in-the-loop pipeline with code-fact verification, a claim-to-code evidence contract (--verify-proposals), a 3-stage selection model, natural comment style checks, and blacklist gates. Do NOT use for unsolicited mass marketing or automated spam."
 category: dev
 tags: [outreach, marketing, community, automation, scheduler, github, solution-recommender, code-verification, claim-contract]
 language: en

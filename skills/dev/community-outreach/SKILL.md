@@ -5,7 +5,7 @@ type: skill
 author: Lukas / Antigravity
 created: 2026-08-13
 updated: 2026-11-13
-description: "Systemneutrale Automatisierung für lösungsorientierten Community Outreach und Repo-Recommender nach dem Human-in-the-Loop-Prinzip mit deterministischem Claim-Beleg-Vertrag am Originalcode, 3-stufigem Qualitäts- & Aufmerksamkeits-Auswahlmodell, Organisations-Governance, Anti-KI-Stil-Gate und Blacklist-Schutz. Verwenden bei Community-Outreach-Entwürfen, Queue-Verifikation (--verify-proposals) oder der Planung lösungsorientierter Antworten auf Reddit, YouTube und Fachforen."
+description: "Verwenden, wenn lösungsorientierter Community-Outreach und Repo-Empfehlungen in Foren, Reddit oder GitHub Discussions durchgeführt werden sollen (z. B. 'passenden Thread finden', 'Community-Antwort entwerfen', 'Repo empfehlen', 'Queue verifizieren', /community-outreach). Führt eine Human-in-the-Loop-Queue mit Code-Fact-Verifikation, Claim-Beleg-Vertrag am Originalcode (--verify-proposals), 3-stufigem Auswahlmodell, Anti-KI-Stilprüfung und Blacklist-Schutz. NICHT verwenden für ungenehmigte automatische Massen-Postings oder Spam."
 category: dev
 tags: [outreach, marketing, community, automation, scheduler, github, solution-recommender, code-verification, claim-contract]
 language: de
