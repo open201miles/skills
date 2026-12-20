@@ -30,7 +30,7 @@
 | Task Identifier | Default Cadence | Model Tier | Core Responsibility |
 |---|---|---|---|
 | `antigravity-maintainer` | `35 1,13 * * *` | Tier 1b (Carbon Medium) | Definition completeness, DB vacuuming, orphaned file cleanup. |
-| `antigravity-token-watcher` | `18 * * * *` | Tier 2 (Hydrogen High) | Live telemetry, SQLite sync, 7d/30d predictions, dynamic throttling. |
+| `antigravity-token-watcher` | `18 * * * *` | Tier 2 (Helium High) | Live telemetry, SQLite sync, 7d/30d predictions, dynamic throttling. |
 | `antigravity-permissioner` | `37 19 * * *` | Tier 1b (Carbon Medium) | Review least-required permissions, lock enforcement, path bounds. |
 | `antigravity-sheduler-state-controller` | `26 5,17 * * *` | Tier 1b (Carbon Medium) | State control, probe-activations, defective task detection. |
 | `antigravity-sheduled-task-sentiziser` | `27 2,14 * * *` | Tier 1b (Carbon Medium) | Workload-based cron cadence regulation (raise/lower frequency). |
@@ -39,7 +39,7 @@
 | `antigravity-task-sync` | `50 10,22 * * *` | Tier 1b (Carbon Medium) | Bidirectional mirroring between active sidecars and reference catalog. |
 | `antigravity-file-bond-corrector` | `57 23 * * *` | Tier 1b (Carbon Medium) | Path bindings, naming conventions (`NAMING-SYSTEM.md`), broken link repair. |
 | `antigravity-kontext-and-workflow-loader-and-divider` | `2 * * * *` | Tier 1b (Carbon Medium) | Keyword index updates (`STICHWORTLISTE.json`), context & Letter-Hook loading. |
-| `antigravity-3day-review` | `23 8 */3 * *` | **Tier 1a (Carbon High)** | Every 3 days: host- & app-local 1–3 day run overview (evidenced successes, unvarnished problems, 3–5 concrete recommendations; skips cleanly with `NO_WORK` if 0 runs). |
+| `antigravity-3day-review` | `23 8 */3 * *` | **Tier 1a (Neon XHigh / Carbon High)** | Every 3 days: host- & app-local 1–3 day run overview (evidenced successes, unvarnished problems, 3–5 concrete recommendations; skips cleanly with `NO_WORK` if 0 runs). |
 
 ---
 
@@ -68,14 +68,14 @@ Track measurements over time (`token_tracker.sqlite`).
 
 ## 3. Four-Tier Model Allocation & Thinking Principle
 
-Select model and thinking level strictly by task difficulty — **when in doubt, choose one tier higher rather than too low** (avoid silent omissions and missed defects). `Gemini 3.8 Flash` is **forbidden for unattended automations** (allowed only for cost-saving under strict operator supervision with narrow gates and mandatory human/operator acceptance); replace any `3.8` or older Gemini models with `Gemini 4 Hydrogen` (or `Carbon` for complex tasks).
+Select model and thinking level strictly by task difficulty — **when in doubt, choose one tier higher rather than too low** (avoid silent omissions and missed defects). `Gemini 3.8 Flash` is **forbidden for unattended automations** (allowed only for cost-saving under strict operator supervision with narrow gates and mandatory human/operator acceptance); replace `Gemini 4 Hydrogen` (deprecated), `Argon` (retired), and any `3.8` or older Gemini models with `Gemini Helium` (or `Gemini 4 Carbon` / `Neon` for complex tasks).
 
-| Tier | Model (Antigravity / Gemini 4) | Codex / Claude Equivalent | Profile & Purpose |
+| Tier | Model (Antigravity / Gemini) | Codex / Claude Equivalent | Profile & Purpose |
 |---|---|---|---|
-| **Tier 3 (`light_worker`)** | `Gemini 4 Hydrogen (Low)` | `gpt-6-luna` (`medium`) / Haiku | Fast read-only observers, 2s minichecks, conflict-copy checks, umlaut/mermaid mechanics. |
-| **Tier 2 (`worker`)** | `Gemini 4 Hydrogen (High)` | `gpt-6-luna` (`high`) / Sonnet | Standard software/Roblox dev, GitHub hygiene/marketing, BACH/Gardener, token telemetry. |
-| **Tier 1b (`thinker_medium`)** | `Gemini 4 Carbon (Medium)` | `gpt-6.1-sol` (`medium`/`high`) / Opus | Governance, `<SYNC_DIR>`, publications, translations, community outreach, core self-care orchestration. |
-| **Tier 1a (`thinker_reviewer`)** | `Gemini 4 Carbon (High)` | `gpt-6.1-sol` (`high`/`xhigh`) / Opus 5.5 | Deep science (`.RESEARCH`), proofs, peer reviews, security/architecture audits, `antigravity-3day-review`. |
+| **Tier 3 (`light_worker`)** | `Gemini Helium (Low)` (`--model=gemini-helium-low`) | `gpt-6-luna` (`medium`) / Haiku | Fast read-only observers, 2s minichecks, conflict-copy checks, umlaut/mermaid mechanics. |
+| **Tier 2 (`worker`)** | `Gemini Helium (High)` (`--model=gemini-helium-high`) | `gpt-6-luna` (`high`) / Sonnet | Standard software/Roblox dev, GitHub hygiene/marketing, BACH/Gardener, token telemetry. |
+| **Tier 1b (`thinker_medium`)** | `Gemini 4 Carbon (Medium)` (`--model=gemini-4-carbon-medium`) | `gpt-6.2-sol` (`medium`/`high`) / Opus | Governance, `<SYNC_DIR>`, publications, translations, community outreach, core self-care orchestration. |
+| **Tier 1a (`thinker_reviewer`)** | `Gemini 4 Neon (XHigh)` (`--model=gemini-4-neon-xhigh`; fallback `Gemini 4 Carbon (High)`) | `gpt-6.2-sol` (`xhigh`) / `gpt-6.3-astra` / Opus 5.5 | Deep science (`.RESEARCH`), proofs, peer reviews, security/architecture audits, `antigravity-3day-review`. |
 
 ---
 

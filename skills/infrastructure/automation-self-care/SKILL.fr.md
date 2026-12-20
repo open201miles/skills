@@ -73,7 +73,7 @@ Vérifier deux fois la surface en direct faisant autorité avant toute mutation 
 Lire [core-set.md](references/core-set.md). Choisir entre :
 
 - `compact` : six tâches de maintenance (cinq piliers de maintenance incluant la répartition de fréquence/charge, plus la revue d'automatisations sur 3 jours `automation-care.3day-review`) ; ou
-- `full` : dix tâches ciblées correspondant à la famille de maintenance ANTIGRAVITY, incluant `3day-review` (`antigravity-3day-review`, tous les 3 jours, modèle réviseur de haute qualité tel que `Gemini 4 Carbon (High)` / `gpt-6.1-sol` / `claude-opus-5.5`, afin que les problèmes et erreurs silencieuses ne soient pas omis ; strictement par hôte et application sur ses propres exécutions des 1 à 3 derniers jours, en renvoyant proprement `NO_WORK` s'il y a 0 exécution).
+- `full` : dix tâches ciblées correspondant à la famille de maintenance ANTIGRAVITY, incluant `3day-review` (`antigravity-3day-review`, tous les 3 jours, modèle réviseur de haute qualité tel que `Gemini 4 Neon (XHigh)` / `Gemini 4 Carbon (High)` / `gpt-6.2-sol` / `claude-opus-5.5`, afin que les problèmes et erreurs silencieuses ne soient pas omis ; strictement par hôte et application sur ses propres exécutions des 1 à 3 derniers jours, en renvoyant proprement `NO_WORK` s'il y a 0 exécution).
 
 Générer un plan indépendant du fournisseur :
 

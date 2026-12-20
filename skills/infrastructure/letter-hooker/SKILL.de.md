@@ -110,7 +110,7 @@ Führe den Befehl aus dem Skill-Ordner `letter-hooker` heraus aus. Die Stichwort
 
 ### 1.1.0 (2026-08-20)
 - **Prompt-Struktur-Standard**: Aufnahme des 3-Zeilen-Prompt-Headers zur Vermeidung von UI-Titelverzerrungen.
-- **4-Stufen-Modell-Unterstützung**: Ergänzung von Modell-Tiering-Leitplanken (Gemini 3.7 Flash, 3.6 Flash, 3.1 Pro).
+- **4-Stufen-Modell-Unterstützung**: Ergänzung konfigurationsgesteuerter Modell-Tiering-Leitplanken (heute über `models.local.json`).
 - **Optionale lokale Policy**: Eine vorhandene Automation-Policy kann über den in `config.example.json` konfigurierten Pfad eingebunden werden.
 - **Neuer Primär-Alias**: `textbased-governance-automations`.
 

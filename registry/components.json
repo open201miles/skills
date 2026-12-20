@@ -1861,25 +1861,25 @@
         {
           "language": "es",
           "path": "skills/dev/model-strategy/SKILL.es.md",
-          "title": "Estrategia de cambio de modelo (Model-Switching Strategy) (Español)",
+          "title": "Estrategia de cambio de modelo (Español)",
           "description": "Usar cuando se seleccione y configure el modelo LLM y esfuerzo de razonamiento idóneo en flujos multiagente y subagentes (ej. 'elegir modelo para la tarea', 'estrategia de modelos para subagentes', 'seleccionar modelo revisor', /model-strategy). Asigna niveles de modelo según roles específicos (pensador, trabajador, revisor, escalación) equilibrando coste y calidad. NO usar para contabilidad de presupuesto de tokens en ejecución (usar infrastructure/budgetierung)."
         },
         {
           "language": "zh",
           "path": "skills/dev/model-strategy/SKILL.zh.md",
-          "title": "模型切换策略 (Model-Switching Strategy) (中文)",
+          "title": "模型切换策略 (Model-Switching Strategy)",
           "description": "当在多智能体协同流水线或子智能体分工中选取最佳 LLM 模型与推理强度（Reasoning Effort）时使用（例如 '为此任务选择合适模型'、'子智能体模型选型策略'、'指定审查模型'、/model-strategy）。依据复杂度与成本将模型梯队分配给特定角色（思考者、执行工、审查者、升级兜底）。切勿用于运行时代币配额记账（使用 infrastructure/budgetierung）。"
         },
         {
           "language": "ja",
           "path": "skills/dev/model-strategy/SKILL.ja.md",
-          "title": "モデル切り替え戦略 (Model-Switching Strategy) (日本語)",
+          "title": "モデル切り替え戦略 (Model-Switching Strategy)",
           "description": "マルチエージェント連携やサブエージェント業務において、適切なLLMモデルと推論リソース（Reasoning Effort）を割り当てる場合に使用する（例：'タスクに最適なモデルを選択'、'サブエージェントのモデル戦略'、'レビュアーモデルの指定'、/model-strategy）。複雑さとコストに応じて役割（思考役、作業役、レビュー役、エスカレーション役）ごとにモデル層を配分する。トークン予算の会計管理（infrastructure/budgetierung）には使用しない。"
         },
         {
           "language": "ru",
           "path": "skills/dev/model-strategy/SKILL.ru.md",
-          "title": "Стратегия переключения моделей (Model-Switching Strategy) (Русский)",
+          "title": "Стратегия переключения моделей (Русский)",
           "description": "Используйте для выбора оптимальной модели LLM и уровня рассуждений (reasoning) в мультиагентных процессах и подзадачах (например, 'выбрать модель для задачи', 'стратегия моделей для субагентов', 'модель для код-ревью', /model-strategy). Распределяет роли (мыслитель, исполнитель, ревьюер, эскалация) по уровням моделей с учетом сложности и затрат. НЕ используйте для финансового учета токенов (используйте infrastructure/budgetierung)."
         },
         {
