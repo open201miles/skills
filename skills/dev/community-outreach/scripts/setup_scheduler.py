@@ -39,11 +39,12 @@ def setup_antigravity(gemini_dir: Path, workspace_dir: Path, schedule_cron: str 
         "restartPolicy": "always",
         "displayName": "COMMUNITY OUTREACH",
         "projectId": "25935ede-6ae5-452d-9b29-c70c286a98b4",
-        "model": "gemini-2.5-flash",
+        "model": "Gemini 4 Carbon (Medium)",
         "args": [
             schedule_cron,
             "agentapi",
             "new-conversation",
+            "--model=gemini-4-carbon-medium",
             f"Führe den 4-Phasen-Laufzyklus für Community Outreach aus:\n\npython \"{runner_script}\" --workspace \"{workspace_dir}\" --full-run"
         ]
     }

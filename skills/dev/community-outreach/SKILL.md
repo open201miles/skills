@@ -4,7 +4,7 @@ version: 1.6.0
 type: skill
 author: Lukas / Antigravity
 created: 2026-08-13
-updated: 2026-11-13
+updated: 2026-12-20
 description: "Verwenden, wenn lösungsorientierter Community-Outreach und Repo-Empfehlungen in Foren, Reddit oder GitHub Discussions durchgeführt werden sollen (z. B. 'passenden Thread finden', 'Community-Antwort entwerfen', 'Repo empfehlen', 'Queue verifizieren', /community-outreach). Führt eine Human-in-the-Loop-Queue mit Code-Fact-Verifikation, Claim-Beleg-Vertrag am Originalcode (--verify-proposals), 3-stufigem Auswahlmodell, Anti-KI-Stilprüfung und Blacklist-Schutz. NICHT verwenden für ungenehmigte automatische Massen-Postings oder Spam."
 category: dev
 tags: [outreach, marketing, community, automation, scheduler, github, solution-recommender, code-verification, claim-contract]
@@ -75,8 +75,8 @@ Ein anbieter-, LLM- und betriebssystemneutraler Skill zur automatisierten, lösu
    * **Primärer Outreach-Fokus (`primary_orgs`):** Regulärer lösungsorientierter Produkt- und Tool-Outreach konzentriert sich primär auf **`open201miles`** und **`13upto200`**. Sie haben die früheren Repos von **`ellmos-ai`** und den **Open-Bricks-Organisationen** (**`dev-bricks`**, **`file-bricks`**, **`doc-bricks`**, **`open-bricks`**) übernommen; `ellmos-ai` führt weiterhin `bach`. Links auf alle diese Organisationen gelten als Schwester-Repos.
    * **Permanenter Ausschluss von `biotec-line` (`excluded_orgs: ["biotec-line"]`):** Repositories der Organisation **`biotec-line`** dürfen **niemals** beworben, in `usecases.json` geführt oder vorgeschlagen werden (rechtliche Vorsicht / Vermeidung einer Einstufung als Verbreitung). Die Engine und `githubbot_bridge.py` blockieren `biotec-line` hart (`excluded_org_legal_compliance` / `status: "blacklisted"`).
    * **Diskurs- & Positionierungs-Modus für `research-line` (`discourse_only_orgs: ["research-line"]`):** Repositories unter **`research-line`** sind von der regulären Tool-Pitch-Rotation ausgenommen und dienen gezielt dem **wissenschaftlichen Diskurs (`outreach_mode: "discourse_positioning"`)**.
-5. **Verbindliche Modell-Güte (Kein Flash/Haiku für Outreach-Entwürfe):**
-   * Alle Outreach-Automationen und Entwurfs-Subagenten müssen zwingend im Rollen-Tier `thinker_reviewer` (`Gemini 4 Argon (High)` / `--model=pro` bzw. `claude-opus-5`) laufen. Leichte Modelle (`flash`, `flash_lite`, `haiku`) sind für das Verfassen und Gegenprüfen von Outreach-Beiträgen gesperrt.
+5. **Verbindliche Modell-Güte (Kein Flash/Haiku/Light-Worker für Outreach-Entwürfe):**
+   * Alle Outreach-Automationen und Entwurfs-Subagenten müssen zwingend im Rollen-Tier `thinker_medium` bzw. `thinker_reviewer` (`Gemini 4 Carbon (Medium/High)`, `Gemini 4 Neon (High/XHigh)` bzw. `claude-opus-5.5` / `gpt-6.2-sol`) laufen. Leichte Modelle (`flash`, `flash_lite`, `gemini-helium-low`, `haiku`) sind für das Verfassen und Gegenprüfen von Outreach-Beiträgen gesperrt.
 6. **Anti-Spam, 2-Jahres-Altersgrenze & Blacklist-Schutz:**
    * Jeder Post löst ein konkret im Ziel-Thread formuliertes technisches Problem. Ziel-Threads dürfen **nicht älter als 2 Jahre (24 Monate)** sein.
    * Abgelehnte Vorschläge, Subreddits mit striktem Bot-/Self-Promo-Verbot (z. B. `r/softwarearchitecture`), gesperrte Plattformen (z. B. `dev.to`) und ausgeschlossene Organisationen (`biotec-line`) werden dauerhaft in `BLACKLIST.md` und `rejected_proposals.json` geführt und von der Engine technisch blockiert (`status: "blacklisted"`).
@@ -117,7 +117,7 @@ Die verifizierte Laufzeitbeschreibung liegt in [`references/runtime-readme.md`](
 
 ```mermaid
 flowchart TD
-    A["Start Laufzyklus (Argon / Pro)"] --> B["Phase 1: Monitoring-Inventar"]
+    A["Start Laufzyklus (Carbon / Neon / Opus)"] --> B["Phase 1: Monitoring-Inventar"]
     B --> C["Phase 2: Outbound Execution (Blacklist + Claim-Beleg-Vertrag + Natural Style + Receipt Gate)"]
     C --> D["Phase 3: Kandidaten-Auswahl, Quellcode-Inspektion & Umgebungs-Check"]
     D --> E["Verification Gate (--verify-proposals: Verbatim-Code + Satz-Abdeckung + Manifest-Check)"]
@@ -171,7 +171,7 @@ python outreach_runner.py --workspace ./outreach_data --full-run --dry-run --jso
 ### 1.2.0 (2026-11-02)
 - **Code-Fact Verification Gate (`--verify-proposals` & `require_code_evidence`):** Verpflichtender Nachweis `- **Code-Beleg (Verifiziert):**` mit realer Datei-Existenzprüfung im lokalen Klon (`<LOCAL_DEV_REPOS>/<repo>`).
 - **Blacklist-Durchsetzung (`rejected_proposals.json` & `BLACKLIST.md`):** Technische Blockade abgelehnter Ziel-URLs, Proposal-IDs und ausgeschlossener Plattformen (`dev.to`) in Phase 2, `preview_post` und `verify_proposals`.
-- **Modell-Härtung:** Verbindliche Festlegung auf `Gemini 4 Argon (High)` (`--model=pro`); Verbot von Shortcut-Skripten, die nur `usecases.json` lesen.
+- **Modell-Härtung:** Verbindliche Festlegung auf die Denker-/Reviewer-Stufe (damals Pro-Tier; seit `2026-12-19` `Gemini 4 Carbon (Medium/High)` bzw. `Gemini 4 Neon (High/XHigh)`); Verbot von Shortcut-Skripten, die nur `usecases.json` lesen.
 
 ### 1.1.0 (2026-08-29)
 - Kanonischer Core mit dünnem Runtime-Adapter und kompatiblen Lesewegen für beide bisherigen Datenschemata.

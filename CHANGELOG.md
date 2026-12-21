@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased] - 2026-12-20
+
+- **Model routing & localization alignment:** updated `model-strategy` Spanish (`SKILL.es.md`), Japanese (`SKILL.ja.md`), Russian (`SKILL.ru.md`) and Chinese (`SKILL.zh.md`) translations (plus legacy `EN/ES/JA/RU/ZH/README.md` mirrors) from `2.0.0` to the role-based, model-neutral `3.2.0` architecture; replaced retired `Gemini 4 Argon` / `Gemini 4 Hydrogen` / `gemini-2.5-flash` and `gpt-6.1-sol` references in `community-outreach`, `automation-self-care` (`SKILL.md`, `SKILL.fr.md`, `references/core-set.md`) and `letter-hooker/SKILL.de.md` with current 4-tier routing (`Gemini Helium`, `Gemini 4 Carbon`, `Gemini 4 Neon`, `gpt-6.2-sol` / `gpt-6.3-astra`), and refreshed `registry/components.json` and `SKILLS-MAP.md`.
+
 ## [Unreleased] - 2026-12-13
 
 - **Marketing family:** new skills `product-marketing-context`, `store-listing-optimization` (Microsoft Store field limits with Microsoft Learn sources), `open-source-launch`, `pricing-and-packaging` (PAngV, UStG section 19) and `marketing-umbrella` (router with fixed German legal warnings: UWG sections 7 and 5a, TDDDG section 25, DDG section 5, KI-VO Art. 50, each with its source) under `skills/production/`, plus `seo-audit` and `recent-voices-research` under `skills/web/`. The large third-party collections (`marketingskills`, `claude-seo`, `instagram-skills`) are deliberately not deployed; they stay as local reading material outside this repository.

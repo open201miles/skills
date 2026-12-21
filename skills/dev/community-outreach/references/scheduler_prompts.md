@@ -7,7 +7,7 @@ Dieses Dokument enthält die standardisierten Prompt-Vorlagen für die verschied
 ## 1. Antigravity Sidecar / Scheduled Task Prompt
 
 - **Ablage:** `.gemini/config/sidecars/community-outreach/sidecar.json`
-- **Verpflichtendes Modell:** `Gemini 4 Argon (High)` (`--model=pro`)
+- **Verpflichtendes Modell:** `Gemini 4 Carbon (Medium)` (`--model=gemini-4-carbon-medium`; alternativ `Gemini 4 Neon (High/XHigh)` oder `Gemini 4 Carbon (High)`)
 - **Standard-Frequenz:** `0 11 * * *` (1x täglich)
 
 ```text

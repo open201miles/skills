@@ -1,274 +1,231 @@
 ---
 name: model-strategy
-version: 2.0.0
+version: 3.2.0
 type: skill
 author: Lukas Geiger
 created: 2026-03-15
-updated: 2026-06-13
-description: 多模型编排与模型切换策略。基于评分的模型选择、跨 Agent 委派（Gemini、Codex、Ollama）、Advisor 配对、升级触发器、权限矩阵与成本效率优化。
-
+updated: 2026-12-20
+description: "当在多智能体协同流水线或子智能体分工中选取最佳 LLM 模型与推理强度（Reasoning Effort）时使用（例如 '为此任务选择合适模型'、'子智能体模型选型策略'、'指定审查模型'、/model-strategy）。依据复杂度与成本将模型梯队分配给特定角色（思考者、执行工、审查者、升级兜底）。切勿用于运行时代币配额记账（使用 infrastructure/budgetierung）。"
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
 bach_origin: true
 category: dev
-tags: [model-switching, orchestration, multi-model, cost-optimization, routing, cross-agent, advisor]
+tags: [model-switching, orchestration, multi-model, cost-optimization, routing, cross-agent, advisor, roles]
 language: zh
 status: active
+visibility: public
 dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
 provenance: {'origin': 'bach', 'origin_path': 'system/skills/workflows/ing-strategie.md', 'origin_version': '2.0.0', 'origin_repo': 'github.com/ellmos-ai/bach', 'last_sync_from_origin': '2026-03-15', 'last_sync_to_origin': None, 'local_changes_since_sync': True}
 ---
+
 
 <img src="../banner.png" width="100%" alt="model-strategy banner">
 
 > **中文** — `model-strategy` 官方中文版本。
 
-> ⚠️ **相对 v3.0.0（2026-10-03）已过时** — 本文件尚未更新为新的配置方案（模型目录已迁移至
-> `models.example.json` / `models.local.json`，以角色取代固定等级）。现行权威版本为 `SKILL.md`
-> （德文）或 `SKILL.en.md`（英文）；本文件仅作为历史参考（v2.0.0）保留。
+# 模型切换策略 (Model-Switching Strategy)
 
-# 模型切换策略（中文）
-
-> 多模型编排：基于评分的模型选择、跨 Agent 委派、Advisor 配对、升级触发器以及成本效率优化
+> 基于角色的多模型策略：以配置文件取代硬编码目录、以角色取代僵化评分表、草稿模型强制审查、跨提供商切换实现独立审查。
 
 ---
 
-## 1. 模型目录
+## 0. 配置（Configuration）
 
-### Claude（可通过 Agent 工具作为 Subagent 调用）
+**具体模型名称不应写入本说明文本。** 当前存在哪些具体模型、提供商和调用方式，其迭代速度远快于技能文档的合理维护周期——且因用户环境而异。因此，本技能仅描述**角色与原则**；实际的模型目录保存在技能文件夹内的配置文件中。
 
-```
-Level 4 (Reviewer):   Opus 4.8  — advisor, math review     [user only: /model, /advisor]
-Level 3 (Strategist): Opus 4.6  — architecture, concepts   [subagent: model:"opus"]
-Level 3 (Creative):   Fable 5   — creative texts, stories  [subagent: model:"fable"]
-Level 2 (Workhorse):  Sonnet 4.6— implementation, debug    [subagent: model:"sonnet"]
-Level 1 (Fast):       Haiku 4.5 — boilerplate, formatting  [subagent: model:"haiku"]
-```
+### 加载顺序
 
-### 外部 Agent（伴侣脚本 / SSH）
+1. **本地文件**（技能文件夹内的 `models.local.json` 或 `models.private.json`）：这两种命名模式均已纳入本仓库的 `.gitignore`（`skills/**/*.local.*` 与 `skills/**/*.private.*`）——切勿发布、切勿提交。一旦存在，即为最高优先级的权威目录。
+2. **中立规则默认值** `models.defaults.json`（纳入版本控制、与具体模型解耦）：在不触碰本地覆盖配置的前提下，定义角色分类体系、难度评分维度、推理强度阶梯、草稿护栏以及小型执行工规则。
+3. **示例文件** `models.example.json`（位于同一文件夹）：展示目录结构模式的中立占位模板。它仅作为创建个人本地配置文件的模板，绝不能直接用作实际运行的模型目录。
+4. **实时探测（Live Discovery）**（当本地文件或默认文件缺失或不完整时）：直接查询当前运行时实际提供的模型（例如原生子智能体工具的 `model` 枚举值、`codex debug models --bundled` 或应用自身的模型列表）。凭空猜测的模型永远不如简短实测确认的模型可靠。
 
-```
-Level 2-3: Gemini 3.5 pro  — research, scientific databases [agy-companion CLI]
-Level 2:   Gemini 3.5 flash— fast research                  [agy-companion CLI]
-Level 2-3: Codex 5.5 (GPT) — code review, code generation   [codex-companion CLI]
-Level 2:   Codex 4.5 (GPT) — simpler code tasks             [codex-companion CLI]
-```
+**发生冲突时，以实时实测结果为准。** 配置文件可能过时（模型已下线、改名或被替换）；针对运行时本身的最新实测结果优先于包括本地配置在内的任何文本来源。遇到冲突时应简短说明，并在事后更新配置文件，而不是静默覆盖。
 
-### 本地模型（无需 Token，24/7 常驻）
+**`deprecated: true` 意味着：绝不使用。** 标记为 `deprecated` 的目录条目仅出于历史识别目的而保留（以便智能体理解旧文档中的提及），在新任务中绝不可选用——即使作为回退（Fallback）也不允许。
 
-```
-Level 1-2: Ollama (Qwen 3.5:35b-a3b) — Haiku-to-Sonnet level [<ollama-host>:11434]
-           Invocation: SSH + curl http://<ollama-host>:11434/v1/chat/completions
-           Or: delegation via an agent-system control API (if available)
-```
+### 模式定义（参见 `models.example.json`）
 
-### 可达性矩阵
-
-| 模型 | LLM 可启动 | 调用路径 | 约束条件 |
-|-------|---------------|-----------------|-------------|
-| Sonnet 4.6 | 是 | `Agent(model:"sonnet")` | — |
-| Opus 4.6 | 是 | `Agent(model:"opus")` | — |
-| Haiku 4.5 | 是 | `Agent(model:"haiku")` | — |
-| Fable 5 | 是 | `Agent(model:"fable")` | — |
-| Opus 4.8 | 仅限 Advisor | 会话中的 `advisor()` | 用户必须设置 `/advisor` |
-| Gemini 3.5 | 是 (Bash) | `companion-for-agy "prompt"` | 仅限 Windows，stdout 变通方案 |
-| Codex 5.5/4.5 | 是 (Bash) | `node codex-companion.mjs task "prompt"` | 需要身份验证 |
-| Ollama | 是 (SSH/curl) | 通过 SSH + curl 访问 Ollama 主机 API | VPN/Tailscale 必须处于活动状态 |
-| Opus 4.8 作为主模型 | 否 | 用户：`/model opus 4.8` | 仅限用户操作 |
-| Fable 5 作为主模型 | 否 | 用户：`/model fable` | 仅限用户操作 |
+每个目录条目包含以下字段：`id`、`provider`、`invoke`（调用模式，示例中不含真实路径）、`effort_levels`、`roles`（见第 1 节）、`strengths`、`weaknesses`、`guardrails`（可靠性约束，如“仅限草稿”、“禁止自行写入文件系统”、“严格审查”——见第 3 节）、`budget_hint`（指向 `budgetierung` 技能的引用）、`verified`（是否已在当前运行时确认可用——见第 5 节）以及 `deprecated`。
 
 ---
 
-## 2. 评分计算
+## 1. 以角色取代僵化的模型层级
+
+选择模型时，首先回答任务需要**哪种角色**，然后才决定当前哪个具体模型能以最佳质量或最低成本胜任该角色。角色比模型名称更稳定——模型会不断更替，而角色保持不变。
+
+| 角色 | 核心职责 | 典型特征 |
+|---|---|---|
+| **思考者 / 决策者 (Thinker/decision-maker)** | 架构设计、整体策略、模糊需求澄清、权衡备选方案 | 成本高昂，按需精准调用而非持续运行 |
+| **长效执行工 (Long-running worker)** | 跨越多步骤的持续推进：代码实现、调试排查、常规任务 | 成本足够低，适合持续稳定运行 |
+| **草稿生成器 (Draft generator)** | 快速生成初稿（设计、文本、代码、结构、翻译） | 速度快，但必须接受强制审查（第 3 节） |
+| **审查者 / 验收者 (Reviewer/acceptance)** | 核验并验收其他模型的产出结果 | 与作者模型分属不同提供商时效果最佳（第 4 节） |
+| **升级兜底 (Escalation)** | 仅针对单一最难关节点按需引入 | 绝不用于整个运行流程，调用时须附简短理由 |
+
+同一个模型可以兼任多个角色（例如既作为长效执行工，偶尔也担任审查者）。当前由哪些模型承担哪些角色记录在配置文件（第 0 节）中，而非本文。关于最小级别的执行工（单任务成本、各类任务实测质量），请参见第 7 节。
+
+### 粗略难度参考（非固定映射表）
+
+基于固定维度（清晰度、复杂度、创造性、上下文规模、关键程度）计算的评分仅作为区分长效执行工与思考者／升级兜底的**粗略参考**——它不是自动锁定某个模型的强制机制：
 
 ```
-Dimensions (0-10):
-  CLARITY     : How unambiguous is the task?
-  COMPLEXITY  : How many components?
-  CREATIVITY  : New solutions needed?
-  CONTEXT     : How much prior knowledge?
-  CRITICALITY : How important is perfection?
-
-SCORE = (10 - CLARITY) + COMPLEXITY + CREATIVITY + CONTEXT + CRITICALITY
+SCORE = (10 - CLARITY) + COMPLEXITY + CREATIVITY + CONTEXT + CRITICALITY   (each dimension 0-10)
 ```
 
-### 评分阈值
-
-| 分数 | 模型 | 示例 |
-|-------|-------|----------|
-| 0-8 | Ollama（本地主机） | Prompt 生成、摘要、简单文本 |
-| 9-12 | Haiku | `__init__.py`、格式化、样板代码 |
-| 13-22 | Sonnet | 代码实现、Bug 修复、标准代码 |
-| 13-22 | Gemini 3.5 | 研究、文献检索、科学数据库 |
-| 13-22 | Codex 5.5 | 代码生成（Luau、Node.js）、计算脚本 |
-| 23-28 | Sonnet + Advisor 审查 | 包含质量检查的复杂代码 |
-| 23-35 | Fable 5 | 创意文本、营销、故事创作 |
-| 29-40 | Opus 4.6 | 架构、策略、论文撰写 |
-| 35-50 | Opus 4.6 + Advisor | 证明、架构决策、统计学 |
-| 40-50 | Opus 4.8（用户建议） | 数学证明工作、极高严谨度 |
+低分 → 使用长效执行工，甚至低成本／零代币开销的本地模型即可满足。高分（持续自相矛盾的需求、数学证明、具有深远影响的统计分析） → 启用思考者／升级兜底，通常随后还需配合审查。日常绝大多数标准工作则由处于中间区间的长效执行工承担。触发升级的确切阈值取决于当前目录配置（有的用户仅配置了两个角色槽位，有的则有六个），因此不应写入本文的固定表格中。
 
 ---
 
-## 3. 跨 Agent 委派
+## 2. 作为独立维度的推理强度（Reasoning Effort）
 
-### 针对不同任务选择哪个外部 Agent？
+推理强度（例如 `low` / `medium` / `high` / `xhigh` / `max`，或各提供商更细粒度的档位划分）是**独立于模型／角色选择的另一条坐标轴**：先为角色选定合适的、实时可用的模型，再根据任务难度按档位调节其思考深度。
 
-| 任务 | 最佳 Agent | 理由 |
-|------|-----------|--------|
-| 科学文献检索 | Gemini 3.5 pro | 原生 OpenAlex/arXiv/PubMed Skill |
-| 代码审查（第二意见） | Codex 5.5 | 独立视角 |
-| 简单文本生成 | Ollama（本地主机） | 无需 Token，24/7 常驻 |
-| 创意文本、营销 | Fable 5 | 最强创意输出 |
-| 数学证明 | Opus 4.8 (Advisor) | 最高分析深度 |
+- 常规且边界清晰的子任务采用低档位。
+- 科学推演、证明构建、具有实质后果的架构决策采用高档位。
+- 广度路线（以职责边界清晰的并行子任务替代单线程深挖）仅在当前运行时提供专用模式，且满足针对大规模或难以预估扇出（Fan-out）任务的既有确认与成本规则时方可启用。
 
-### 排除项（已记录的弱点）
+**任何推理强度档位都不会扩大写入、成本、审批或发布权限。** 任务委派始终受限于既有授权范围（见第 5 节）。如果当前运行时不支持某个档位，必须明确说明并改用实际可用的档位——绝不能在降级行为下静默汇报“已按原定策略成功执行”。
 
-- **Gemini：** 不适用于数学审查/证明工作（在 2026-06-07 的证明审查中记录过方向性错误）
-- **Codex 4.5：** 仅在 5.5 不可用时使用；否则始终使用 5.5
-
-### 调用路径
-
-> 请将占位符 `<host>`、`<ollama-host>`、`<tailscale-ip>`、`<user>` 和 `~/.ssh/<key>` 替换为您自己的基础设施配置。
-
-**Gemini (via companion-for-agy):**
-```
-companion-for-agy --researcher --json --timeout 120000 "research prompt"
-```
-
-**Codex (via codex-companion):**
-```
-node "~/.claude/plugins/cache/openai-codex/codex/1.0.4/scripts/codex-companion.mjs" task --effort high "code prompt"
-```
-
-**Ollama on a remote host (via SSH):**
-```
-ssh -i ~/.ssh/<key> <user>@<tailscale-ip> "curl -s http://localhost:11434/v1/chat/completions -d '{\"model\":\"qwen3.5:35b-a3b\",\"messages\":[{\"role\":\"user\",\"content\":\"Prompt\"}]}'"
-```
-
-**Delegation to an agent system with tools (example):**
-```
-curl -s -X POST http://<host>:8081/api/chat -H "Content-Type: application/json" -d '{"prompt": "...", "chat_id": "claude-delegate"}'
-```
+耗时较长或计算密集型的独立步骤——无论推理强度如何设置——都应交由指定的计算主机处理，而非占用本地交互式机器；其触发阈值属于环境规则，而非模型策略规则。
 
 ---
 
-## 4. Advisor 配对
+## 3. 草稿模型的强制审查机制
 
-### 运行机制
+处于**草稿生成器**角色的模型按设计定位仅产出初稿，绝不直接构成最终交付物——无论初看印象多么出色。这并非针对某款具体模型的偏见，而是该角色的固有属性：快速初稿的价值恰恰在于“快”，也正因如此更容易潜藏差错。
 
-`advisor()` 是一个**会话级工具** — Advisor 模型由用户通过 `/advisor` 设置，而非通过程序设置。这产生了以下配对模式：
+由此衍生出三条与具体模型无关的硬性规则：
 
-| 模式 | 运行方式 | 适用场景 |
-|---------|--------------|-------------|
-| **会话 Advisor** | 用户设置 `/advisor opus 4.8`，Agent 调用 `advisor()` | 证明/架构的标准模式 |
-| **编排器作为审查员** | Opus 主模型审查 Sonnet Subagent 的输出 | 编排器能力强于 Worker |
-| **对抗 Agent** | Agent A 执行任务，Agent B 进行对抗性检查 | 独立验证，双重视角 |
-| **用户建议** | Agent 建议：“请使用 opus 4.8 + advisor 完成此任务” | 当前会话能力不足时 |
-
-### 何时建议使用 Advisor？
-
-- 数学证明工作（分数 ≥ 35）
-- 具有长期影响的架构决策
-- 统计方法学 / 实验设计
-- 经过 2 次以上未成功的 Debug 循环后的复杂 Bug
-
-### 何时不应使用 Advisor？
-
-- 常规代码、内容、格式化（分数 < 23）
-- 简单功能实现
-- 明确定义且非关键的任务
+1. **所有草稿在采纳前必须经过核验**——由执行工或审查者模型完成检查，绝不能仅凭草稿表面的流畅度而盲目信任。
+2. **草稿模型原则上不直接写入目标系统**（目标文件系统、生产数据库、公开发布位置）。它只负责返回结果，由经过验证的模型负责落盘应用。由于不同工具的实现方式各异，该护栏应在对应目录条目的 `guardrails` 字段中具体声明。
+3. **高严密性领域**（例如 LaTeX、法律或数值文本、安全敏感代码）即使草稿模型凭经验表现不俗，也必须执行比通用文本**更严格**的审查。
 
 ---
 
-## 5. 升级触发器
+## 4. 跨提供商切换实现独立审查
 
-### Ollama -> Haiku
-- 需要文件访问
-- 需要代码分析
+当作者与审查者**既不共享同一提供商、也不共享同一模型**时，审查结论最具分量——否则两者极易陷入相同的思维盲区。
 
-### Haiku -> Sonnet
-- 影响超过 2 个文件
-- 需要在多个方案间做出抉择
-- 发生意外错误
-- 请求删除操作
+- **审查模式：**
 
-### Sonnet -> Opus
-- 需要架构决策
-- 需要集成 3 个或更多系统
-- 需求矛盾/不明确
-- 需要战略规划
+  | 模式 | 运作方式 | 适用场景 |
+  |---|---|---|
+  | **会话顾问 (Session advisor)** | 用户在当前运行会话中指定审查模型，智能体按需主动调用 | 数学证明与架构设计的标准模式 |
+  | **编排者兼任审查者 (Orchestrator-as-reviewer)** | 能力更强／负责统筹的模型审查执行工子智能体的产出 | 编排者本身能力已明显高于执行工 |
+  | **对抗智能体 / 跨提供商切换 (Counter-agent / provider switch)** | 模型 A（提供商 1）负责产出，模型 B（提供商 2）进行对抗式挑刺审查 | 独立验证、双重视角交叉核验、需要最高证据权重时 |
+  | **提出建议而非勉强自执行 (Recommendation instead of self-execution)** | 智能体明确建议：“此步骤应交由升级兜底角色并配合审查处理” | 当前会话模型能力不足以胜任该步骤时 |
 
-### Sonnet -> Gemini（横向）
-- 需要科学研究
-- 书目/参考文献验证
-
-### Sonnet -> Codex（横向）
-- 作为第二意见的代码审查
-- Advisor 负载过高（备用审查员）
-
-### Opus -> Opus + Advisor
-- 需要证明审查
-- 关键架构决策
-- 统计方法学
-
-### 降级
-- 概念已定义 -> 由 Sonnet 接管实现
-- 任务简单/重复 -> 由 Haiku 接管
-- 仅限文本、无需工具访问 -> 由 Ollama 接管
+- **何时必须审查：** 数学证明构建、具有长期后果的架构决策、统计方法论／研究设计、经历多轮调试仍未解决的复杂缺陷，以及第 3 节中的所有草稿。
+- **何时无需审查：** 常规代码、普通内容编写、格式排版；在已验证方案框架内进行的定义明确且非关键的任务。
+- **已知短板应记入配置文件而非本文**——例如“模型 X 不适合数学审查”应作为 `weaknesses` 条目写入目录，因为它随模型更迭而变化，而非随本技能变化。
 
 ---
 
-## 6. 权限矩阵
+## 5. 权限绑定于任务，而非绑定于模型
 
-| 操作 | Ollama | Haiku | Sonnet | Opus | Gemini | Codex |
-|-----------|--------|-------|--------|------|--------|-------|
-| 读取文件 | - | 是 | 是 | 是 | 是* | 是* |
-| 写入文件 | - | 是 | 是 | 是 | 是* | 是* |
-| 删除文件 | - | - | 是** | 是 | - | - |
-| 系统命令 | - | - | 是** | 是 | 是* | 是* |
-| 架构决策 | - | - | - | 是 | - | - |
-| 网络研究 | - | - | 是 | 是 | 是 | - |
-| 调用 advisor() | - | - | 是 | 是 | - | - |
+本技能刻意**不设按模型名称索引的权限矩阵**（如规定哪个模型可删除文件、哪个模型可执行系统命令）。此类矩阵会误导性地暗示权限是模型的属性——事实上，权限是**任务及所获授权（Authority）**的属性：
 
-*通过伴侣脚本在其自身的沙盒模式中执行
-**需要用户确认
+- 智能体可以读取、写入、删除或执行什么，取决于当前运行时沙箱、任务范围以及用户审批——而不取决于当前作答的是昂贵模型还是廉价模型。
+- 目录中的护栏（`guardrails` 字段）属于**可靠性提示**，而非权限的授予或剥夺：“仅限草稿”说明的是应对结果保持何种信任度，而非技术层面上允许执行什么操作。
+- 任何委派（发往子智能体、外部智能体或其他模型）均严格受限于发起委派一方的既有授权边界，绝不会凭空扩大权限。
 
----
+### 升级与降级（基于模式，而非模型名称）
 
-## 7. 成本效率
+- **向上升级（角色切换至思考者／升级兜底）：** 需要做出架构决策、需要集成多个系统、需求相互矛盾或含糊不清、需要制定战略规划、关键缺陷历经多轮排查仍未解决。
+- **横向切换（同层级不同角色）：** 跨领域专项调研、独立第三方审查、调用另一提供商的专长工具。
+- **向下降级（去升级化）：** 方案设计已定型 → 由长效执行工接手具体实现；任务简单琐碎／高度重复 → 由更低成本的模型接手；无需工具调用的纯文本任务 → 若目录中确有库存且已验证可用（`verified: true`），由本地／零代币模型接手。
 
-### 通过路由节省 Token
+### 模型切换的透明度规则
 
-| 任务类型 | 无路由 | 有路由 | 节省比例 |
-|-----------|-----------------|--------------|---------|
-| 简单/琐碎 | Opus Token | Ollama（免费） | 100% |
-| 样板代码 | Opus Token | Haiku Token | ~80% |
-| 标准代码 | Opus Token | Sonnet Token | ~50% |
-| 研究 | Claude Token | Gemini Token | ~70%（不同预算） |
-| 代码审查 | advisor() Token | Codex Token | ~60%（不同预算） |
+**任何偏离已配置名册的静默模型切换都必须如实上报。** 如果运行时出于自身原因（配额耗尽、服务可用性、内部默认回退等）选用了与 `models.local.json` / `models.private.json` 所设不同的模型，这本身并非错误，但必须公开透明地指明——绝不能静默伪装成原定策略的成功执行。无论涉及哪两个具体模型，此规则一律适用；本技能早期版本曾以特定模型对作为先例条款，如今已刻意作中立化处理，使其不再依赖于某一次具体的模型更替。
 
 ---
 
-## 8. 黄金法则
+## 6. 预算、流程与角色分工——以引用指针替代重复维护
 
-> "Opus 思考，Sonnet 构建，Haiku 执行，Ollama 节省。Gemini 研究，Codex 审查，Fable 叙述。"
+本技能专门回答**选用何种角色**以及**采取何种严格度（推理强度、审查机制）**。为避免重复维护，以下两个相邻问题刻意不在本文展开：
+
+- **“昂贵／稀缺模型可以按什么频率调用？”** → 参见 `budgetierung` 技能：按时间窗口协商配额、维护运行台账、升级前的拼图式前置核查。目录中的 `budget_hint` 字段正是指向此处。
+- **“如何拆解任务、委派工作包并验收成果？”** → 参见 `orchestrator` 技能（拆解、分派与验收协议），或当编排形式本身仍需协商确定时参见 `choose-your-orchestrator` 技能（涵盖模型槽位、并行度、派生深度、写入边界、验收标准与升级机制的会话契约）。
 
 ---
 
-## 更新日志
+## 7. 小型执行工（Haiku 级别）：单任务质量与成本实测
+
+2026-10 实测数据（Haiku 5.5，`claude-haiku-5-5`；当时同代模型家族为 Fable 5.1、Opus 5.5、Sonnet 5.5、Haiku 5.5；约 30 次运行，与 Sonnet 5.5 对照）。每百万代币价格（截至 2026-10-06）：Haiku 5.5 为 $0.10/$0.50（100k 提示词以内），Sonnet 5.5 为 $2/$10，Opus 5.5 为 $4/$20——按单代币计价约为 Sonnet 的 1/20、Opus 的 1/40。价格与结论会随模型迭代而老化：发生冲突时以最新实测为准（第 0 节）。
+
+**效率陷阱：单代币便宜 ≠ 单任务便宜。** 在 Claude Code 运行框架（Harness）内启动一个 Haiku 子智能体，即便只处理一个 193 行的文件，单任务也会消耗约 180–360k 代币。基础负载（每轮对话约 45–65k 代币）源自框架本身（技能／智能体／MCP 列表与启动钩子），而非项目的 `CLAUDE.md`（精简规则文件后复测：仅从 186k 降至 182k）。应对措施：
+
+- **打包批处理（Bundle）：** 每个执行工合并处理多个子任务，使基础负载只支付一次；绝不为单篇文档单独启动一个子智能体。
+- **轻量无头执行工（Naive headless worker）**（适用于输入固定的批量作业）：`claude -p --model haiku --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disable-slash-commands --tools Read,Write` → 实测每篇 README 翻译成本仅 $0.018（相同代币画像下：Sonnet ≈ $0.35，Opus ≈ $0.66）。使用 `--bare`（不加载 `CLAUDE.md` 与钩子）可进一步节省开销，但需要配置 API 密钥。超大规模批量任务应直接走 API／批处理接口而非子智能体。
+- **结果直接落盘为文件并附 3–5 行简报**，尽量减少工具调用次数。
+
+**各类任务实测质量：**
+
+| 任务类型 | 实测结论 |
+|---|---|
+| 旧版 → 新版保真度核对（审查蜂群） | 非常出色；发现了作者与检查脚本均遗漏的 2 处严重错误；误报率约 6 % |
+| 单文件代码审查 | 良好；检出 8 处真实问题（对照模型为 6 处），并在第二个文件中额外发现 4 处问题；每条发现均需二次复核 |
+| 文档翻译（如 README DE→EN） | 良好（~9/10）；结构完全对齐；跨批次运行存在术语漂移 → 需配术语表；UI 标签／占位符需补充上下文 |
+| 文档 ↔ 代码一致性比对 | 良好；抽检中零误报 |
+| 重复项映射排查 | 可用；相对对照模型召回率约 85–90 %，每个章节约 1 次误报 |
+| 附带测试且规范明确的小型修复 | 良好 |
+| 机械性操作（工作树测试、rebase、PR、状态汇总） | 良好；能诚实汇报偶发抖动（Flakiness）与阻塞项，不会擅自绕过安全护栏 |
+
+**实践建议：**
+
+1. 批量翻译（文档、README、i18n 字符串）：非常适合，需配合术语表文件、1:1 结构对齐规则以及更强模型的抽样复核；务必为每个执行工打包多篇文档，或改用轻量无头执行工／批处理 API——绝不可每篇文档启动一个子智能体。
+2. 审查蜂群（旧→新保真度、文档↔代码比对、修改前后对照、链接／路径存在性检查）：最佳应用场景——作为独立的“第二读者”揪出作者遗漏的疏忽。
+3. 文档库更新采用 *小型模型梳理映射 → 长效执行工执笔撰写 → 小型模型核对校验 → 思考者最终签批* 的流水线模式；绝不让小型模型独自改写规范性文本。
+4. 单文件代码审查初筛，以及带有测试且规格清晰的小型修复。
+5. 机械性任务：运行测试、文件回读校验、日志分析、通过 `git grep` 生成状态概览。
+6. **切勿**用于架构设计、合并与安全决策、规范性规则文件以及大规模跨文件综合分析。
+7. 效率准则：按执行工打包任务、以文件加 3–5 行简报交付结果、减少工具调用；绝不未经核验直接采纳产出（此处同样适用第 3 节）。
+
+**使用规则：** 该级别模型定位为草稿与辅助审查工具（对应第 1 节的 *草稿生成器* 角色，或审查蜂群中的第二读者）——绝非最终签批权威，也不是默认的长效执行工。正式生产任务一律运行在已配置的长效执行工上；仅在用户明确要求时才启用小型级别模型。输入固定的大批量作业优先通过 API（Batch 批处理，每篇 README ≈ $0.001）执行，而非在框架内启动子智能体。
+
+---
+
+## Changelog
+
+### 3.2.0 (2026-11-27)
+- 将中立的角色分类体系、评分维度、推理强度及护栏默认值外置到 `models.defaults.json`（保持 `models.local.json` 与 `models.example.json` 不变）。
+
+### 3.1.0 (2026-10-11) — 补充小型执行工（Haiku 级别）实测数据
+- 新增第 7 节：Haiku 5.5 作为执行工的 2026-10 实测评估（按任务类型划分的质量、价格与实践建议）
+- 记录效率陷阱：框架内子智能体每任务消耗约 180–360k 代币（框架每轮基础负载约 45–65k）；明确打包批处理、轻量无头执行工（每篇 README 翻译 $0.018）及批量作业走 API／Batch 等应对策略
+- 明确使用规则：小型级别仅在用户明确指示时启用，常规生产作业均由长效执行工承担
+- 第 0 节模式字段列表补充 `verified`（该字段此前已在 `models.example.json` 与第 5 节中使用）
+
+### 3.0.0 (2026-10-03) — Breaking：模型目录外置化
+- 从技能正文中移除硬编码模型目录，迁移至 `models.example.json`（纳入版本控制、中立模板）以及本地未公开配置文件（已由 `.gitignore` 保护的 `models.local.json` / `models.private.json`）
+- 规范加载顺序：本地文件 → 示例文件 → 实时探测；冲突时以实时实测为准；标记 `deprecated: true` 的条目绝不使用
+- 以五种角色（思考者／决策者、长效执行工、草稿生成器、审查者／验收者、升级兜底）取代僵化的 Level 1 至 Level 4 模型层级与固定评分映射表；评分仅保留作粗略参考
+- 新增草稿模型强制审查独立章节（核验义务、禁止直接写入目标系统、高严密性领域从严审查）
+- 将跨提供商切换确立为独立审查的通用原则，取代固定的模型配对建议
+- 移除按模型名称索引的权限矩阵——权限归属于任务与授权范围而非模型；护栏是可靠性提示而非权限条款
+- 移除具体的 companion-1.0.4 调用路径、固定的 Ollama/Haiku 升级链以及特定模型先例规则，并将后者整合为中立的“静默模型切换必须上报”规则
+- 将配额管理指向 `budgetierung` 技能，将委派流程与角色分工指向 `orchestrator` / `choose-your-orchestrator` 技能，消除重复维护
+
+### 2.2.0 (2026-09-02)
+- 新增与模型选择正交的推理强度（Reasoning Effort）维度（`xhigh`、审慎启用的 `max`、面向广度的 `ultracode`）
+- 明确本地计算分流阈值以及运行时、成本与授权边界
+
+### 2.1.0 (2026-07-02)
+- 先例规则：在所有 Level 4／审查者／证明推荐场景中以特定模型替换另一模型（用户决策；已在 3.0.0 中作中立化处理）
+- 新增静默模型切换告警规则
 
 ### 2.0.0 (2026-06-12)
-- 跨 Agent 委派：将 Gemini、Codex、Ollama（本地主机）作为路由目标
-- Advisor 配对：4 种模式（会话 Advisor、编排器作为审查员、对抗 Agent、用户建议）
-- 可达性矩阵：记录了 LLM 可启动与仅限用户的区别
-- 新增 Ollama（Qwen 3.5:35b-a3b，Haiku 到 Sonnet 级别）作为 Level 1-2
-- 横向升级：Sonnet -> Gemini（研究），Sonnet -> Codex（审查）
-- 记录排除项（Gemini 不适用于数学）
-- 评分阈值扩展至所有模型
+- 跨智能体委派：引入外部智能体与本地模型作为路由目标
+- 顾问配对机制：确立 4 种模式（会话顾问、编排者兼任审查者、对抗智能体、向用户建议）
+- 可达性矩阵：区分可由子智能体直接启动与仅限用户手动调用的模型
+- 面向外部智能体的横向升级（调研、审查）
+- 扩展评分阈值区间
 
 ### 1.0.0 (2026-03-15)
-- 从 BACH v3.8.0 (ing-strategie v2.0.0) 移植
+- 移植自 BACH v3.8.0（ing-strategie v2.0.0）
 
 ---
 
-*从 BACH v3.8.0 移植 | 扩展跨 Agent + Advisor v2.0.0*
+*移植自 BACH v3.8.0 | 自 3.0.0 起采用基于角色的架构*
