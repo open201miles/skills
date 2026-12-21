@@ -25,6 +25,8 @@ provenance:
   notes: Data-free public calculation core and workflow; local persistence belongs in private host adapters.
 ---
 
+<img src="banner.png" width="100%" alt="konsum-wunschliste banner">
+
 > **English** — Official English version of `konsum-wunschliste`. Canonical German version: [DE](SKILL.md)
 
 # Consumer Wishlist & Savings Goal Planner
