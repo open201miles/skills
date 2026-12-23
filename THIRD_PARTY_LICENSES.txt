@@ -60,4 +60,4 @@ ellmos-skills strictly enforces ten foundational governance and runtime invarian
 - INV-DISCOVERY-07: Public/Private Boundary Isolation (Boundary Hygiene: public catalog exposes only verified non-sensitive discovery fields)
 - INV-PLATFORM-08: Multi-OS Parity & Platform Independence (Portability: Linux, Windows, macOS validated identically via multi-OS CI matrix on Python 3.10 to 3.13)
 - INV-SYNC-09: Multi-Host Cloud Sync & Lock Resilience (Concurrency: hardened .gitignore and cooperative lock protocols prevent cloud sync races and data corruption)
-- INV-SLA-10: 48h Security Response & Triage Commitment (Governance: formal response SLA: 48h initial acknowledgment, 5-day triage commitment via SECURITY.md)
+- INV-SLA-10: 48h Security Response & Triage Goal (Governance: formal response SLA: 48h initial acknowledgment, 5-day triage goal via SECURITY.md)

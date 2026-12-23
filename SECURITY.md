@@ -1,5 +1,9 @@
 # Security Policy
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 [English](#english) · [Deutsch](#deutsch)
 
 ---
@@ -47,13 +51,13 @@ code. The canonical path is never embedded in the public script.
 If you discover a potential security issue, sensitive information leakage, or vulnerability:
 
 1. **Do NOT open a public issue.**
-2. Send an email to **[security@ellmos.ai](mailto:security@ellmos.ai)** with a copy to **[support@lukasgeiger.com](mailto:support@lukasgeiger.com)**.
+2. Send an email to **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** with a copy to **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)**.
 3. Include:
    - Description of the vulnerability or finding.
    - Affected skill(s) or script path(s).
    - Minimal reproduction steps or proof-of-concept.
    - Potential impact assessment.
-5. Response SLA: We commit to an initial response acknowledging receipt within 48 hours and an initial triage assessment within 5 business days.
+5. Response SLA: We aim for an initial response acknowledging receipt within 48 hours and an initial triage assessment within 5 business days.
 
 ### Statutory Notice & Liability Limitation (§ 521 BGB)
 
@@ -106,14 +110,14 @@ Skript fest verdrahtet.
 Wenn Sie ein mögliches Sicherheitsproblem, ein Datenleck oder eine Schwachstelle entdecken:
 
 1. **Eröffnen Sie bitte KEIN öffentliches Issue.**
-2. Senden Sie eine E-Mail an **[security@ellmos.ai](mailto:security@ellmos.ai)** mit Kopie an **[support@lukasgeiger.com](mailto:support@lukasgeiger.com)**.
+2. Senden Sie eine E-Mail an **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** mit Kopie an **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)**.
 3. Bitte fügen Sie folgende Angaben bei:
    - Beschreibung der Sicherheitslücke bzw. des Fundes.
    - Betroffene(r) Skill(s) oder Skriptpfad(e).
    - Minimale Schritte zur Reproduktion (Proof-of-Concept).
    - Einschätzung der potenziellen Auswirkungen.
 4. Alternativ können Sie private Sicherheitsberichte über [GitHub Security Advisories](https://github.com/open201miles/skills/security/advisories) einreichen.
-5. Reaktions-SLA: Wir garantieren eine Bestätigung des Eingangs innerhalb von 48 Stunden sowie eine erste Triage-Einstufung innerhalb von 5 Werktagen.
+5. Reaktions-SLA: Unser Ziel ist eine Bestätigung des Eingangs innerhalb von 48 Stunden sowie eine erste Triage-Einstufung innerhalb von 5 Werktagen.
 
 ### Gesetzlicher Hinweis & Haftungsbeschränkung (§ 521 BGB)
 

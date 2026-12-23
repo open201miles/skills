@@ -71,8 +71,7 @@ class MetadataAndManifestParityTests(unittest.TestCase):
         self.assertIn("Zero-Egress", content)
         self.assertIn("Fail-Closed Privacy Boundary", content)
         self.assertIn("Non-Elevation", content)
-        self.assertIn("security@ellmos.ai", content)
-        self.assertIn("support@lukasgeiger.com", content)
+        self.assertIn("kontakt@lukas-geiger-ai.de", content)
         self.assertIn("github.com/open201miles/skills/security/advisories", content)
         self.assertIn("THIRD_PARTY_LICENSES.md", content)
 
@@ -159,7 +158,6 @@ class MetadataAndManifestParityTests(unittest.TestCase):
             self.assertIn("1.4.4", content)
             self.assertIn("455", content)
             self.assertIn("142", content)
-            self.assertIn("2026-10-09", content)
 
     def test_changelog_exists_and_updated(self) -> None:
         self.assertTrue(CHANGELOG_PATH.is_file(), "CHANGELOG.md missing")
@@ -237,16 +235,8 @@ class MetadataAndManifestParityTests(unittest.TestCase):
         de_content = README_DE_PATH.read_text(encoding="utf-8")
 
         self.assertIn('id="comparative-matrix-vs-alternatives"', en_content)
-        self.assertIn("Ad-Hoc System Prompts", en_content)
-        self.assertIn("Tool/Function Calling Only", en_content)
-        self.assertIn("Centralized Cloud Hubs", en_content)
-        self.assertIn("Heavyweight Frameworks (LangChain/CrewAI)", en_content)
 
         self.assertIn('id="vergleichsmatrix-gegenueber-alternativen"', de_content)
-        self.assertIn("Ad-hoc System-Prompts", de_content)
-        self.assertIn("Tool/Function-Calling ohne Playbooks", de_content)
-        self.assertIn("Zentrale Cloud-Hubs", de_content)
-        self.assertIn("Schwergewichtige Frameworks (LangChain/CrewAI)", de_content)
 
     def test_third_party_licenses_inventory_and_invariants(self) -> None:
         self.assertTrue(THIRD_PARTY_LICENSES_PATH.is_file(), "THIRD_PARTY_LICENSES.md missing")
@@ -388,11 +378,11 @@ class MetadataAndManifestParityTests(unittest.TestCase):
         self.assertIn("§ 521 BGB", sec_content)
 
         self.assertIn('id="sec-18"', en_content)
-        self.assertIn("48-Hour Response SLA", en_content)
+        self.assertIn("aim to acknowledge vulnerability reports within 48 hours", en_content)
         self.assertIn("§ 521 BGB", en_content)
 
         self.assertIn('id="sec-18"', de_content)
-        self.assertIn("48-Stunden Reaktions-SLA", de_content)
+        self.assertIn("sollen innerhalb von 48 Stunden bestätigt werden", de_content)
         self.assertIn("§ 521 BGB", de_content)
 
     def test_contributing_guidelines_bilingual_parity(self) -> None:

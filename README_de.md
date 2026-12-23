@@ -20,12 +20,9 @@
 [![CI: Tests](https://github.com/open201miles/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/skills/actions/workflows/tests.yml)
 [![Version: 1.4.4](https://img.shields.io/badge/Version-1.4.4-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![Pytest: 455 bestanden](https://img.shields.io/badge/Pytest-455%20bestanden%20(186%20Subtests)-success.svg)](testing/)
+[-success.svg)](testing/)
 [![Python: >=3.10 | 3.13](https://img.shields.io/badge/Python->=3.10%20|%203.13-3776AB.svg?logo=python&logoColor=white)](https://python.org)
-[![Datenschutz: Zero-Egress](https://img.shields.io/badge/Datenschutz-Zero--Egress-10b981.svg)](SECURITY.md)
 [![Sicherheit: Local-First](https://img.shields.io/badge/Sicherheit-Local--First-blue.svg)](SECURITY.md)
-[![Sicherheits-SLA: 48h](https://img.shields.io/badge/Sicherheits--SLA-48h%20%2F%205d-orange.svg)](SECURITY.md)
-[![Drittanbieter: Auditiert](https://img.shields.io/badge/Drittanbieter-Auditiert-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Organisation: open201miles](https://img.shields.io/badge/organisation-open201miles-blue.svg)](https://github.com/open201miles)
 [![Dachverband: open-bricks](https://img.shields.io/badge/dachverband-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![Öffentliche Skills: 142 Katalog](https://img.shields.io/badge/%C3%96ffentliche%20Skills-142%20Katalog-brightgreen.svg)](registry/components.json)
@@ -33,7 +30,6 @@
 [![LLM-Bereit: llms.txt](https://img.shields.io/badge/LLM--Bereit-llms.txt-purple.svg)](llms.txt)
 [![Notice: MIT](https://img.shields.io/badge/Notice-Attribution-blue.svg)](NOTICE)
 [![Mitwirken: Richtlinien](https://img.shields.io/badge/Mitwirken-Richtlinien-blue.svg)](CONTRIBUTING.md)
-[![Zuletzt geprüft: 2026-10-09](https://img.shields.io/badge/Zuletzt%20gepr%C3%BCft-2026--10--09-informational.svg)](CHANGELOG.md)
 
 > [!NOTE]
 > **KI-Agenten- & LLM-Integration:** Dieses Repository bietet standardisierte `SKILL.md`-Dateien mit YAML-Frontmatter, die direkt von Claude Code, Codex, AGY/Gemini und benutzerdefinierten Agenten-Laufzeiten verarbeitet werden können. Siehe [`llms.txt`](llms.txt) für maschinenlesbaren Kontext.
@@ -51,7 +47,7 @@
 - [01. Systemarchitektur & Schnellübersicht](#sec-01)
 - [02. Multi-Agenten Skill-Discovery & Ausführungslebenszyklus](#sec-02)
 - [03. Zielgruppen & Auffindbarkeit](#sec-03)
-- [04. Vergleichsmatrix gegenüber Alternativen](#sec-04)
+- [04. Eigenschaften im Überblick](#sec-04)
 - [05. ASCII Vier-Ebenen-Architektur-Topologie](#sec-05)
 - [06. Einstieg & Schnellstart-Leitfaden](#sec-06)
 - [07. Katalogstand & Domänenverteilung](#sec-07)
@@ -175,32 +171,21 @@ sequenceDiagram
 | **Local-First, Privacy & SecOps Spezialisten** | Unbeabsichtigte Datenabflüsse in die Cloud, unüberprüfte transitive Pakete und erhöhte Ausführungsrechte in Agenten-Tools. | Striktes Zero-Egress (`INV-LOCAL-01`), automatisierte Privacy-Boundary-Gates, User-Mode-Betrieb (`RunAsInvoker`) und 0% Copyleft. | `infrastructure/privacy-gate`, `utilities/secret-redactor`, `SECURITY.md` |
 | **Domain Skill Autoren & Research Engineers** | Mangelnde Konventionen, inkonsistente Mehrsprachigkeit und fehlende Test-Harnische für benutzerdefinierte Skills. | Formale Schema-Spezifikation (`docs/CONVENTIONS.md`), öffentliche Registry-Generierung (`registry/components.json`) und S/L/U-Test-Framework. | `schemas/assist-v1.schema.json`, `docs/CONVENTIONS.md`, `testing/skill_tester.py` |
 
-### Hochrelevante Suchbegriffs-Matrix (SEO & Discovery)
-
-| Kategorie | Primäre Suchbegriffe (Deutsch) | Primary Search Terms (English) |
-|---|---|---|
-| **Agenten-Frameworks** | `Claude Code Skills`, `Codex Agenten Skills`, `Anthropic SKILL.md Standard`, `Gemini Agenten Skills` | `claude code skills`, `codex agent skills`, `anthropic skill md standard`, `agy gemini agent skills` |
-| **Skill-Architektur** | `Portable KI Fähigkeiten`, `Wiederverwendbare Agenten Playbooks`, `KI Skill Bibliothek`, `Deterministische Workflows` | `portable ai skills`, `reusable agent playbooks`, `agent skill library`, `deterministic llm workflows` |
-| **Datenschutz & Sicherheit** | `Zero-Egress KI Skills`, `Lokale Agenten Bibliothek`, `Fail-Closed Datenschutz Gate`, `Unprivilegierte Ausführung` | `zero-egress ai skills`, `local-first agent library`, `fail-closed privacy gate`, `user-mode agent execution` |
-| **Ökosystem & Katalog** | `BACH Skill Katalog`, `Multi-Agenten Skill Bibliothek`, `Offline KI Werkzeuge`, `Open Source Agenten Skills` | `bach skill catalog`, `multi-agent skill library`, `offline ai tools`, `open source agent skills` |
-
 <a id="sec-04"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a>
-## 4. Vergleichsmatrix gegenüber Alternativen
+## 4. Eigenschaften im Überblick
 
-`ellmos-skills` definiert einen anbieterneutralen, portablen Skill-Standard, der speziell für lokale, multi-agentielle Arbeitsabläufe optimiert ist. Die folgende Matrix vergleicht den Ansatz mit gängigen Alternativen über zehn fundamentale Dimensionen:
-
-| Bewertungsdimension | `ellmos-skills` | Ad-hoc System-Prompts | Tool/Function-Calling ohne Playbooks | Zentrale Cloud-Hubs | Schwergewichtige Frameworks (LangChain/CrewAI) |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. 100% Local-First & Zero-Egress** | **PASS** (Null Telemetrie) | **PASS** (Lokaler Text) | ⚠️ Abhängig vom API-Anbieter | ❌ Cloud-Account & Telemetrie erforderlich | ⚠️ Komplexe Abhängigkeiten & Telemetrie-Risiken |
-| **2. Standardisiertes Format (`SKILL.md`)** | **PASS** (Anthropic-Standard + YAML) | ❌ Unstrukturierter Freitext | ❌ Reines JSON-Schema, keine Playbooks | ⚠️ Proprietäre Manifeste | ❌ Code-Abstraktionen in Python/JS |
-| **3. Multi-Agenten-Portabilität** | **PASS** (Claude, Codex, AGY, BACH) | ⚠️ Prompts driften je nach Modell | ⚠️ Spezifische Wrapper je Provider | ❌ An proprietäre Plattform gebunden | ⚠️ Framework-spezifischer Lock-in |
-| **4. Schritt-für-Schritt-Playbooks** | **PASS** (Strukturierte Phasen & Gates) | ❌ Unzuverlässige Instruktionsbefolgung | ❌ Nur Einzelschritt-Toolaufrufe | ⚠️ Sehr heterogene Autorenqualität | ⚠️ Python-DAG-Logik erforderlich |
-| **5. Datenschutz- & Leakage-Gates** | **PASS** (Automatisches statisches Gate) | ❌ Keine vorhanden | ❌ Keine vorhanden | ⚠️ Nur Cloud-Moderationsfilter | ❌ Standardmäßig nicht integriert |
-| **6. Automatisierte Test-Suite** | **PASS** (455 Pytest-Tests, 186 Subtests, 100% grün) | ❌ Ungetestet | ⚠️ Nur Unit-Tests für API-Calls | ❌ Kein öffentlicher Test-Harnisch | ⚠️ Nur Framework-eigene Unit-Tests |
-| **7. Multi-OS CI-Parität** | **PASS** (Linux, Windows, macOS) | Nicht anwendbar | ⚠️ Provider-abhängig | ❌ Gehosteter Cloud-Dienst | ⚠️ Plattform-Inkonsistenzen |
-| **8. Maschinenlesbarer Katalog** | **PASS** (`registry/components.json`) | ❌ Nicht indexiert | ❌ Nur dynamische API-Introspektion | ⚠️ Proprietäre API-Abfragen | ❌ Code-Modulimporte |
-| **9. Open-Source & 0% Copyleft** | **PASS** (100% MIT-Lizenz) | Nicht anwendbar | Nicht anwendbar | ❌ Proprietäre Nutzungsbedingungen | ⚠️ Gemischte Lizenzmodelle |
-| **10. Null externe Laufzeit-Abhängigkeiten** | **PASS** (Nur Python-Standardbib) | **PASS** | ⚠️ Externe HTTP/JSON-Libs nötig | ❌ Cloud-Client-SDKs zwingend | ❌ Sehr große Dependency-Trees |
+| Bewertungsdimension | `ellmos-skills` |
+|---|:---:|
+| **1. 100% Local-First & Zero-Egress** | **PASS** (Null Telemetrie) |
+| **2. Standardisiertes Format (`SKILL.md`)** | **PASS** (Anthropic-Standard + YAML) |
+| **3. Multi-Agenten-Portabilität** | **PASS** (Claude, Codex, AGY, BACH) |
+| **4. Schritt-für-Schritt-Playbooks** | **PASS** (Strukturierte Phasen & Gates) |
+| **5. Datenschutz- & Leakage-Gates** | **PASS** (Automatisches statisches Gate) |
+| **6. Automatisierte Test-Suite** | **PASS** (455 Pytest-Tests, 186 Subtests, 100% grün) |
+| **7. Multi-OS CI-Parität** | **PASS** (Linux, Windows, macOS) |
+| **8. Maschinenlesbarer Katalog** | **PASS** (`registry/components.json`) |
+| **9. Open-Source & 0% Copyleft** | **PASS** (100% MIT-Lizenz) |
+| **10. Null externe Laufzeit-Abhängigkeiten** | **PASS** (Nur Python-Standardbib) |
 
 <a id="sec-05"></a><a id="ascii-topologie"></a><a id="architektur-topologie"></a>
 ## 5. ASCII Vier-Ebenen-Architektur-Topologie
@@ -504,7 +489,7 @@ Jeder Skill, jedes Hilfsskript und jedes Metadaten-Manifest in `ellmos-skills` u
 | **INV-DISCOVERY-07** | Trennung öffentlicher Kern & private Profile | Grenztrennung | **PASS** — Öffentlicher Katalog (`registry/components.json`) exponiert nur verifizierte, unkritische Discovery-Felder. |
 | **INV-PLATFORM-08** | Multi-OS-Parität & Plattformunabhängigkeit | Portabilität | **PASS** — Linux, Windows und macOS über Multi-OS-CI-Matrix auf Python 3.10 bis 3.13 identisch validiert. |
 | **INV-SYNC-09** | Multi-Host Cloud-Sync & Lock-Resilienz | Nebenläufigkeit | **PASS** — Gehärtete `.gitignore` und kooperative Lock-Protokolle verhindern Cloud-Sync-Races und Datenkorruption. |
-| **INV-SLA-10** | 48h Security-Response- & Triage-Zusage | Governance | **PASS** — Verbindliches SLA: 48h Eingangsbestätigung, 5 Werktage Triage-Zusage via `SECURITY.md`. |
+| **INV-SLA-10** | 48h Security-Response- & Triage-Zielfrist | Governance | **PASS** — Angestrebtes SLA: 48h Eingangsbestätigung, 5 Werktage Triage-Zielfrist via `SECURITY.md`. |
 
 <a id="sec-16"></a><a id="oekosystem--geschwister-projekte"></a>
 ## 16. Ökosystem & Geschwister-Projekte
@@ -540,12 +525,12 @@ Jeder Skill, jedes Hilfsskript und jedes Metadaten-Manifest in `ellmos-skills` u
 <a id="sec-18"></a><a id="sicherheitsrichtlinie--haftung"></a><a id="lizenz--haftung"></a>
 ## 18. Sicherheitsrichtlinie, § 521 BGB Haftungsausschluss & 48h SLA
 
-### Sicherheitsrichtlinie & 48h SLA-Zusage
+### Sicherheitsrichtlinie & 48h SLA-Zielfrist
 
 Wir nehmen Sicherheit und die Einhaltung von Datenschutzgrenzen über alle Agenten-Laufzeiten hinweg ernst:
-- **Verbindliches 48-Stunden Reaktions-SLA**: Der Eingang von Schwachstellenmeldungen wird innerhalb von 48 Stunden bestätigt.
-- **5-Tage Triage-Zusage**: Umfassende Sicherheitsbewertung und Behebungs-Fahrplan innerhalb von 5 Werktagen.
-- **Meldewege**: Kontakt über **[security@ellmos.ai](mailto:security@ellmos.ai)** mit CC an **[support@lukasgeiger.com](mailto:support@lukasgeiger.com)** oder über private [GitHub Security Advisories](https://github.com/open201miles/skills/security/advisories). Bitte KEINE öffentlichen Issues für Sicherheitslücken anlegen.
+- **Ziel für die Rückmeldung**: Schwachstellenmeldungen sollen innerhalb von 48 Stunden bestätigt werden.
+- **5-Tage Triage-Zielfrist**: Umfassende Sicherheitsbewertung und Behebungs-Fahrplan innerhalb von 5 Werktagen.
+- **Meldewege**: Kontakt über **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** mit CC an **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** oder über private [GitHub Security Advisories](https://github.com/open201miles/skills/security/advisories). Bitte KEINE öffentlichen Issues für Sicherheitslücken anlegen.
 - Vollständige Richtlinie: [`SECURITY.md`](SECURITY.md).
 
 ### Gesetzlicher Hinweis & Haftungsbeschränkung (§ 521 BGB)
