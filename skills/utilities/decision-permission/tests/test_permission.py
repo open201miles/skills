@@ -124,7 +124,7 @@ def test_waiting_agent_gets_the_answer_after_submit(monkeypatch):
     result = []
     t = threading.Thread(target=lambda: result.append(pm.show(doc, ME, open_browser=False)))
     t.start()
-    end = time.monotonic() + 5
+    end = time.monotonic() + 30
     while not servers and time.monotonic() < end:
         time.sleep(0.02)
     s = servers[0]

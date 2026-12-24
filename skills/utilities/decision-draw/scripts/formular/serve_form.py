@@ -24,6 +24,7 @@ import json
 import os
 import re
 import secrets
+import socketserver
 import sys
 import threading
 import time
@@ -65,6 +66,11 @@ class FormServer(http.server.ThreadingHTTPServer):
         self.once = once  # None = laeuft weiter, Zahl = Sekunden bis zum Ende nach dem letzten Abschicken
         self.last_saved = self.started
         self.answer = None
+
+    def server_bind(self):
+        # HTTPServer.server_bind fragt den vollen Rechnernamen ab; auf Macs kann das mehrere Sekunden dauern.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
     @property
     def port(self):
