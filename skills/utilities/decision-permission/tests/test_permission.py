@@ -21,7 +21,7 @@ REQUEST = {"titel": "Blog vorbereiten", "kontext": "Für den Vereinsblog brauche
 @pytest.fixture(autouse=True)
 def store(tmp_path, monkeypatch):
     monkeypatch.setattr(pm, "STORE", tmp_path / "store")
-    monkeypatch.setattr(pm.serve_form, "ONCE_GRACE", 0)
+    monkeypatch.setattr(pm.serve_form, "ONCE_GRACE", -1)  # Windows: Dateistempel kann knapp vor time.time() liegen
     return pm.STORE
 
 
