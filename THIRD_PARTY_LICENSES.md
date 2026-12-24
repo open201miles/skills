@@ -78,7 +78,7 @@ The following 10 invariants govern every skill, utility script, and metadata man
 | **INV-DISCOVERY-07** | Public/Private Boundary Isolation | Boundary Hygiene | **PASS** — Public catalog (`registry/components.json`) exposes only verified non-sensitive discovery fields. |
 | **INV-PLATFORM-08** | Multi-OS Parity & Platform Independence | Portability | **PASS** — Linux, Windows, and macOS validated identically via multi-OS CI matrix on Python 3.10 to 3.13. |
 | **INV-SYNC-09** | Multi-Host Cloud Sync & Lock Resilience | Concurrency | **PASS** — Hardened `.gitignore` and cooperative lock protocols prevent cloud sync races and data corruption. |
-| **INV-SLA-10** | 48h Security Response & Triage Commitment | Governance | **PASS** — Formal response SLA: 48h initial acknowledgment, 5-day triage commitment via `SECURITY.md`. |
+| **INV-SLA-10** | 48h Security Response & Triage Goal | Governance | **PASS** — Formal response SLA: 48h initial acknowledgment, 5-day triage goal via `SECURITY.md`. |
 
 ---
 
