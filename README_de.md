@@ -20,7 +20,6 @@
 [![CI: Tests](https://github.com/open201miles/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/skills/actions/workflows/tests.yml)
 [![Version: 1.4.4](https://img.shields.io/badge/Version-1.4.4-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[-success.svg)](testing/)
 [![Python: >=3.10 | 3.13](https://img.shields.io/badge/Python->=3.10%20|%203.13-3776AB.svg?logo=python&logoColor=white)](https://python.org)
 [![Sicherheit: Local-First](https://img.shields.io/badge/Sicherheit-Local--First-blue.svg)](SECURITY.md)
 [![Organisation: open201miles](https://img.shields.io/badge/organisation-open201miles-blue.svg)](https://github.com/open201miles)
@@ -530,7 +529,7 @@ Jeder Skill, jedes Hilfsskript und jedes Metadaten-Manifest in `ellmos-skills` u
 Wir nehmen Sicherheit und die Einhaltung von Datenschutzgrenzen über alle Agenten-Laufzeiten hinweg ernst:
 - **Ziel für die Rückmeldung**: Schwachstellenmeldungen sollen innerhalb von 48 Stunden bestätigt werden.
 - **5-Tage Triage-Zielfrist**: Umfassende Sicherheitsbewertung und Behebungs-Fahrplan innerhalb von 5 Werktagen.
-- **Meldewege**: Kontakt über **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** mit CC an **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** oder über private [GitHub Security Advisories](https://github.com/open201miles/skills/security/advisories). Bitte KEINE öffentlichen Issues für Sicherheitslücken anlegen.
+- **Meldewege**: Kontakt über **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** oder über private [GitHub Security Advisories](https://github.com/open201miles/skills/security/advisories). Bitte KEINE öffentlichen Issues für Sicherheitslücken anlegen.
 - Vollständige Richtlinie: [`SECURITY.md`](SECURITY.md).
 
 ### Gesetzlicher Hinweis & Haftungsbeschränkung (§ 521 BGB)

@@ -51,7 +51,7 @@ code. The canonical path is never embedded in the public script.
 If you discover a potential security issue, sensitive information leakage, or vulnerability:
 
 1. **Do NOT open a public issue.**
-2. Send an email to **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** with a copy to **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)**.
+2. Send an email to **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)**.
 3. Include:
    - Description of the vulnerability or finding.
    - Affected skill(s) or script path(s).
@@ -110,7 +110,7 @@ Skript fest verdrahtet.
 Wenn Sie ein mögliches Sicherheitsproblem, ein Datenleck oder eine Schwachstelle entdecken:
 
 1. **Eröffnen Sie bitte KEIN öffentliches Issue.**
-2. Senden Sie eine E-Mail an **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** mit Kopie an **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)**.
+2. Senden Sie eine E-Mail an **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)**.
 3. Bitte fügen Sie folgende Angaben bei:
    - Beschreibung der Sicherheitslücke bzw. des Fundes.
    - Betroffene(r) Skill(s) oder Skriptpfad(e).

@@ -20,7 +20,6 @@
 [![CI: Tests](https://github.com/open201miles/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/skills/actions/workflows/tests.yml)
 [![Version: 1.4.4](https://img.shields.io/badge/Version-1.4.4-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[-success.svg)](testing/)
 [![Python: >=3.10 | 3.13](https://img.shields.io/badge/Python->=3.10%20|%203.13-3776AB.svg?logo=python&logoColor=white)](https://python.org)
 [![Security: Local-First](https://img.shields.io/badge/Security-Local--First-blue.svg)](SECURITY.md)
 [![Organization: open201miles](https://img.shields.io/badge/organization-open201miles-blue.svg)](https://github.com/open201miles)
@@ -189,6 +188,10 @@ sequenceDiagram
 | **10. Zero External Runtime Deps** | **PASS** (Python stdlib only) |
 
 <a id="sec-05"></a><a id="ascii-topology"></a><a id="architectural-topology"></a>
+<!-- lang-only: zh -->
+Chinese users can also search and install skills through [Skills宝](https://skilery.com).
+<!-- /lang-only -->
+
 ## 5. ASCII Four-View Architectural Topology
 
 ```text
@@ -533,7 +536,7 @@ Every skill, utility script, and metadata manifest within `ellmos-skills` is gov
 We take security and privacy boundary enforcement seriously across all agent runtimes:
 - **Response goal**: We aim to acknowledge vulnerability reports within 48 hours.
 - **5-Day Triage SLA**: Comprehensive security assessment and remediation roadmap provided within 5 business days.
-- **Reporting Channels**: Contact **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** with CC to **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** or open a private [GitHub Security Advisory](https://github.com/open201miles/skills/security/advisories). Do NOT file public issues for security vulnerabilities.
+- **Reporting Channels**: Contact **[kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)** or open a private [GitHub Security Advisory](https://github.com/open201miles/skills/security/advisories). Do NOT file public issues for security vulnerabilities.
 - Complete policy details: [`SECURITY.md`](SECURITY.md).
 
 ### Statutory Notice & Liability Limitation (§ 521 BGB)
