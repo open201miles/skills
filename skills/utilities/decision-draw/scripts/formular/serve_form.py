@@ -4,12 +4,15 @@ Eine file://-Seite darf ohne Dialog nichts auf die Platte schreiben. Dieser Dien
 http://127.0.0.1:<Port>/<Token>/ aus und schreibt die Antwort per POST selbst (atomar: alle Dateien erst als tmp, dann os.replace).
 Nur Python-Standardbibliothek. Aufruf:
 
-    python serve_form.py <formular.html> [--out-dir ZIELORDNER] [--no-open]
+    python serve_form.py <formular.html> [--out-dir ZIELORDNER] [--no-open] [--once]
 
 Standard-Zielordner ist der Ordner des Formulars. Der Dienst oeffnet das Formular im normalen Browser (Windows: Edge mit dem
 Nutzerprofil), laeuft im Vordergrund und beendet sich selbst, wenn keine Anfrage mehr kommt (das Formular meldet sich im
 Minutentakt, solange der Tab offen ist) oder nach der Hoechstlaufzeit. Kein Dienst da? Das Formular faellt auf Download-Links,
 Text und erst zuletzt auf den Ordnerdialog zurueck.
+
+Mit --once endet der Dienst kurz nach dem Abschicken und nennt die Antwortdatei (Zeile 'ANTWORT: <Pfad>'). Ein Agent, der ihn im
+Hintergrund startet, erfaehrt so vom Abschicken, ohne nachzusehen. Exit 3 heisst: beendet ohne Antwort.
 
 Sicherheit: nur 127.0.0.1; Zufalls-Token im Pfad (falsches Token = 403); Host- und Origin-Pruefung (DNS-Rebinding, fremde Seiten);
 JSON-Pflicht beim POST; Groessenlimit (413); nur Dateinamen aus Buchstaben/Ziffern/._- mit Endung .json oder .html, nie ein Pfad,
@@ -43,12 +46,14 @@ IDLE_SECONDS = int(_SRV_CFG["idle_seconds"])  # ohne Anfrage (Formular pingt all
 MAX_LIFETIME = int(_SRV_CFG["max_lifetime_seconds"])
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,150}\.(json|html)$")
 MAX_FILES = int(_SRV_CFG["max_files"])
+ONCE_GRACE = 20  # Sekunden nach dem letzten Abschicken, in denen eine Korrektur noch ankommt
+EXIT_NO_ANSWER = 3
 
 
 class FormServer(http.server.ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, form_path, out_dir, token=None, max_bytes=MAX_BYTES, idle=IDLE_SECONDS, max_life=MAX_LIFETIME):
+    def __init__(self, form_path, out_dir, token=None, max_bytes=MAX_BYTES, idle=IDLE_SECONDS, max_life=MAX_LIFETIME, once=None):
         super().__init__((SERVER_HOST, 0), Handler)
         self.form_path = Path(form_path).resolve()
         self.out_dir = Path(out_dir).resolve()
@@ -57,6 +62,9 @@ class FormServer(http.server.ThreadingHTTPServer):
         self.last_seen = time.monotonic()
         self.started = self.last_seen
         self.saved = 0
+        self.once = once  # None = laeuft weiter, Zahl = Sekunden bis zum Ende nach dem letzten Abschicken
+        self.last_saved = self.started
+        self.answer = None
 
     @property
     def port(self):
@@ -70,7 +78,8 @@ class FormServer(http.server.ThreadingHTTPServer):
         while True:
             time.sleep(min(1.0, max(self.idle / 4, 0.05)))
             now = time.monotonic()
-            if now - self.last_seen > self.idle or now - self.started > self.max_life:
+            done = self.once is not None and self.saved and now - self.last_saved > self.once
+            if done or now - self.last_seen > self.idle or now - self.started > self.max_life:
                 self.shutdown()
                 return
 
@@ -177,8 +186,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             s.write_files(files)
         except OSError as e:
             return self._err(500, "schreiben: %s" % type(e).__name__)
+        s.answer = next((s.out_dir / f[0] for f in files if f[0].endswith(".json")), s.answer)
+        s.last_saved = time.monotonic()
         s.saved += 1
-        self._send(200, json.dumps({"ok": True, "dir": str(s.out_dir), "written": [f[0] for f in files]}).encode())
+        self._send(200, json.dumps({"ok": True, "agent_waits": s.once is not None, "dir": str(s.out_dir), "written": [f[0] for f in files]}).encode())
 
 
 def open_in_browser(url):
@@ -199,14 +210,25 @@ def main(argv=None):
     ap.add_argument("--out-dir", help="Zielordner der Antwort (Standard: Ordner des Formulars)")
     ap.add_argument("--no-open", action="store_true", help="Browser nicht starten, nur die URL ausgeben")
     ap.add_argument("--idle", type=int, default=IDLE_SECONDS, help="Sekunden ohne Anfrage bis zur Selbstbeendigung")
+    ap.add_argument("--once", action="store_true", help="nach dem Abschicken beenden und die Antwortdatei nennen (Exit 3 = keine Antwort)")
     a = ap.parse_args(argv)
     form = Path(a.form)
     if not form.is_file():
         sys.exit("Formular nicht gefunden: %s" % form)
-    srv = FormServer(form, a.out_dir or form.resolve().parent, idle=a.idle)
+    srv = serve(form, a.out_dir or form.resolve().parent, idle=a.idle, once=ONCE_GRACE if a.once else None, open_browser=not a.no_open)
+    if a.once:
+        if not srv.answer:
+            return EXIT_NO_ANSWER
+        print("ANTWORT: %s" % srv.answer)
+    return 0
+
+
+def serve(form, out_dir, idle=IDLE_SECONDS, once=None, open_browser=True):
+    """Zeigt das Formular und kehrt zurueck, wenn der Dienst endet. Liefert den Dienst mit .saved und .answer."""
+    srv = FormServer(form, out_dir, idle=idle, once=once)
     threading.Thread(target=srv.watchdog, daemon=True).start()
     print("Formular: %s\nZielordner: %s\nBeendet sich nach %d s ohne Anfrage." % (srv.url, srv.out_dir, srv.idle), flush=True)
-    if not a.no_open:
+    if open_browser:
         open_in_browser(srv.url)
     try:
         srv.serve_forever(poll_interval=0.5)
@@ -215,7 +237,8 @@ def main(argv=None):
     finally:
         srv.server_close()
     print("Dienst beendet (%d Speicherung(en))." % srv.saved)
+    return srv
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

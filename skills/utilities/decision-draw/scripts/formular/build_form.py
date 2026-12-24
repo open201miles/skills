@@ -458,8 +458,10 @@ def _card(p, it, imgs, detail_html):
 def _bundle(n, b, items, images, details):
     by_id = {i["id"]: i for i in items}
     cards = "".join(_card(p, by_id[p["kuerzel"]], images[p["kuerzel"]], details.get(p["kuerzel"], "")) for p in b["posten"])
+    has_rec = any(by_id[p["kuerzel"]]["rec"] for p in b["posten"])  # ohne Empfehlung gibt es nichts gesammelt anzunehmen
+    bulk = f'<button type="button" data-bulk="{n}">Alle wie empfohlen (Bündel {n})</button>' if has_rec else ""
     return (f'<section class="bundle-form" id="antwort-b{n}"><h3>Bündel {n}: {H.escape(b["titel"])}</h3>'
-            f'<div class="row actions"><button type="button" data-bulk="{n}">Alle wie empfohlen (Bündel {n})</button>'
+            f'<div class="row actions">{bulk}'
             f'<span class="muted" id="bcount-{n}">0 von {len(b["posten"])} beantwortet</span></div>{cards}</section>')
 
 
@@ -476,6 +478,7 @@ def build(data, base_dir=None):
     form = {"schema": SCHEMA, "document_id": doc, "doc_sha256": ZERO, "answer_name": f"{doc}.antwort.json", "answered_name": f"{doc}_BEANTWORTET.html",
             "zielordner": zo, "items": items}
     parts = {"DOC_ID": e(doc), "HASH": ZERO, "TITLE": e(data["titel"]), "KONTEXT": e(data["kontext_kurz"]), "N": str(len(items)), "NAV": nav,
+             "BULK_ALL": '<button type="button" class="primary" data-bulk="all">Alles wie empfohlen</button>' if any(i["rec"] for i in items) else "",
              "BACKUP_HINT": hint, "BUNDLES": bundles,
              "BASE_CSS": (HERE / "form_base.css").read_text(encoding="utf-8"), "CSS": (HERE / "formular.css").read_text(encoding="utf-8"),
              "JS": (HERE / "formular.js").read_text(encoding="utf-8"),

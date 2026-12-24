@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] - 2026-12-24
+
+- **New skill `decision-permission`:** an agent asks for several permissions in one clickable form and gets the answer exactly once. No preselection and no "allow all"; deleting, money, publishing, messages and access rights can only be allowed one by one. Answers are bound to session, deadline and the unchanged form.
+- `decision-draw` form service: `serve_form.py --once` ends shortly after the answer was submitted and prints its path, so a waiting agent is notified without polling. A form without any recommendation no longer shows the "accept all as recommended" buttons.
+
 ## [Unreleased] - 2026-12-13
 
 - **Marketing family:** new skills `product-marketing-context`, `store-listing-optimization` (Microsoft Store field limits with Microsoft Learn sources), `open-source-launch`, `pricing-and-packaging` (PAngV, UStG section 19) and `marketing-umbrella` (router with fixed German legal warnings: UWG sections 7 and 5a, TDDDG section 25, DDG section 5, KI-VO Art. 50, each with its source) under `skills/production/`, plus `seo-audit` and `recent-voices-research` under `skills/web/`. The large third-party collections (`marketingskills`, `claude-seo`, `instagram-skills`) are deliberately not deployed; they stay as local reading material outside this repository.

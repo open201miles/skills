@@ -2,7 +2,7 @@
   "summary": {
     "generated_by": "build_public_registry.py",
     "schema_version": "public-catalog-v1",
-    "component_count": 177,
+    "component_count": 178,
     "categories": {
       "assist": 21,
       "dev": 40,
@@ -13,7 +13,7 @@
       "research": 1,
       "therapy": 20,
       "third-party": 3,
-      "utilities": 32,
+      "utilities": 33,
       "web": 3
     }
   },
@@ -7799,6 +7799,34 @@
           "path": "skills/utilities/decision-path/SKILL.en.md",
           "title": "decision-path — ASCII Dependency Graph of Pending Decisions",
           "description": "Use for \"which decisions depend on each other\", \"decision dependency graph\", \"visualize decision path\", \"check contradictions between decisions\", \"sequence of decisions\", /decision-path. Builds a structured ASCII dependency graph (max 100 columns) for terminal output from a set of pending and settled decisions. Evaluates nodes across five fixed dimensions: sensible, recommended, user-typical (direction and decision-avatar confidence coded separately), coherent, and contradictory; edges carry relationship type and verification status. Relentlessly exposes blockers, unlocked paths, execution orders, and conflicting recommendations. Do NOT use to first inventory decisions -- that's decision-briefing; do NOT use to bundle the recommended overall concept for sign-off -- that's decision-draw; do NOT use for compact five-part blocks with options and pro/contra -- that's decision-shot; do NOT use to work out a single complex choice with frameworks -- that's decide."
+        }
+      ]
+    },
+    {
+      "id": "skill:utilities:decision-permission",
+      "name": "decision-permission",
+      "type": "skill",
+      "category": "utilities",
+      "path": "skills/utilities/decision-permission/SKILL.md",
+      "version": "1.0.0",
+      "status": "active",
+      "description": "Verwenden, wenn ein Agent mehrere Berechtigungen auf einmal braucht oder der Nutzer gerade nicht im Chat ist (z. B. 'frag mich nach den Berechtigungen', 'Freigaben als Fenster', /decision-permission). Zeigt ein klickbares Formular und stellt die Antwort dem Agenten genau einmal zu. NICHT für bis zu vier Fragen, wenn der Nutzer im Chat ist (eingebaute Rückfrage des Agenten), und NICHT für Sachentscheidungen (decision-briefing, decision-draw).",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "localizations": [
+        {
+          "language": "de",
+          "path": "skills/utilities/decision-permission/SKILL.md",
+          "title": "decision-permission: um Berechtigungen bitten",
+          "description": "Verwenden, wenn ein Agent mehrere Berechtigungen auf einmal braucht oder der Nutzer gerade nicht im Chat ist (z. B. 'frag mich nach den Berechtigungen', 'Freigaben als Fenster', /decision-permission). Zeigt ein klickbares Formular und stellt die Antwort dem Agenten genau einmal zu. NICHT für bis zu vier Fragen, wenn der Nutzer im Chat ist (eingebaute Rückfrage des Agenten), und NICHT für Sachentscheidungen (decision-briefing, decision-draw)."
+        },
+        {
+          "language": "en",
+          "path": "skills/utilities/decision-permission/SKILL.en.md",
+          "title": "decision-permission: ask for permissions",
+          "description": "Use when an agent needs several permissions at once or the user is away from the chat (e.g. 'ask me for the permissions', 'approvals as a window', /decision-permission). Shows a clickable form and delivers the answer to the agent exactly once. NOT for up to four questions while the user is in the chat (use the agent's built-in question), and NOT for decisions on the matter itself (decision-briefing, decision-draw)."
         }
       ]
     },
