@@ -21,6 +21,7 @@ REQUEST = {"titel": "Blog vorbereiten", "kontext": "Für den Vereinsblog brauche
 @pytest.fixture(autouse=True)
 def store(tmp_path, monkeypatch):
     monkeypatch.setattr(pm, "STORE", tmp_path / "store")
+    monkeypatch.setattr(pm.serve_form, "ONCE_GRACE", 0)
     return pm.STORE
 
 
@@ -43,12 +44,30 @@ def put(doc, obj):
 
 def test_answer_is_delivered_exactly_once():
     doc = pm.create(REQUEST, ME)
-    assert pm.pending(ME) == {"antworten": [], "ohne_antwort": [doc]}
+    assert pm.pending(ME) == {"antworten": [], "ohne_antwort": [doc], "ungueltig": []}
     put(doc, answer(doc, P1="B", P2="N"))
     got = pm.pending(ME)["antworten"]
     assert [p["erlaubnis"] for p in got[0]["posten"]] == ["auftrag", "nein"]
-    assert pm.pending(ME) == {"antworten": [], "ohne_antwort": []}
+    assert pm.pending(ME) == {"antworten": [], "ohne_antwort": [], "ungueltig": []}
     assert pm.collect(doc, ME) is None
+
+
+def test_no_after_yes_is_not_lost(monkeypatch):
+    """Solange der Nutzer korrigieren kann, bekommt niemand das erste Ja."""
+    monkeypatch.setattr(pm.serve_form, "ONCE_GRACE", 60)
+    doc = pm.create(REQUEST, ME)
+    put(doc, answer(doc, P1="A", P2="A"))
+    assert pm.pending(ME) == {"antworten": [], "ohne_antwort": [doc], "ungueltig": []}
+    put(doc, answer(doc, P1="N", P2="N"))
+    assert [p["erlaubnis"] for p in pm.collect(doc, ME, settled=True)["posten"]] == ["nein", "nein"]
+
+
+def test_invalid_answer_does_not_block_the_others():
+    bad, good = pm.create(REQUEST, ME), pm.create(REQUEST, ME)
+    put(bad, {"schema": "x"})
+    put(good, answer(good, P1="A"))
+    got = pm.pending(ME)
+    assert [a["id"] for a in got["antworten"]] == [good] and [i["id"] for i in got["ungueltig"]] == [bad]
 
 
 def test_unanswered_item_is_never_a_yes():
@@ -60,7 +79,7 @@ def test_unanswered_item_is_never_a_yes():
 def test_foreign_session_gets_nothing():
     doc = pm.create(REQUEST, ME)
     put(doc, answer(doc, P1="A", P2="A"))
-    assert pm.pending("agent-b") == {"antworten": [], "ohne_antwort": []}
+    assert pm.pending("agent-b") == {"antworten": [], "ohne_antwort": [], "ungueltig": []}
     with pytest.raises(pm.Refused, match="anderen Sitzung"):
         pm.collect(doc, "agent-b")
 

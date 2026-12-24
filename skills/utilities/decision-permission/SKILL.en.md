@@ -71,7 +71,7 @@ First check whether you already have the permission. Put everything you can fore
 
 2. **Ask:** `python scripts/permission.py ask request.json --session <name of your session>`. Start the command in the background. The window opens in the browser. After submitting, the user has 20 seconds for a correction. Then the command ends and prints the answer. If your program reports when background commands end, you don't have to check.
 
-3. **Collect later:** `python scripts/permission.py open --session <name>` returns answers you haven't received yet and names requests without an answer. Run it at the start of a session and between two steps of work. If the user closed the window, `show <ID> --session <name>` shows it again.
+3. **Collect later:** `python scripts/permission.py open --session <name>` returns answers you haven't received yet and names requests without an answer. During the 20 seconds for a correction a request still counts as unanswered. Run it at the start of a session and between two steps of work. If the user closed the window, `show <ID> --session <name>` shows it again.
 
 4. **Apply the answer:**
 
@@ -96,6 +96,7 @@ Exit codes: `0` there is an answer (a no counts too), `2` invalid, `3` no answer
 ## Limits
 
 - The answer is a file on the computer. Another program of the same user could write it. It doesn't prove who clicked.
+- The agent chooses the kind of an item itself. The form doesn't notice a deletion that is marked `sonst`, so read what an item says before you click.
 - If your safety rules require a yes in the chat, for example for deleting, money, publishing or terms, get it there. This skill doesn't replace those rules.
 - This answer doesn't allow an action that your program refused.
 - Don't put passwords, keys or personal data into the request. The files are readable under `~/.decision-permission/` (other place: `DECISION_PERMISSION_DIR`) and are not deleted automatically.

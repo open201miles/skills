@@ -16,6 +16,7 @@ import os
 import re
 import secrets
 import sys
+import time
 from pathlib import Path
 
 FORM = Path(__file__).resolve().parents[2] / "decision-draw" / "scripts" / "formular"
@@ -102,12 +103,16 @@ def load(doc, session):
     return folder, meta
 
 
-def collect(doc, session):
-    """Antwort pruefen und als zugestellt vermerken. None = noch keine Antwort oder schon zugestellt."""
+def collect(doc, session, settled=False):
+    """Antwort pruefen und als zugestellt vermerken. None = noch keine Antwort, noch in der Korrekturfrist oder schon zugestellt.
+
+    settled=True nur, wenn der Speicherdienst beendet ist und niemand mehr korrigieren kann."""
     folder, meta = load(doc, session)
     path = folder / f"{doc}.antwort.json"
     if not path.is_file():
         return None
+    if not settled and time.time() - path.stat().st_mtime < serve_form.ONCE_GRACE:
+        return None  # ein Nein kann noch nachkommen
     answer = json.loads(path.read_text(encoding="utf-8"))
     errors = build_form.validate_answers(answer, meta["items"], meta["formular_sha256"], doc)
     if errors:
@@ -127,12 +132,13 @@ def show(doc, session, open_browser=True):
         raise Refused("diese Anfrage ist schon beantwortet und zugestellt")
     print(f"Anfrage: {doc}", flush=True)
     serve_form.serve(folder / "formular.html", folder, once=serve_form.ONCE_GRACE, open_browser=open_browser)
-    return collect(doc, session)
+    return collect(doc, session, settled=True)
 
 
 def pending(session):
-    """Alle abholbaren Antworten dieser Sitzung, dazu die IDs ohne Antwort. Fremde und abgelaufene Anfragen bleiben still liegen."""
-    answers, waiting = [], []
+    """Alle abholbaren Antworten dieser Sitzung, dazu die IDs ohne Antwort und die mit ungueltiger Antwort. Fremde und
+    abgelaufene Anfragen bleiben still liegen."""
+    answers, waiting, invalid = [], [], []
     for folder in sorted(STORE.glob("erlaubnis-*")):
         if (folder / "zugestellt").exists():
             continue
@@ -140,12 +146,16 @@ def pending(session):
             load(folder.name, session)
         except (Refused, ValueError, KeyError):
             continue
-        got = collect(folder.name, session)
+        try:
+            got = collect(folder.name, session)
+        except (Refused, ValueError) as exc:  # darf gueltige Antworten auf andere Anfragen nicht aufhalten
+            invalid.append({"id": folder.name, "grund": str(exc)})
+            continue
         if got:
             answers.append(got)
         elif not (folder / "zugestellt").exists():
             waiting.append(folder.name)
-    return {"antworten": answers, "ohne_antwort": waiting}
+    return {"antworten": answers, "ohne_antwort": waiting, "ungueltig": invalid}
 
 
 def main(argv=None):

@@ -71,7 +71,7 @@ Prüfe vorher, ob du die Erlaubnis schon hast. Frage alles, was für den Auftrag
 
 2. **Fragen:** `python scripts/permission.py ask anfrage.json --session <Name deiner Sitzung>`. Starte den Befehl im Hintergrund. Das Fenster öffnet sich im Browser. Nach dem Abschicken bleiben 20 Sekunden für eine Korrektur, dann endet der Befehl und gibt die Antwort aus. Meldet dein Programm das Ende von Hintergrundbefehlen, brauchst du nicht nachzusehen.
 
-3. **Später abholen:** `python scripts/permission.py open --session <Name>` liefert Antworten, die du noch nicht bekommen hast, und nennt Anfragen ohne Antwort. Rufe es zu Beginn einer Sitzung und zwischen zwei Arbeitsschritten auf. Hat der Nutzer das Fenster geschlossen, zeigt `show <ID> --session <Name>` es noch einmal.
+3. **Später abholen:** `python scripts/permission.py open --session <Name>` liefert Antworten, die du noch nicht bekommen hast, und nennt Anfragen ohne Antwort. In den 20 Sekunden für eine Korrektur gilt eine Anfrage noch als unbeantwortet. Rufe es zu Beginn einer Sitzung und zwischen zwei Arbeitsschritten auf. Hat der Nutzer das Fenster geschlossen, zeigt `show <ID> --session <Name>` es noch einmal.
 
 4. **Antwort anwenden:**
 
@@ -96,6 +96,7 @@ Exit-Codes: `0` Antwort liegt vor (auch ein Nein), `2` ungültig, `3` noch keine
 ## Grenzen
 
 - Die Antwort ist eine Datei auf dem Rechner. Ein anderes Programm desselben Nutzers könnte sie schreiben. Sie beweist nicht, wer geklickt hat.
+- Die Art eines Postens wählt der Agent selbst. Eine Löschung, die als `sonst` eingetragen ist, erkennt das Formular nicht. Lies deshalb vor dem Klicken, was im Posten steht.
 - Verlangen deine Sicherheitsregeln ein Ja im Chat, etwa beim Löschen, bei Geld, beim Veröffentlichen oder bei Bedingungen, dann hole es dort ein. Dieser Skill ersetzt diese Regeln nicht.
 - Eine vom Programm verweigerte Aktion wird durch diese Antwort nicht erlaubt.
 - Schreibe keine Passwörter, Schlüssel oder Personendaten in die Anfrage. Die Dateien liegen lesbar unter `~/.decision-permission/` (anderer Ort: `DECISION_PERMISSION_DIR`) und werden nicht von selbst gelöscht.
