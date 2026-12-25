@@ -231,7 +231,7 @@
     if (SVC) { /* Stufe 1: lokaler Speicherdienst, kein Dialog */
       try {
         var j = await saveViaService(m.files);
-        say((m.notes.length ? m.notes.join(' ') + ' ' : '') + '<b>Gespeichert in „' + esc(j.dir) + '“</b> um ' + nowUtc() + ': ' + j.written.map(esc).join(' und ') + ' vollständig geschrieben (ohne Dialog).<br>Der Browser kann keine Nachricht senden: <b>sag ticket-master Bescheid</b>.', 'ok');
+        say((m.notes.length ? m.notes.join(' ') + ' ' : '') + '<b>Gespeichert in „' + esc(j.dir) + '“</b> um ' + nowUtc() + ': ' + j.written.map(esc).join(' und ') + ' vollständig geschrieben (ohne Dialog).<br>' + (j.agent_waits ? '<b>Fertig.</b> Der Agent bekommt die Antwort jetzt von selbst, du kannst den Tab schließen.' : 'Der Browser kann keine Nachricht senden: <b>sag ticket-master Bescheid</b>.'), 'ok');
         lsSet();
         return;
       } catch (e) { m.notes.push('Der lokale Speicherdienst hat nicht geantwortet (' + esc(errText(e)) + '); es geht über den Ordnerdialog weiter.'); }
