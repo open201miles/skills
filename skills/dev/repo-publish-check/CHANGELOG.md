@@ -1,5 +1,15 @@
 # Changelog — repo-publish-check
 
+## 1.7.2 (2026-12-25)
+
+- Schritt 1 (Veröffentlichungsumfang / Sperrprüfung): Vor jeder Veröffentlichung zuerst auf
+  dauerhafte Privat-Marker und Sperrdateien im Arbeitsbaum **und** in der Git-Historie prüfen
+  (`PRIVATE.txt` mit `GATE: closed`, Modulmanifest mit `visibility_policy: permanent-private` und
+  `visibility_policy_reason`). Ein solcher Marker blockiert die Veröffentlichung fail-closed; ein
+  verfügbarer Release-Gate-Prüfer (`final_gate_check.py`) muss gegen den vollständigen
+  Repository-Root bestanden werden (`--internal-readiness` ersetzt das Release-Gate nicht).
+  DE und EN angepasst.
+
 ## 1.7.1 (2026-12-05)
 
 - Schritt 7 (Pflicht-Banner-Prüfung): Der Skill erzeugt kein Banner mehr und nennt keine
