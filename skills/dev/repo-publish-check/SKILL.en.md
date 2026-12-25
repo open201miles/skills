@@ -1,11 +1,11 @@
 ---
 name: repo-publish-check
 description: "Use when auditing a git repository prior to public release or publishing to ensure compliance and zero leaks (e.g. 'check repo before publishing', 'pre-publish audit', 'verify release readiness', /repo-publish-check). Checks privacy boundaries, secrets, licenses, third-party attribution, and documentation state read-only. Do NOT use for performing the actual git push or release (use dev/github-repo-care)."
-version: 1.7.1
+version: 1.7.2
 type: skill
 author: Lukas Geiger
 created: 2026-03-12
-updated: 2026-11-28
+updated: 2026-12-25
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -45,7 +45,14 @@ as license attribution, a privacy notice, or a more accurate description.
 
 ## Review workflow
 
-1. **Define the release set:** inspect `git ls-files`, package allowlists, and
+1. **Define the release set:** first check for permanent-private markers and lock files
+   in both the working tree and git history (`git log --full-history`), such as `PRIVATE.txt`
+   (`GATE: closed`) or a module manifest declaring `visibility_policy: permanent-private` with
+   `visibility_policy_reason`. Any such marker blocks public release fail-closed (even if
+   removed or changed to `public`/`public-candidate` in a later commit). When a release-gate
+   checker such as `final_gate_check.py` is available, run it against the repository root before
+   approval (`--internal-readiness` is hygiene-only and never substitutes for the release gate;
+   shallow checkouts block history verification). Then inspect `git ls-files`, package allowlists, and
    `.gitignore`; exclude internal notes, reports, test data, local settings,
    and lock files. For a skill library (`SKILL*.md` files present): every
    frontmatter must parse as YAML -- run `testing/skill_frontmatter_gate.py`

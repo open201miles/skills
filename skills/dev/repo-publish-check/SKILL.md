@@ -1,11 +1,11 @@
 ---
 name: repo-publish-check
 description: "Verwenden, wenn ein Git-Repository vor dem Veröffentlichen oder einem Release neutral auditiert werden soll (z. B. 'Repo vor Veröffentlichung prüfen', 'Release-Check durchführen', 'Pre-Publish Audit', /repo-publish-check). Kontrolliert Privacy, Secrets, Lizenzen, Drittanbieter-Code, Dokumentation und Gates ohne automatischen Push. NICHT verwenden für das eigentliche Pushen oder Veröffentlichen auf GitHub (dafür dev/github-repo-care)."
-version: 1.7.1
+version: 1.7.2
 type: skill
 author: Lukas Geiger
 created: 2026-03-12
-updated: 2026-11-28
+updated: 2026-12-25
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -48,6 +48,7 @@ Lizenzangabe, ein Datenschutzhinweis oder eine präzisere Beschreibung.
 ## Prüfablauf
 
 1. **Veröffentlichungsumfang festlegen**
+   - Prüfe zuerst dauerhafte Privat-Marker und Sperrdateien im Arbeitsbaum **und** in der Git-Historie (`git log --full-history`): z. B. `PRIVATE.txt` (`GATE: closed`) oder ein Modulmanifest mit `visibility_policy: permanent-private` samt `visibility_policy_reason`. Ein solcher Marker blockiert die Veröffentlichung fail-closed (auch wenn er später entfernt oder auf `public`/`public-candidate` umgestellt wurde). Ist ein Release-Gate-Prüfer (z. B. `final_gate_check.py`) verfügbar, vor jeder Freigabe gegen den Repository-Root ausführen (`--internal-readiness` dient nur der internen Hygiene, ersetzt aber nie das Release-Gate; flache Checkouts blockieren die Historienprüfung).
    - Prüfe den tatsächlich getrackten Baum mit `git ls-files`.
    - Schließe interne Notizen, Berichte, Testdaten, lokale Konfigurationen und
      Sperrdateien aus.
