@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
 """
-kalender_core.py — Lokaler Multi-Silo-Kalender & Berichtsgenerator (v0.3.0).
+kalender_core.py — Lokaler Multi-Silo-Kalender & Berichtsgenerator (v0.3.1).
 
 Eigenschaften:
   - Lokaler SQLite-Store (`store.db`, überschreibbar per `--store` oder `KALENDER_STORE`)
@@ -40,7 +40,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any, Mapping, Optional
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 # ---------------------------------------------------------------------------
 # Pfade, Konfiguration (Selbstheilung) & Präferenzen
@@ -64,7 +64,7 @@ DEFAULT_CALENDARS: tuple[tuple[str, str, str, str, str, int], ...] = (
 _DEFAULT_KALENDER_CONFIG: dict[str, Any] = {
     "schema": "ocean.skill-config.v2",
     "skill": "kalender",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "self_healing": {
         "enabled": True,
         "backup_suffix": ".corrupt.<ts>.bak",
@@ -274,6 +274,35 @@ _HHMM_RE = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
 VALID_LINK_MODES = (None, "mirror", "transfer", "clone")
 VALID_REPORT_VIEWS = ("day", "week", "month", "year", "range")
 VALID_REPORT_FORMATS = ("html", "md", "txt", "ics", "pdf")
+VALID_EVENT_STATUSES = ("planned", "done", "cancelled", "tentative")
+VALID_STATUS_FILTERS = ("all", "open", "planned", "done", "cancelled", "tentative")
+
+STATUS_LABELS_DE: dict[str, str] = {
+    "planned": "offen",
+    "done": "erledigt",
+    "cancelled": "abgesagt",
+    "tentative": "vorläufig",
+}
+STATUS_MARKERS: dict[str, str] = {
+    "planned": "[ ]",
+    "done": "[x]",
+    "cancelled": "[~]",
+    "tentative": "[?]",
+}
+STATUS_TO_ICS: dict[str, str] = {
+    "planned": "CONFIRMED",
+    "done": "COMPLETED",
+    "cancelled": "CANCELLED",
+    "tentative": "TENTATIVE",
+}
+ICS_TO_STATUS: dict[str, str] = {
+    "confirmed": "planned",
+    "planned": "planned",
+    "completed": "done",
+    "done": "done",
+    "cancelled": "cancelled",
+    "tentative": "tentative",
+}
 
 WEEKDAYS_SHORT_DE = ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")
 MONTHS_DE = (
@@ -425,6 +454,37 @@ def _compute_end_time(start_time: Optional[str], duration_min: Optional[int]) ->
     return dt.strftime("%H:%M")
 
 
+def _validate_status(value: str) -> str:
+    clean = str(value or "").strip().lower()
+    if clean not in VALID_EVENT_STATUSES:
+        raise ValueError(
+            f"Ungültiger Status {value!r} (erlaubt: {', '.join(VALID_EVENT_STATUSES)})"
+        )
+    return clean
+
+
+def _validate_status_filter(value: Optional[str]) -> Optional[str]:
+    if value is None:
+        return None
+    clean = str(value).strip().lower()
+    if not clean or clean in {"all", "*"}:
+        return None
+    if clean not in VALID_STATUS_FILTERS:
+        raise ValueError(
+            f"Ungültiger Statusfilter {value!r} (erlaubt: {', '.join(VALID_STATUS_FILTERS)})"
+        )
+    return clean
+
+
+def _normalize_event_status(value: Optional[str]) -> str:
+    clean = str(value or "planned").strip().lower()
+    return clean if clean in VALID_EVENT_STATUSES else "planned"
+
+
+def _fmt_status_marker(status: Optional[str]) -> str:
+    return STATUS_MARKERS.get(_normalize_event_status(status), "[ ]")
+
+
 def parse_calendar_filter(raw: Optional[str]) -> Optional[list[str]]:
     """Parst `--calendar`: `None`/`'all'`/`'*'` -> `None` (alle Silos), sonst Liste."""
     if raw is None:
@@ -573,6 +633,7 @@ def add_event(
     clean_date = _validate_date(event_date)
     clean_time = _validate_time(time, "time")
     clean_end = _validate_time(end_time, "end_time")
+    clean_status = _validate_status(status or "planned")
     cal_id = str(calendar_id or "user").strip().lower()
     dur_val = int(duration_min) if duration_min is not None else None
     if clean_end is None and clean_time and dur_val:
@@ -613,7 +674,7 @@ def add_event(
                 eff_cat,
                 clean_end,
                 external_id,
-                status or "planned",
+                clean_status,
             ),
         )
         conn.commit()
@@ -630,9 +691,11 @@ def _query_events(
     calendar: Optional[str] = "all",
     category: Optional[str] = None,
     search: Optional[str] = None,
+    status: Optional[str] = None,
     limit: Optional[int] = None,
     record_id: Optional[str] = None,
 ) -> list[dict[str, Any]]:
+    status_norm = _validate_status_filter(status)
     if not store.exists():
         return []
     conn = _open_store(store)
@@ -672,6 +735,12 @@ def _query_events(
             )
             params.extend([needle, needle, needle])
 
+        if status_norm == "open":
+            clauses.append("LOWER(COALESCE(e.status, 'planned')) IN ('planned', 'tentative')")
+        elif status_norm is not None:
+            clauses.append("LOWER(COALESCE(e.status, 'planned')) = ?")
+            params.append(status_norm)
+
         where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
         limit_sql = "LIMIT ?" if limit is not None else ""
         if limit is not None:
@@ -702,6 +771,7 @@ def get_events_by_date_range(
     calendar: Optional[str] = "all",
     category: Optional[str] = None,
     search: Optional[str] = None,
+    status: Optional[str] = None,
 ) -> list[dict[str, Any]]:
     """Gibt alle Termine im Datumsbereich `[from_date, to_date]` zurück."""
     return _query_events(
@@ -711,6 +781,7 @@ def get_events_by_date_range(
         calendar=calendar,
         category=category,
         search=search,
+        status=status,
     )
 
 
@@ -723,8 +794,9 @@ def list_events(
     category: Optional[str] = None,
     from_date: Optional[str] = None,
     to_date: Optional[str] = None,
+    status: Optional[str] = None,
 ) -> list[dict[str, Any]]:
-    """Listet Termine gefiltert nach Silo, Kategorie, Zeitraum und Suchbegriff."""
+    """Listet Termine gefiltert nach Silo, Kategorie, Status, Zeitraum und Suchbegriff."""
     return _query_events(
         store,
         from_date=_validate_date(from_date) if from_date else None,
@@ -732,8 +804,52 @@ def list_events(
         calendar=calendar,
         category=category,
         search=search,
+        status=status,
         limit=limit,
     )
+
+
+def set_event_status(store: Path, record_id: str, status: str) -> dict[str, Any]:
+    """Setzt den Status eines Termins (`planned`, `done`, `cancelled`, `tentative`)."""
+    new_status = _validate_status(status)
+    if not store.exists():
+        raise ValueError(f"Termin {record_id!r} nicht gefunden.")
+    conn = _open_store(store)
+    try:
+        row = conn.execute(
+            "SELECT id, title, status FROM events WHERE id = ?", (record_id,)
+        ).fetchone()
+        if row is None:
+            raise ValueError(f"Termin {record_id!r} nicht gefunden.")
+        old_status = _normalize_event_status(row["status"])
+        updated_at = _now()
+        conn.execute(
+            "UPDATE events SET status = ?, updated_at = ? WHERE id = ?",
+            (new_status, updated_at, record_id),
+        )
+        conn.commit()
+        return {
+            "id": str(row["id"]),
+            "title": str(row["title"]),
+            "old_status": old_status,
+            "status": new_status,
+            "updated_at": updated_at,
+        }
+    finally:
+        conn.close()
+
+
+def mark_event_done(store: Path, record_id: str) -> dict[str, Any]:
+    """Markiert einen Termin als erledigt (`status='done'`)."""
+    return set_event_status(store, record_id, "done")
+
+
+def mark_event_undone(store: Path, record_id: str) -> dict[str, Any]:
+    """Öffnet einen Termin wieder (`status='planned'`)."""
+    return set_event_status(store, record_id, "planned")
+
+
+reopen_event = mark_event_undone
 
 
 def delete_event(store: Path, record_id: str) -> bool:
@@ -1119,7 +1235,6 @@ def parse_ics_events(ics_text: str) -> list[dict[str, Any]]:
                 cats_raw = _unescape_ics(props["CATEGORIES"][0]).strip() if "CATEGORIES" in props else ""
                 first_cat = cats_raw.split(",")[0].strip().lower() if cats_raw else None
                 raw_status = props["STATUS"][0].strip().lower() if "STATUS" in props else "planned"
-                status_map = {"confirmed": "planned", "tentative": "tentative", "cancelled": "cancelled"}
 
                 events.append({
                     "title": summary,
@@ -1132,7 +1247,7 @@ def parse_ics_events(ics_text: str) -> list[dict[str, Any]]:
                     "recurrence": rrule,
                     "uid": uid,
                     "category": first_cat,
-                    "status": status_map.get(raw_status, raw_status or "planned"),
+                    "status": ICS_TO_STATUS.get(raw_status, "planned"),
                 })
             in_event = False
             props = {}
@@ -1314,6 +1429,8 @@ def _events_to_ics(events: list[dict[str, Any]]) -> str:
             h, m = divmod(int(ev["duration_min"]), 60)
             lines.append(f"DURATION:PT{h}H{m}M")
         lines.append(f"CATEGORIES:{','.join(_escape_ics(c) for c in cats)}")
+        ev_status = _normalize_event_status(ev.get("status"))
+        lines.append(f"STATUS:{STATUS_TO_ICS.get(ev_status, 'CONFIRMED')}")
         if ev.get("location"):
             lines.append(f"LOCATION:{_escape_ics(str(ev['location']))}")
         if ev.get("description"):
@@ -1335,6 +1452,7 @@ def export_ics(
     from_date: Optional[str] = None,
     to_date: Optional[str] = None,
     search: Optional[str] = None,
+    status: Optional[str] = None,
 ) -> str:
     """Erzeugt einen RFC-5545-ICS-String für einen einzelnen oder gefilterte Termine."""
     if record_id:
@@ -1349,6 +1467,7 @@ def export_ics(
             calendar=calendar,
             category=category,
             search=search,
+            status=status,
             limit=10000,
         )
     return _events_to_ics(events)
@@ -1535,16 +1654,32 @@ def _render_markdown(
                     if not day_evs:
                         row_cells.append(f"**{d.day}**")
                     else:
-                        chips = "<br>".join(
-                            f"`{ev.get('time') or '--:--'}` [{ev['calendar_id']}] "
-                            f"{ev['title'].replace('|', '/')}"
-                            for ev in day_evs[:max_chips]
-                        )
+                        def _md_chip(ev: dict[str, Any]) -> str:
+                            st = _normalize_event_status(ev.get("status"))
+                            safe_title = ev["title"].replace("|", "/")
+                            if st in {"done", "cancelled"}:
+                                safe_title = f"~~{safe_title}~~"
+                            prefix = f"{_fmt_status_marker(st)} " if st != "planned" else ""
+                            return f"`{ev.get('time') or '--:--'}` {prefix}[{ev['calendar_id']}] {safe_title}"
+
+                        chips = "<br>".join(_md_chip(ev) for ev in day_evs[:max_chips])
                         if len(day_evs) > max_chips:
                             chips += f"<br>_(+{len(day_evs) - max_chips} weitere)_"
                         row_cells.append(f"**{d.day}**<br>{chips}")
             body_lines.append("| " + " | ".join(row_cells) + " |")
         body_lines.append("")
+
+    def _md_event_row(ev: dict[str, Any]) -> str:
+        st = _normalize_event_status(ev.get("status"))
+        st_cell = f"{_fmt_status_marker(st)} {STATUS_LABELS_DE.get(st, st)}"
+        title_cell = ev["title"].replace("|", "/")
+        if st in {"done", "cancelled"}:
+            title_cell = f"~~{title_cell}~~"
+        return (
+            f"| {ev['date']} | {_fmt_time_span(ev)} | {st_cell} | `{ev['calendar_id']}` | "
+            f"{title_cell} | {(ev.get('location') or '-').replace('|', '/')} | "
+            f"{(ev.get('description') or '-').replace('|', '/').replace(chr(10), ' ')} |"
+        )
 
     body_lines.append("## Terminliste")
     body_lines.append("")
@@ -1560,27 +1695,19 @@ def _render_markdown(
             body_lines.extend([
                 f"### {MONTHS_DE[m_i]} {y_i} ({len(m_evs)})",
                 "",
-                "| Datum | Zeit | Kalender | Titel | Ort | Notiz |",
-                "|---|---|---|---|---|---|",
+                "| Datum | Zeit | Status | Kalender | Titel | Ort | Notiz |",
+                "|---|---|---|---|---|---|---|",
             ])
             for ev in m_evs:
-                body_lines.append(
-                    f"| {ev['date']} | {_fmt_time_span(ev)} | `{ev['calendar_id']}` | "
-                    f"{ev['title'].replace('|', '/')} | {(ev.get('location') or '-').replace('|', '/')} | "
-                    f"{(ev.get('description') or '-').replace('|', '/').replace(chr(10), ' ')} |"
-                )
+                body_lines.append(_md_event_row(ev))
             body_lines.append("")
     else:
         body_lines.extend([
-            "| Datum | Zeit | Kalender | Titel | Ort | Notiz |",
-            "|---|---|---|---|---|---|",
+            "| Datum | Zeit | Status | Kalender | Titel | Ort | Notiz |",
+            "|---|---|---|---|---|---|---|",
         ])
         for ev in events:
-            body_lines.append(
-                f"| {ev['date']} | {_fmt_time_span(ev)} | `{ev['calendar_id']}` | "
-                f"{ev['title'].replace('|', '/')} | {(ev.get('location') or '-').replace('|', '/')} | "
-                f"{(ev.get('description') or '-').replace('|', '/').replace(chr(10), ' ')} |"
-            )
+            body_lines.append(_md_event_row(ev))
 
     rendered = (
         tpl.replace("{{title}}", title)
@@ -1638,8 +1765,9 @@ def _render_text(
                     body_lines.append(f"\n--- {WEEKDAYS_SHORT_DE[d_obj.weekday()]}, {grp} ---")
             loc = f" @ {ev['location']}" if ev.get("location") else ""
             desc = f" — {ev['description']}" if ev.get("description") else ""
+            marker = _fmt_status_marker(ev.get("status"))
             body_lines.append(
-                f"  [{ev['id']}] {ev['date']} {_fmt_time_span(ev):<13s} "
+                f"  {marker} [{ev['id']}] {ev['date']} {_fmt_time_span(ev):<13s} "
                 f"[{ev['calendar_id']}] {ev['title']}{loc}{desc}"
             )
 
@@ -1705,11 +1833,18 @@ def _render_html(
                 body_parts.append(f'<div class="day-num">{d.day}</div>')
                 for ev in events_by_day.get(d.isoformat(), []):
                     color = esc(ev.get("calendar_color") or "#2563eb")
+                    st = _normalize_event_status(ev.get("status"))
+                    st_badge = (
+                        f'<span class="status-badge is-{st}">{esc(STATUS_LABELS_DE.get(st, st))}</span> '
+                        if st != "planned"
+                        else ""
+                    )
                     loc = f' · <span class="loc">{esc(str(ev["location"]))}</span>' if ev.get("location") else ""
                     body_parts.append(
-                        f'<div class="ev-chip" style="border-left-color:{color}">'
+                        f'<div class="ev-chip status-{st}" style="border-left-color:{color}">'
                         f'<span class="ev-time">{esc(_fmt_time_span(ev))}</span> '
                         f'<span class="ev-badge" style="background:{color}">{esc(ev["calendar_id"])}</span> '
+                        f'{st_badge}'
                         f'<span class="ev-title">{esc(ev["title"])}</span>{loc}</div>'
                     )
                 body_parts.append("</td>")
@@ -1731,12 +1866,18 @@ def _render_html(
                 body_parts.append('<div class="empty-slot">—</div>')
             for ev in day_evs:
                 color = esc(ev.get("calendar_color") or "#2563eb")
+                st = _normalize_event_status(ev.get("status"))
+                st_badge = (
+                    f' <span class="status-badge is-{st}">{esc(STATUS_LABELS_DE.get(st, st))}</span>'
+                    if st != "planned"
+                    else ""
+                )
                 loc = f'<div class="ev-meta">{esc(str(ev["location"]))}</div>' if ev.get("location") else ""
                 body_parts.append(
-                    f'<div class="ev-chip" style="border-left-color:{color}">'
+                    f'<div class="ev-chip status-{st}" style="border-left-color:{color}">'
                     f'<div class="ev-head"><span class="ev-time">{esc(_fmt_time_span(ev))}</span> '
                     f'<span class="ev-badge" style="background:{color}">{esc(ev["calendar_id"])}</span></div>'
-                    f'<div class="ev-title">{esc(ev["title"])}</div>{loc}</div>'
+                    f'<div class="ev-title">{esc(ev["title"])}{st_badge}</div>{loc}</div>'
                 )
             body_parts.append("</td>")
         body_parts.append("</tr></tbody></table>")
@@ -1747,13 +1888,15 @@ def _render_html(
             body_parts.append('<p class="empty-msg">Keine Termine an diesem Tag.</p>')
         for ev in events:
             color = esc(ev.get("calendar_color") or "#2563eb")
+            st = _normalize_event_status(ev.get("status"))
+            st_badge = f'<span class="status-badge is-{st}">{esc(STATUS_LABELS_DE.get(st, st))}</span>'
             loc = f'<span>Ort: {esc(str(ev["location"]))}</span>' if ev.get("location") else ""
             desc = f'<p class="ev-desc">{esc(str(ev["description"]))}</p>' if ev.get("description") else ""
             body_parts.append(
-                f'<div class="day-card" style="border-left-color:{color}">'
+                f'<div class="day-card status-{st}" style="border-left-color:{color}">'
                 f'<div class="day-card-top"><strong>{esc(_fmt_time_span(ev))}</strong> '
                 f'<span class="ev-badge" style="background:{color}">{esc(ev["calendar_name"])}</span> '
-                f'{loc}</div>'
+                f'{st_badge} {loc}</div>'
                 f'<div class="day-card-title">{esc(ev["title"])}</div>{desc}</div>'
             )
         body_parts.append("</div>")
@@ -1771,18 +1914,20 @@ def _render_html(
                 f'<section class="month-section"><h2>{esc(MONTHS_DE[m_i])} {y_i} '
                 f'<small>({len(m_evs)} Termine)</small></h2>'
                 '<table class="list-table"><thead><tr>'
-                "<th>Datum</th><th>Zeit</th><th>Kalender</th><th>Titel</th><th>Ort</th><th>Notiz</th>"
+                "<th>Datum</th><th>Zeit</th><th>Status</th><th>Kalender</th><th>Titel</th><th>Ort</th><th>Notiz</th>"
                 "</tr></thead><tbody>"
             )
             for ev in m_evs:
                 color = esc(ev.get("calendar_color") or "#2563eb")
+                st = _normalize_event_status(ev.get("status"))
                 d_obj = date.fromisoformat(ev["date"])
                 wd = WEEKDAYS_SHORT_DE[d_obj.weekday()]
                 body_parts.append(
-                    f"<tr><td>{wd}, {esc(ev['date'])}</td>"
+                    f'<tr class="status-{st}"><td>{wd}, {esc(ev["date"])}</td>'
                     f"<td>{esc(_fmt_time_span(ev))}</td>"
+                    f'<td><span class="status-badge is-{st}">{esc(STATUS_LABELS_DE.get(st, st))}</span></td>'
                     f'<td><span class="ev-badge" style="background:{color}">{esc(ev["calendar_id"])}</span></td>'
-                    f"<td><strong>{esc(ev['title'])}</strong></td>"
+                    f'<td class="ev-title-cell"><strong>{esc(ev["title"])}</strong></td>'
                     f"<td>{esc(str(ev.get('location') or ''))}</td>"
                     f"<td>{esc(str(ev.get('description') or ''))}</td></tr>"
                 )
@@ -1996,12 +2141,15 @@ def generate_pdf_bytes(
                 day_evs = events_by_day.get(d.isoformat(), [])
                 for ev_i, ev in enumerate(day_evs[:max_lines_per_cell]):
                     ey = cell_top - 22.0 - ev_i * 10.0
+                    st = _normalize_event_status(ev.get("status"))
                     r, g, b = _hex_to_rgb01(ev.get("calendar_color") or "#2563eb")
                     ops.append(f"{r} {g} {b} rg {cell_x + 3:.1f} {ey - 1:.1f} 2.5 7.5 re f")
+                    st_prefix = f"{_fmt_status_marker(st)} " if st != "planned" else ""
                     t_prefix = f"{ev['time']} " if ev.get("time") else ""
-                    snippet = f"{t_prefix}{ev['title']}"[:22]
+                    snippet = f"{st_prefix}{t_prefix}{ev['title']}"[:22]
+                    txt_color = "0.42 0.46 0.52" if st in {"done", "cancelled"} else "0.08 0.1 0.15"
                     ops.append(
-                        f"0.08 0.1 0.15 rg BT /F1 6.7 Tf {cell_x + 8:.1f} {ey:.1f} Td {_pdf_encode_str(snippet)} Tj ET"
+                        f"{txt_color} rg BT /F1 6.7 Tf {cell_x + 8:.1f} {ey:.1f} Td {_pdf_encode_str(snippet)} Tj ET"
                     )
                 if len(day_evs) > max_lines_per_cell:
                     extra = f"+{len(day_evs) - max_lines_per_cell} weitere"
@@ -2050,15 +2198,17 @@ def generate_pdf_bytes(
                     )
                     y_cursor -= 14.0
 
+                st = _normalize_event_status(ev.get("status"))
                 r, g, b = _hex_to_rgb01(ev.get("calendar_color") or "#2563eb")
                 cur_ops.append(f"{r} {g} {b} rg {margin + 2:.1f} {y_cursor - 1:.1f} 3.5 8.5 re f")
                 loc_part = f" @ {ev['location']}" if ev.get("location") else ""
                 line_str = (
-                    f"{ev['date']}  {_fmt_time_span(ev):<13s}  [{ev['calendar_id']}]  "
-                    f"{ev['title']}{loc_part}"
+                    f"{_fmt_status_marker(st)} {ev['date']}  {_fmt_time_span(ev):<13s}  "
+                    f"[{ev['calendar_id']}]  {ev['title']}{loc_part}"
                 )[:115]
+                txt_color = "0.42 0.46 0.52" if st in {"done", "cancelled"} else "0.08 0.1 0.15"
                 cur_ops.append(
-                    f"0.08 0.1 0.15 rg BT /F1 8.5 Tf {margin + 10:.1f} {y_cursor:.1f} Td "
+                    f"{txt_color} rg BT /F1 8.5 Tf {margin + 10:.1f} {y_cursor:.1f} Td "
                     f"{_pdf_encode_str(line_str)} Tj ET"
                 )
                 y_cursor -= 13.5
@@ -2091,12 +2241,14 @@ def render_report(
     calendar: Optional[str] = "all",
     category: Optional[str] = None,
     search: Optional[str] = None,
+    status: Optional[str] = None,
     title: Optional[str] = None,
     out_path: Optional[Path | str] = None,
     skill_root: Path = _SKILL_DIR,
     repair: bool = False,
 ) -> dict[str, Any]:
     """Erzeugt einen Kalenderbericht in `html`, `md`, `txt`, `ics` oder `pdf`."""
+    status_filter = _validate_status_filter(status)
     cfg = load_kalender_config(skill_root=skill_root, repair=repair)["config"]
     fmt_norm = str(fmt or (cfg.get("output") or {}).get("default_format") or "html").strip().lower()
     if fmt_norm not in VALID_REPORT_FORMATS:
@@ -2134,6 +2286,7 @@ def render_report(
         calendar=calendar,
         category=category,
         search=search,
+        status=status_filter,
     )
     selected_cals = parse_calendar_filter(calendar)
     legend = _silo_summary(events, cals_map, selected_cals)
@@ -2177,6 +2330,7 @@ def render_report(
         "calendar_filter": selected_cals or "all",
         "category_filter": category,
         "search_filter": search,
+        "status_filter": status_filter or "all",
         "events_count": len(events),
         "silos": legend,
         "output_path": written_path,
@@ -2201,6 +2355,7 @@ _DRY_EVENTS: list[dict[str, Any]] = [
         "location": "Praxis Dr. Muster",
         "description": "",
         "calendar_id": "gesundheit",
+        "status": "planned",
     },
     {
         "id": "evt-2",
@@ -2212,6 +2367,7 @@ _DRY_EVENTS: list[dict[str, Any]] = [
         "location": "",
         "description": "Wöchentlich",
         "calendar_id": "terminpilot",
+        "status": "planned",
     },
     {
         "id": "evt-3",
@@ -2223,17 +2379,19 @@ _DRY_EVENTS: list[dict[str, Any]] = [
         "location": "Fitnessstudio",
         "description": "",
         "calendar_id": "routinen",
+        "status": "planned",
     },
 ]
 
 
 def _fmt_event(ev: dict[str, Any]) -> str:
     cal_id = ev.get("calendar_id") or "user"
+    marker = _fmt_status_marker(ev.get("status"))
     t = f" {ev['time']}" if ev.get("time") else ""
     dur = f" ({ev['duration_min']} min)" if ev.get("duration_min") else ""
     loc = f" @ {ev['location']}" if ev.get("location") else ""
     desc = f" — {ev['description']}" if ev.get("description") else ""
-    return f"  [{ev['id']}] {ev['date']}{t}{dur} [{cal_id}] | {ev['title']}{loc}{desc}"
+    return f"  {marker} [{ev['id']}] {ev['date']}{t}{dur} [{cal_id}] | {ev['title']}{loc}{desc}"
 
 
 # ---------------------------------------------------------------------------
@@ -2326,6 +2484,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(__doc__.strip())
         return 0
 
+    as_json = False
     try:
         store_override, argv = _extract_flag(list(argv), "--store")
         store = _store_path(store_override)
@@ -2479,12 +2638,21 @@ def main(argv: Optional[list[str]] = None) -> int:
             cal_filter, rest = _extract_flag(rest, "--calendar")
             cat_filter, rest = _extract_flag(rest, "--category")
             search_filter, rest = _extract_flag(rest, "--search")
+            status_filter_raw, rest = _extract_flag(rest, "--status")
+            status_filter = _validate_status_filter(status_filter_raw)
+
+            def _filter_dry(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+                if status_filter == "open":
+                    return [e for e in items if _normalize_event_status(e.get("status")) in {"planned", "tentative"}]
+                if status_filter is not None:
+                    return [e for e in items if _normalize_event_status(e.get("status")) == status_filter]
+                return list(items)
 
             if cmd in {"today", "day"}:
                 day_arg, rest = _extract_flag(rest, "--date")
                 target_day = _validate_date(day_arg) if day_arg else date.today().isoformat()
                 evs = (
-                    [e for e in _DRY_EVENTS if e["date"] == target_day]
+                    _filter_dry([e for e in _DRY_EVENTS if e["date"] == target_day])
                     if dry_run
                     else get_events_by_date_range(
                         store,
@@ -2493,6 +2661,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                         calendar=cal_filter or "all",
                         category=cat_filter,
                         search=search_filter,
+                        status=status_filter,
                     )
                 )
                 return _emit_events_result(
@@ -2507,7 +2676,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 from_str = _validate_date(from_arg) if from_arg else date.today().isoformat()
                 to_str = (date.fromisoformat(from_str) + timedelta(days=6)).isoformat()
                 evs = (
-                    list(_DRY_EVENTS)
+                    _filter_dry(_DRY_EVENTS)
                     if dry_run
                     else get_events_by_date_range(
                         store,
@@ -2516,6 +2685,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                         calendar=cal_filter or "all",
                         category=cat_filter,
                         search=search_filter,
+                        status=status_filter,
                     )
                 )
                 return _emit_events_result(
@@ -2531,7 +2701,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 m_str = m_arg or date.today().strftime("%Y-%m")
                 start_d, end_d, _ = resolve_view_window("month", month_str=m_str)
                 evs = (
-                    list(_DRY_EVENTS)
+                    _filter_dry(_DRY_EVENTS)
                     if dry_run
                     else get_events_by_date_range(
                         store,
@@ -2540,6 +2710,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                         calendar=cal_filter or "all",
                         category=cat_filter,
                         search=search_filter,
+                        status=status_filter,
                     )
                 )
                 return _emit_events_result(
@@ -2554,7 +2725,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 y_str = y_arg or str(date.today().year)
                 start_d, end_d, _ = resolve_view_window("year", year_str=y_str)
                 evs = (
-                    list(_DRY_EVENTS)
+                    _filter_dry(_DRY_EVENTS)
                     if dry_run
                     else get_events_by_date_range(
                         store,
@@ -2563,6 +2734,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                         calendar=cal_filter or "all",
                         category=cat_filter,
                         search=search_filter,
+                        status=status_filter,
                     )
                 )
                 return _emit_events_result(
@@ -2578,7 +2750,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 t_arg, rest = _extract_flag(rest, "--to")
                 start_d, end_d, _ = resolve_view_window("range", range_from=f_arg, range_to=t_arg)
                 evs = (
-                    list(_DRY_EVENTS)
+                    _filter_dry(_DRY_EVENTS)
                     if dry_run
                     else get_events_by_date_range(
                         store,
@@ -2587,6 +2759,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                         calendar=cal_filter or "all",
                         category=cat_filter,
                         search=search_filter,
+                        status=status_filter,
                     )
                 )
                 return _emit_events_result(
@@ -2603,7 +2776,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             to_arg, rest = _extract_flag(rest, "--to")
             limit = int(lim_arg) if lim_arg else int(cfg_defaults.get("default_list_limit") or 50)
             evs = (
-                list(_DRY_EVENTS)
+                _filter_dry(_DRY_EVENTS)
                 if dry_run
                 else list_events(
                     store,
@@ -2613,6 +2786,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                     category=cat_filter,
                     from_date=from_arg,
                     to_date=to_arg,
+                    status=status_filter,
                 )
             )
             label = f"(Suche: {search_filter!r}) " if search_filter else ""
@@ -2622,6 +2796,49 @@ def main(argv: Optional[list[str]] = None) -> int:
                 evs,
                 as_json=as_json,
             )
+
+        # --- done / undone / reopen / status ---
+        if cmd == "done":
+            if not rest:
+                raise ValueError("Verwendung: kalender_core.py done <event_id> [--json]")
+            res = mark_event_done(store, rest[0])
+            if as_json:
+                print(json.dumps(res, ensure_ascii=False, indent=2))
+            else:
+                print(
+                    f"[kalender] Termin erledigt: {res['title']!r} [{res['id']}] "
+                    f"({res['old_status']} -> {res['status']})"
+                )
+            return 0
+
+        if cmd in {"undone", "reopen"}:
+            if not rest:
+                raise ValueError(f"Verwendung: kalender_core.py {cmd} <event_id> [--json]")
+            res = mark_event_undone(store, rest[0])
+            if as_json:
+                print(json.dumps(res, ensure_ascii=False, indent=2))
+            else:
+                print(
+                    f"[kalender] Termin wieder offen: {res['title']!r} [{res['id']}] "
+                    f"({res['old_status']} -> {res['status']})"
+                )
+            return 0
+
+        if cmd == "status":
+            if len(rest) < 2:
+                raise ValueError(
+                    "Verwendung: kalender_core.py status <event_id> "
+                    f"<{'|'.join(VALID_EVENT_STATUSES)}> [--json]"
+                )
+            res = set_event_status(store, rest[0], rest[1])
+            if as_json:
+                print(json.dumps(res, ensure_ascii=False, indent=2))
+            else:
+                print(
+                    f"[kalender] Terminstatus geändert: {res['title']!r} [{res['id']}] "
+                    f"({res['old_status']} -> {res['status']})"
+                )
+            return 0
 
         # --- delete ---
         if cmd == "delete":
@@ -2694,6 +2911,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             from_arg, rest = _extract_flag(rest, "--from")
             to_arg, rest = _extract_flag(rest, "--to")
             search_arg, rest = _extract_flag(rest, "--search")
+            status_arg, rest = _extract_flag(rest, "--status")
             out_path, rest = _extract_flag(rest, "--out")
 
             if dry_run:
@@ -2707,6 +2925,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 from_date=from_arg,
                 to_date=to_arg,
                 search=search_arg,
+                status=status_arg,
             )
             if not ics_content.strip():
                 print("[kalender] Keine Termine zum Exportieren.")
@@ -2734,6 +2953,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             cal_arg, rest = _extract_flag(rest, "--calendar")
             cat_arg, rest = _extract_flag(rest, "--category")
             search_arg, rest = _extract_flag(rest, "--search")
+            status_arg, rest = _extract_flag(rest, "--status")
             title_arg, rest = _extract_flag(rest, "--title")
             out_arg, rest = _extract_flag(rest, "--out")
 
@@ -2768,6 +2988,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 calendar=cal_arg or "all",
                 category=cat_arg,
                 search=search_arg,
+                status=status_arg,
                 title=title_arg,
                 out_path=out_arg,
             )
@@ -2789,12 +3010,12 @@ def main(argv: Optional[list[str]] = None) -> int:
 
         print(f"Unbekannter Befehl: {cmd!r}")
         print(
-            "Verfügbar: add, today, day, week, month, year, range, list, delete, "
-            "calendar, mirror, sync-mirrors, transfer, clone, import-ics, export, report, render, check-backend"
+            "Verfügbar: add, today, day, week, month, year, range, list, done, undone, reopen, status, "
+            "delete, calendar, mirror, sync-mirrors, transfer, clone, import-ics, export, report, render, check-backend"
         )
         return 1
     except (ValueError, FileNotFoundError, sqlite3.Error) as exc:
-        if "--json" in (argv or []):
+        if as_json or "--json" in (argv or []):
             print(json.dumps({"error": str(exc)}, ensure_ascii=False))
         else:
             print(f"[kalender] Fehler: {exc}", file=sys.stderr)

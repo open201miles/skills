@@ -519,7 +519,7 @@ class KalenderCoreV02Tests(unittest.TestCase):
 
         rc, out, _ = self._run_cli("check-backend", "--json")
         self.assertEqual(rc, 0)
-        self.assertEqual(json.loads(out)["core_version"], "0.3.0")
+        self.assertEqual(json.loads(out)["core_version"], "0.3.1")
 
     def test_15_stdlib_only_and_public_privacy_cleanliness(self) -> None:
         """Stellt sicher, dass keine Fremdpakete oder privaten Host-/Pfaddaten im Skill liegen."""
@@ -589,7 +589,7 @@ class KalenderCoreV02Tests(unittest.TestCase):
         rc, out, _ = self._run_cli("check-config", "--json")
         self.assertEqual(rc, 0)
         parsed = json.loads(out)
-        self.assertEqual(parsed["core_version"], "0.3.0")
+        self.assertEqual(parsed["core_version"], "0.3.1")
         self.assertEqual(parsed["config"]["skill"], "kalender")
 
 

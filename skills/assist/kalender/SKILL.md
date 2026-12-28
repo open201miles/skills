@@ -1,10 +1,10 @@
 ---
 name: kalender
-version: 0.3.0
+version: 0.3.1
 type: assist
 author: open201miles
 created: 2026-06-22
-updated: 2026-11-27
+updated: 2026-12-25
 description: "Verwenden, wenn Termine, getrennte Kalender-Silos, TerminPilot-/ICS-Importe oder grafische Kalenderblätter und Berichte (HTML/PDF/MD/TXT/ICS) verwaltet, gespiegelt oder abgefragt werden sollen (z. B. 'Termin eintragen', 'Arzttermine 2027 als PDF', /kalender). NICHT verwenden für reine Projekt-Meilenstein-Planung (dafür dev/dev-cycle)."
 standalone: true
 anthropic_compatible: true
@@ -83,14 +83,20 @@ python kalender_core.py calendar delete vereinsarbeit
 # Termin anlegen (Default-Silo: user)
 python kalender_core.py add "Vorsorgeuntersuchung" --date 2027-03-15 --time 09:30 --duration 45 --calendar gesundheit --location "Praxis"
 
-# Zeitraum- & Listenabfragen (--calendar all ist Standard; Einzel- oder Kommaliste möglich)
-python kalender_core.py today [--calendar all|user,gesundheit] [--json]
-python kalender_core.py day --date 2027-03-15 [--calendar gesundheit] [--json]
-python kalender_core.py week [--from 2027-03-15] [--calendar all]
-python kalender_core.py month [--month 2027-03] [--calendar user,finanzen]
-python kalender_core.py year --year 2027 [--calendar gesundheit] [--category health]
-python kalender_core.py range --from 2027-01-01 --to 2027-06-30 [--search "Steuer"]
-python kalender_core.py list [--calendar all] [--category finance] [--search "Steuer"] [--limit 50]
+# Zeitraum- & Listenabfragen (--calendar all und --status all sind Standard; open = planned+tentative)
+python kalender_core.py today [--calendar all|user,gesundheit] [--status all|open|planned|done|cancelled|tentative] [--json]
+python kalender_core.py day --date 2027-03-15 [--calendar gesundheit] [--status open] [--json]
+python kalender_core.py week [--from 2027-03-15] [--calendar all] [--status open]
+python kalender_core.py month [--month 2027-03] [--calendar user,finanzen] [--status done]
+python kalender_core.py year --year 2027 [--calendar gesundheit] [--category health] [--status all]
+python kalender_core.py range --from 2027-01-01 --to 2027-06-30 [--search "Steuer"] [--status open]
+python kalender_core.py list [--calendar all] [--category finance] [--search "Steuer"] [--status open] [--limit 50]
+
+# Terminstatus verwalten (getrennt vom echten Löschen per delete)
+python kalender_core.py done <event_id> [--json]
+python kalender_core.py undone <event_id> [--json]        # Alias: reopen <event_id>
+python kalender_core.py status <event_id> <planned|done|cancelled|tentative> [--json]
+python kalender_core.py delete <event_id> [--json]        # Löscht den Eintrag endgültig
 
 # Silo-Operationen: Spiegeln, Synchronisieren, Verschieben, Klonen
 python kalender_core.py mirror <event_id> --to user
@@ -103,7 +109,7 @@ python kalender_core.py import-ics terminpilot_export.ics [--calendar terminpilo
 python kalender_core.py export [--calendar gesundheit] [--from 2027-01-01] [--to 2027-12-31] [--out arzt_2027.ics]
 
 # Grafisches Kalenderblatt & Berichtsgenerator (report / Alias: render)
-python kalender_core.py report --view month --month 2026-12 --format html --out dezember_2026.html
+python kalender_core.py report --view month --month 2026-12 --format html [--status open] --out dezember_2026.html
 python kalender_core.py report --view month --month 2026-12 --format pdf --out dezember_2026.pdf
 python kalender_core.py render --view year --year 2027 --calendar gesundheit --format pdf --title "Arzttermine 2027" --out arzt_2027.pdf
 python kalender_core.py report --view week --from 2026-12-07 --format md --out woche.md
@@ -187,6 +193,7 @@ python kalender_core.py check-config [--repair] [--json]
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 0.3.1 | 2026-12-25 | Terminstatus getrennt von `delete`: neue Befehle `done`, `undone`/`reopen`, `status <planned\|done\|cancelled\|tentative>`, optionaler `--status <all\|open\|planned\|done\|cancelled\|tentative>`-Filter für alle Abfragen/Exporte/Berichte, Status-Marker & Badges in Text/MD/HTML/PDF sowie RFC-5545-`STATUS`-Mapping (`COMPLETED` ↔ `done`) |
 | 0.3.0 | 2026-11-27 | Externe Konfiguration (`kalender-config.json`) mit Selbstheilung (`check-config --repair`, `.corrupt.<ts>.bak`) sowie austauschbare Ausgabe-Vorlagen (`templates/*.template.{html,md,txt}`) eingeführt |
 | 0.2.0 | 2026-11-27 | Multi-Kalender-Silos (`calendars` + additive `events`-Migration), Silo-Operationen (`mirror`, `sync-mirrors`, `transfer`, `clone`), idempotenter TerminPilot-/ICS-Import (`import-ics`), erweiterte Zeitraumabfragen (`day`, `year`, `range`, `--json`) sowie Berichts- & Kalenderblatt-Generator (`html`, `pdf`, `md`, `txt`, `ics`) |
 | 0.1.1 | 2026-11-22 | Sprachhinweis korrigiert |
