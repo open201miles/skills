@@ -399,6 +399,18 @@ def _migrate_and_seed(conn: sqlite3.Connection, *, cfg: Mapping[str, Any] | None
     conn.execute(
         "UPDATE events SET status = 'planned' WHERE status IS NULL OR TRIM(status) = ''"
     )
+    # Der Import vor 0.3.1 speicherte fremde Werte wie 'completed' unverändert.
+    conn.execute(
+        """UPDATE events
+           SET status = CASE LOWER(TRIM(status))
+                            WHEN 'completed' THEN 'done'
+                            WHEN 'done' THEN 'done'
+                            WHEN 'cancelled' THEN 'cancelled'
+                            WHEN 'tentative' THEN 'tentative'
+                            ELSE 'planned'
+                        END
+           WHERE status NOT IN ('planned', 'done', 'cancelled', 'tentative')"""
+    )
     conn.execute(
         "CREATE INDEX IF NOT EXISTS idx_events_date ON events(date, time)"
     )
@@ -813,22 +825,37 @@ def list_events(
 
 
 def set_event_status(store: Path, record_id: str, status: str) -> dict[str, Any]:
-    """Setzt den Status eines Termins (`planned`, `done`, `cancelled`, `tentative`)."""
+    """Setzt den Status eines Termins (`planned`, `done`, `cancelled`, `tentative`).
+
+    Quelle und Spiegelungen sind derselbe Termin und bekommen den Status gemeinsam.
+    """
     new_status = _validate_status(status)
     if not store.exists():
         raise ValueError(f"Termin {record_id!r} nicht gefunden.")
     conn = _open_store(store)
     try:
         row = conn.execute(
-            "SELECT id, title, status FROM events WHERE id = ?", (record_id,)
+            "SELECT id, title, status, link_mode, source_event_id FROM events WHERE id = ?",
+            (record_id,),
         ).fetchone()
         if row is None:
             raise ValueError(f"Termin {record_id!r} nicht gefunden.")
         old_status = _normalize_event_status(row["status"])
         updated_at = _now()
-        conn.execute(
+        root_id = row["source_event_id"] if row["link_mode"] == "mirror" else None
+        root_id = str(root_id or row["id"])
+        linked_ids = [
+            str(r["id"])
+            for r in conn.execute(
+                """SELECT id FROM events
+                   WHERE id <> ? AND (id = ? OR (link_mode = 'mirror' AND source_event_id = ?))
+                   ORDER BY id ASC""",
+                (record_id, root_id, root_id),
+            ).fetchall()
+        ]
+        conn.executemany(
             "UPDATE events SET status = ?, updated_at = ? WHERE id = ?",
-            (new_status, updated_at, record_id),
+            [(new_status, updated_at, ev_id) for ev_id in (record_id, *linked_ids)],
         )
         conn.commit()
         return {
@@ -837,6 +864,7 @@ def set_event_status(store: Path, record_id: str, status: str) -> dict[str, Any]
             "old_status": old_status,
             "status": new_status,
             "updated_at": updated_at,
+            "linked_ids": linked_ids,
         }
     finally:
         conn.close()
@@ -1237,8 +1265,11 @@ def parse_ics_events(ics_text: str) -> list[dict[str, Any]]:
                 rrule = props["RRULE"][0].strip() if "RRULE" in props else None
                 cats_raw = _unescape_ics(props["CATEGORIES"][0]).strip() if "CATEGORIES" in props else ""
                 first_cat = cats_raw.split(",")[0].strip().lower() if cats_raw else None
-                status_prop = ICS_STATUS_PROPERTY if ICS_STATUS_PROPERTY in props else "STATUS"
-                raw_status = props[status_prop][0].strip().lower() if status_prop in props else "planned"
+                raw_status = props["STATUS"][0].strip().lower() if "STATUS" in props else "planned"
+                ev_status = ICS_TO_STATUS.get(raw_status, "planned")
+                extra = props.get(ICS_STATUS_PROPERTY, ("", ""))[0].strip().lower()
+                if ev_status == "planned" and extra == "done":
+                    ev_status = "done"
 
                 events.append({
                     "title": summary,
@@ -1251,7 +1282,7 @@ def parse_ics_events(ics_text: str) -> list[dict[str, Any]]:
                     "recurrence": rrule,
                     "uid": uid,
                     "category": first_cat,
-                    "status": ICS_TO_STATUS.get(raw_status, "planned"),
+                    "status": ev_status,
                 })
             in_event = False
             props = {}
@@ -1309,6 +1340,11 @@ def import_ics(
             if existing is not None:
                 rec_id = str(existing["id"])
                 event_ids.append(rec_id)
+                # Fremde Kalender können "erledigt" bei Terminen nicht ausdrücken. Ein lokales
+                # "done" bleibt deshalb, außer die Quelle sagt den Termin ab.
+                new_status = item["status"]
+                if existing["status"] == "done" and new_status != "cancelled":
+                    new_status = "done"
                 same = (
                     existing["title"] == item["title"]
                     and existing["date"] == item["date"]
@@ -1318,7 +1354,7 @@ def import_ics(
                     and existing["location"] == item["location"]
                     and existing["description"] == item["description"]
                     and existing["recurrence"] == item["recurrence"]
-                    and existing["status"] == item["status"]
+                    and existing["status"] == new_status
                 )
                 if same:
                     unchanged += 1
@@ -1339,7 +1375,7 @@ def import_ics(
                         item["description"],
                         item["recurrence"],
                         eff_cat,
-                        item["status"],
+                        new_status,
                         ext_uid,
                         now_str,
                         rec_id,

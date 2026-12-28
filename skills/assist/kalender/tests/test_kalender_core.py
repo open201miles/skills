@@ -369,6 +369,72 @@ class KalenderCoreV02Tests(unittest.TestCase):
             {ev["title"]: ev["status"] for ev in kc.parse_ics_events(foreign)}["B"], "done"
         )
 
+    def _ics(self, status_lines: str) -> str:
+        return (
+            "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:extern-1\r\nSUMMARY:Extern\r\n"
+            f"DTSTART:20270505T100000\r\n{status_lines}END:VEVENT\r\nEND:VCALENDAR\r\n"
+        )
+
+    def _import_status(self, status_lines: str) -> tuple[dict, str]:
+        res = kc.import_ics(self.store, self._ics(status_lines), calendar_id="terminpilot", raw_text=True)
+        (ev,) = kc.list_events(self.store, calendar="terminpilot")
+        return res, ev["status"]
+
+    def test_08d_reimport_keeps_local_done_unless_source_cancels(self) -> None:
+        """Ein lokales done überlebt den erneuten Import, eine Absage der Quelle gewinnt."""
+        for status_lines in ("", "STATUS:CONFIRMED\r\n", "STATUS:TENTATIVE\r\n"):
+            with self.subTest(status_lines=status_lines):
+                self._import_status(status_lines)
+                (ev,) = kc.list_events(self.store, calendar="terminpilot")
+                kc.mark_event_done(self.store, ev["id"])
+                res, status = self._import_status(status_lines)
+                self.assertEqual((status, res["unchanged"], res["updated"]), ("done", 1, 0))
+        self.assertEqual(self._import_status("STATUS:CANCELLED\r\n")[1], "cancelled")
+        self.assertEqual(self._import_status("STATUS:CONFIRMED\r\n")[1], "planned")
+
+    def test_08e_extra_ics_property_never_overrides_the_source(self) -> None:
+        """Die X-Zeile ergänzt nur CONFIRMED; eine Absage oder ein fremder Wert bleibt unberührt."""
+        cases = {
+            "STATUS:CANCELLED\r\nX-KALENDER-STATUS:DONE\r\n": "cancelled",
+            "STATUS:CANCELLED\r\nX-KALENDER-STATUS:QUATSCH\r\n": "cancelled",
+            "STATUS:CONFIRMED\r\nX-KALENDER-STATUS:QUATSCH\r\n": "planned",
+            "X-KALENDER-STATUS:DONE\r\n": "done",
+        }
+        for status_lines, wanted in cases.items():
+            with self.subTest(status_lines=status_lines):
+                (ev,) = kc.parse_ics_events(self._ics(status_lines))
+                self.assertEqual(ev["status"], wanted)
+
+    def test_08f_status_applies_to_source_and_mirrors(self) -> None:
+        """Quelle und Spiegel tragen denselben Status, egal wo er gesetzt wird."""
+        src = kc.add_event(self.store, "Vorsorge", "2027-05-06", "09:00", 30, calendar_id="gesundheit")
+        other = kc.add_event(self.store, "Anderes", "2027-05-06", "11:00", 30, calendar_id="gesundheit")
+        mirror = kc.mirror_event(self.store, src, "user")["id"]
+
+        def statuses() -> dict[str, str]:
+            return {ev["id"]: ev["status"] for ev in kc.list_events(self.store)}
+
+        self.assertEqual(kc.mark_event_done(self.store, mirror)["linked_ids"], [src])
+        kc.sync_mirrors(self.store)
+        self.assertEqual(statuses(), {src: "done", mirror: "done", other: "planned"})
+        self.assertEqual(kc.mark_event_undone(self.store, src)["linked_ids"], [mirror])
+        self.assertEqual(statuses(), {src: "planned", mirror: "planned", other: "planned"})
+
+        kc.delete_event(self.store, src)
+        self.assertEqual(kc.mark_event_done(self.store, mirror)["linked_ids"], [])
+
+    def test_08g_old_foreign_status_values_are_migrated(self) -> None:
+        """Vor 0.3.1 unverändert importierte Werte tauchen wieder in den Filtern auf."""
+        old = {"completed": "done", "Confirmed": "planned", "needs-action": "planned", "CANCELLED": "cancelled"}
+        ids = {raw: kc.add_event(self.store, raw, "2027-05-07") for raw in old}
+        conn = sqlite3.connect(str(self.store))
+        conn.executemany("UPDATE events SET status = ? WHERE id = ?", list(ids.items()))
+        conn.commit()
+        conn.close()
+        got = {ev["title"]: ev["status"] for ev in kc.list_events(self.store)}
+        self.assertEqual(got, old)
+        self.assertEqual([ev["title"] for ev in kc.list_events(self.store, status="done")], ["completed"])
+
     def test_09_render_html_views_and_xss_escaping(self) -> None:
         """HTML-Kalenderblätter für month/week/day/year/range inkl. @media print & XSS-Schutz."""
         kc.add_event(

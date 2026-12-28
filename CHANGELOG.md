@@ -2,7 +2,7 @@
 
 ## [Unreleased] - 2026-12-28
 
-- `kalender` 0.3.2: events have a status separate from deletion (`done`, `undone`/`reopen`, `status`), and queries, exports and reports accept `--status`. ICS exports only use status values that RFC 5545 allows for events; a finished event additionally carries `X-KALENDER-STATUS:DONE` and keeps its status on re-import.
+- `kalender` 0.3.2: events have a status separate from deletion (`done`, `undone`/`reopen`, `status`), and queries, exports and reports accept `--status`. ICS exports only use status values that RFC 5545 allows for events; a finished event additionally carries `X-KALENDER-STATUS:DONE`. Importing a calendar again keeps a local `done` unless the source cancels the event. A status applies to an event and its mirrors together.
 - `game-design` 1.1.0: the concept template also asks about playing together, reasons to come back, saving, controls and display, languages, asset origins and fair income.
 - Docs: `mermaid-lint` (German and English) describes regex-based linters in general instead of pointing to a script that is not part of this repository.
 - Docs: `dev` (all language versions) describes further code tools in general and names `controlcenter_find_capability` as a way to find them.
