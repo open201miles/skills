@@ -4,8 +4,8 @@ version: 0.1.0
 type: expert
 author: open201miles
 created: 2026-06-22
-updated: 2026-11-09
-description: "当需要通过无界面（headless）快速扫描掌握软件项目全貌并路由至可用代码工具时使用（例如 '扫描项目状态'、'概览仓库架构'、'路由至代码工具'、/dev）。提供快速的代码仓库结构检查并精准对接 CodeCommander 与 ellmos-code-tools，无需独立存储。切勿用于多阶段自律开发循环（使用 dev/dev-soft-agent）。"
+updated: 2026-12-28
+description: "当需要通过无界面（headless）快速扫描掌握软件项目全貌并路由至可用代码工具时使用（例如 '扫描项目状态'、'概览仓库架构'、'路由至代码工具'、/dev）。提供快速的代码仓库结构检查并精准对接 CodeCommander 与其他本地安装的代码工具，无需独立存储。切勿用于多阶段自律开发循环（使用 dev/dev-soft-agent）。"
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -14,7 +14,7 @@ category: assist
 tags: [dev, coding, projekt-scan, ati, codecommander]
 language: zh
 status: active
-dependencies: {'tools': ['dev_core.py'], 'services': [], 'protocols': [], 'python': ['pathlib'], 'external': ['codecommander-mcp', 'ellmos-code-tools']}
+dependencies: {'tools': ['dev_core.py'], 'services': [], 'protocols': [], 'python': ['pathlib'], 'external': ['codecommander-mcp']}
 provenance: {'origin': 'bach', 'origin_path': 'system/agents/ati/ + system/agents/entwickler/', 'origin_version': 'n/a', 'origin_repo': 'github.com/ellmos-ai/bach', 'last_sync_from_origin': '2026-06-22', 'last_sync_to_origin': None, 'local_changes_since_sync': True}
 ---
 
@@ -41,12 +41,12 @@ BACH 的 ATI/entwickler 代理的继任者。包含两大任务：
 | "获取项目 X 的概览" | `dev_core.py scan <path>` |
 | "这是什么类型的项目 / 使用什么技术栈？" | `dev_core.py scan <path>` |
 | "分析此文件 / 重构" | → CodeCommander MCP |
-| "生成/检查 Python 代码" | → CodeCommander MCP / ellmos-code-tools |
+| "生成/检查 Python 代码" | → CodeCommander MCP / 其他本地安装的代码工具 |
 
 ## 工具生态（路由目标）
 
 - **CodeCommander MCP** (`.AI/.MCP/ellmos-codecommander-mcp`)：`cc_analyze_code`、`cc_analyze_methods`、`cc_extract_classes`、`cc_diagnose_imports`、`cc_runtime_import_diagnose`、`cc_generate_python_code`、`cc_check_indentation` 等。
-- **ellmos-code-tools** (`.AI/.MODULES/ellmos-code-tools`)：CLI 开发者工具（Structural-Edit、pycutter context、Method-Analyzer）。
+- **其他本地安装的代码工具**（例如通过 `controlcenter_find_capability` 查找）：CLI 开发者工具（Structural-Edit、pycutter context、Method-Analyzer）。
 - **FileCommander MCP**：跨大型文件树的文件/目录操作。
 
 ## CLI 入口点 (dev_core.py)
@@ -64,7 +64,7 @@ python dev_core.py scan /path/project  # structure + languages + markers
 
 ## 态度
 
-我们推荐 CodeCommander/ellmos-code-tools 作为编程工具，但如果用户更偏好其他工具（如 ruff/pylint/eslint），我们也保持开放态度。
+我们推荐 CodeCommander 作为编程工具，但如果用户更偏好其他工具（如 ruff/pylint/eslint），我们也保持开放态度。
 
 ## 隐私
 
@@ -74,9 +74,9 @@ python dev_core.py scan /path/project  # structure + languages + markers
 ## 相关资源
 
 - `assist/AGENTS.md` — 统一路由器
-- `.AI/.MCP/ellmos-codecommander-mcp` · `.AI/.MODULES/ellmos-code-tools`
+- `.AI/.MCP/ellmos-codecommander-mcp`
 
 ## 更新日志
 
 ### 0.1.0 (2026-06-22)
-- 初始版本。ATI/entwickler 的继任者：无头项目扫描 (stdlib) + 路由至 CodeCommander MCP / ellmos-code-tools。对用户中立，无存储。
+- 初始版本。ATI/entwickler 的继任者：无头项目扫描 (stdlib) + 路由至 CodeCommander MCP 及其他代码工具。对用户中立，无存储。

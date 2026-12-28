@@ -4,8 +4,8 @@ version: 0.1.0
 type: expert
 author: open201miles
 created: 2026-06-22
-updated: 2026-11-09
-description: "ヘッドレススキャンによってソフトウェアプロジェクトの開発状況を素早く把握し、適切なコーディングツールへ案内する場合に使用する（例：'プロジェクトをスキャン'、'リポジトリ構造の概要把握'、'コードツールへ誘導'、/dev）。独自の永続ストレージを持たず、迅速なプロジェクト構造分析とCodeCommanderやellmos-code-toolsへのルーティングを行う。自律的な開発ループ（dev/dev-soft-agent）には使用しない。"
+updated: 2026-12-28
+description: "ヘッドレススキャンによってソフトウェアプロジェクトの開発状況を素早く把握し、適切なコーディングツールへ案内する場合に使用する（例：'プロジェクトをスキャン'、'リポジトリ構造の概要把握'、'コードツールへ誘導'、/dev）。独自の永続ストレージを持たず、迅速なプロジェクト構造分析とCodeCommanderやその他のローカルにインストールされたコードツールへのルーティングを行う。自律的な開発ループ（dev/dev-soft-agent）には使用しない。"
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -14,7 +14,7 @@ category: assist
 tags: [dev, coding, projekt-scan, ati, codecommander]
 language: ja
 status: active
-dependencies: {'tools': ['dev_core.py'], 'services': [], 'protocols': [], 'python': ['pathlib'], 'external': ['codecommander-mcp', 'ellmos-code-tools']}
+dependencies: {'tools': ['dev_core.py'], 'services': [], 'protocols': [], 'python': ['pathlib'], 'external': ['codecommander-mcp']}
 provenance: {'origin': 'bach', 'origin_path': 'system/agents/ati/ + system/agents/entwickler/', 'origin_version': 'n/a', 'origin_repo': 'github.com/ellmos-ai/bach', 'last_sync_from_origin': '2026-06-22', 'last_sync_to_origin': None, 'local_changes_since_sync': True}
 ---
 
@@ -41,12 +41,12 @@ BACH の ATI/entwickler エージェントの後継。2つのタスクを実行�
 | 「プロジェクト X の概要を取得して」 | `dev_core.py scan <path>` |
 | 「これはどんなプロジェクト？ / 技術スタックは？」 | `dev_core.py scan <path>` |
 | 「このファイルを分析/リファクタリングして」 | → CodeCommander MCP |
-| 「Python コードを生成/チェックして」 | → CodeCommander MCP / ellmos-code-tools |
+| 「Python コードを生成/チェックして」 | → CodeCommander MCP / その他のローカルにインストールされたコードツール |
 
 ## ツールランドスケープ（ルーティング対象）
 
 - **CodeCommander MCP** (`.AI/.MCP/ellmos-codecommander-mcp`)：`cc_analyze_code`、`cc_analyze_methods`、`cc_extract_classes`、`cc_diagnose_imports`、`cc_runtime_import_diagnose`、`cc_generate_python_code`、`cc_check_indentation` など。
-- **ellmos-code-tools** (`.AI/.MODULES/ellmos-code-tools`)：CLI 開発ツール（Structural-Edit、pycutter context、Method-Analyzer）。
+- **その他のローカルにインストールされたコードツール**（例：`controlcenter_find_capability` で検索）：CLI 開発ツール（Structural-Edit、pycutter context、Method-Analyzer）。
 - **FileCommander MCP**：大規模ツリーでのファイル/ディレクトリ操作。
 
 ## CLI エントリーポイント (dev_core.py)
@@ -64,7 +64,7 @@ python dev_core.py scan /path/project  # structure + languages + markers
 
 ## スタンス
 
-コーディングツールとして CodeCommander/ellmos-code-tools を推奨しますが、ユーザーが他のツール（例: ruff/pylint/eslint）を希望する場合は柔軟に対応します。
+コーディングツールとして CodeCommander を推奨しますが、ユーザーが他のツール（例: ruff/pylint/eslint）を希望する場合は柔軟に対応します。
 
 ## プライバシー
 
@@ -74,9 +74,9 @@ python dev_core.py scan /path/project  # structure + languages + markers
 ## 関連リソース
 
 - `assist/AGENTS.md` — 統括ルーター
-- `.AI/.MCP/ellmos-codecommander-mcp` · `.AI/.MODULES/ellmos-code-tools`
+- `.AI/.MCP/ellmos-codecommander-mcp`
 
 ## 変更履歴
 
 ### 0.1.0 (2026-06-22)
-- 初版。ATI/entwickler の後継：ヘッドレスプロジェクトスキャン（標準ライブラリ） + CodeCommander MCP / ellmos-code-tools へのルーティング。ユーザー中立、ストアなし。
+- 初版。ATI/entwickler の後継：ヘッドレスプロジェクトスキャン（標準ライブラリ） + CodeCommander MCP とその他のコードツールへのルーティング。ユーザー中立、ストアなし。

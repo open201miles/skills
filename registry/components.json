@@ -87,9 +87,9 @@
       "type": "expert",
       "category": "assist",
       "path": "skills/assist/dev/SKILL.md",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "status": "active",
-      "description": "Verwenden, wenn ein schneller Entwickler-Überblick über ein Softwareprojekt via Headless-Scan benötigt wird und zum passenden Code-Werkzeug geroutet werden soll (z. B. 'Projekt scannen', 'Entwicklungsstand überblicken', 'CodeCommander ansteuern', /dev). Analysiert die Projektstruktur und verweist gezielt auf CodeCommander MCP und ellmos-code-tools ohne eigenen Datenspeicher. NICHT verwenden für tiefgreifende automatisierte Dev-Pipelines (dafür dev/dev-soft-agent).",
+      "description": "Verwenden, wenn ein schneller Entwickler-Überblick über ein Softwareprojekt via Headless-Scan benötigt wird und zum passenden Code-Werkzeug geroutet werden soll (z. B. 'Projekt scannen', 'Entwicklungsstand überblicken', 'CodeCommander ansteuern', /dev). Analysiert die Projektstruktur und verweist gezielt auf CodeCommander MCP und weitere lokal installierte Code-Werkzeuge ohne eigenen Datenspeicher. NICHT verwenden für tiefgreifende automatisierte Dev-Pipelines (dafür dev/dev-soft-agent).",
       "languages": [
         "de",
         "en",
@@ -104,43 +104,43 @@
           "language": "de",
           "path": "skills/assist/dev/SKILL.md",
           "title": "Dev — Entwickler-Assistent (ATI)",
-          "description": "Verwenden, wenn ein schneller Entwickler-Überblick über ein Softwareprojekt via Headless-Scan benötigt wird und zum passenden Code-Werkzeug geroutet werden soll (z. B. 'Projekt scannen', 'Entwicklungsstand überblicken', 'CodeCommander ansteuern', /dev). Analysiert die Projektstruktur und verweist gezielt auf CodeCommander MCP und ellmos-code-tools ohne eigenen Datenspeicher. NICHT verwenden für tiefgreifende automatisierte Dev-Pipelines (dafür dev/dev-soft-agent)."
+          "description": "Verwenden, wenn ein schneller Entwickler-Überblick über ein Softwareprojekt via Headless-Scan benötigt wird und zum passenden Code-Werkzeug geroutet werden soll (z. B. 'Projekt scannen', 'Entwicklungsstand überblicken', 'CodeCommander ansteuern', /dev). Analysiert die Projektstruktur und verweist gezielt auf CodeCommander MCP und weitere lokal installierte Code-Werkzeuge ohne eigenen Datenspeicher. NICHT verwenden für tiefgreifende automatisierte Dev-Pipelines (dafür dev/dev-soft-agent)."
         },
         {
           "language": "en",
           "path": "skills/assist/dev/SKILL.en.md",
           "title": "Dev — Developer Assistant (ATI) (English)",
-          "description": "Use when needing a quick developer overview of a software project via headless scan and routing to available coding tools (e.g. 'scan project status', 'overview repo structure', 'route to code tools', /dev). Provides fast project inspection and tool routing to CodeCommander and ellmos-code-tools without persistent storage. Do NOT use for autonomous multi-step development loops (use dev/dev-soft-agent)."
+          "description": "Use when needing a quick developer overview of a software project via headless scan and routing to available coding tools (e.g. 'scan project status', 'overview repo structure', 'route to code tools', /dev). Provides fast project inspection and tool routing to CodeCommander and other locally installed code tools without persistent storage. Do NOT use for autonomous multi-step development loops (use dev/dev-soft-agent)."
         },
         {
           "language": "es",
           "path": "skills/assist/dev/SKILL.es.md",
           "title": "Dev — Asistente de Desarrollo (ATI) (Español)",
-          "description": "Usar cuando se necesite una vista general rápida de desarrollo de un proyecto mediante escaneo sin interfaz y enrutar a las herramientas de código disponibles (ej. 'escanear estado del proyecto', 'analizar estructura del repo', 'enrutar a herramientas de código', /dev). Proporciona inspección rápida y direccionamiento hacia CodeCommander y ellmos-code-tools sin almacén persistente. NO usar para bucles de desarrollo autónomos (usar dev/dev-soft-agent)."
+          "description": "Usar cuando se necesite una vista general rápida de desarrollo de un proyecto mediante escaneo sin interfaz y enrutar a las herramientas de código disponibles (ej. 'escanear estado del proyecto', 'analizar estructura del repo', 'enrutar a herramientas de código', /dev). Proporciona inspección rápida y direccionamiento hacia CodeCommander y otras herramientas de código instaladas localmente sin almacén persistente. NO usar para bucles de desarrollo autónomos (usar dev/dev-soft-agent)."
         },
         {
           "language": "zh",
           "path": "skills/assist/dev/SKILL.zh.md",
           "title": "Dev — 开发者助手 (ATI) (中文)",
-          "description": "当需要通过无界面（headless）快速扫描掌握软件项目全貌并路由至可用代码工具时使用（例如 '扫描项目状态'、'概览仓库架构'、'路由至代码工具'、/dev）。提供快速的代码仓库结构检查并精准对接 CodeCommander 与 ellmos-code-tools，无需独立存储。切勿用于多阶段自律开发循环（使用 dev/dev-soft-agent）。"
+          "description": "当需要通过无界面（headless）快速扫描掌握软件项目全貌并路由至可用代码工具时使用（例如 '扫描项目状态'、'概览仓库架构'、'路由至代码工具'、/dev）。提供快速的代码仓库结构检查并精准对接 CodeCommander 与其他本地安装的代码工具，无需独立存储。切勿用于多阶段自律开发循环（使用 dev/dev-soft-agent）。"
         },
         {
           "language": "ja",
           "path": "skills/assist/dev/SKILL.ja.md",
           "title": "Dev — 開発者アシスタント (ATI) (日本語)",
-          "description": "ヘッドレススキャンによってソフトウェアプロジェクトの開発状況を素早く把握し、適切なコーディングツールへ案内する場合に使用する（例：'プロジェクトをスキャン'、'リポジトリ構造の概要把握'、'コードツールへ誘導'、/dev）。独自の永続ストレージを持たず、迅速なプロジェクト構造分析とCodeCommanderやellmos-code-toolsへのルーティングを行う。自律的な開発ループ（dev/dev-soft-agent）には使用しない。"
+          "description": "ヘッドレススキャンによってソフトウェアプロジェクトの開発状況を素早く把握し、適切なコーディングツールへ案内する場合に使用する（例：'プロジェクトをスキャン'、'リポジトリ構造の概要把握'、'コードツールへ誘導'、/dev）。独自の永続ストレージを持たず、迅速なプロジェクト構造分析とCodeCommanderやその他のローカルにインストールされたコードツールへのルーティングを行う。自律的な開発ループ（dev/dev-soft-agent）には使用しない。"
         },
         {
           "language": "ru",
           "path": "skills/assist/dev/SKILL.ru.md",
           "title": "Dev — Ассистент разработчика (ATI) (Русский)",
-          "description": "Используйте для быстрого обзора программного проекта разработчиком с помощью headless-сканирования и маршрутизации к инструментам кодинга (например, 'сканировать проект', 'обзор структуры репозитория', 'направить к инструментам кода', /dev). Обеспечивает быстрый анализ структуры и маршрутизацию к CodeCommander и ellmos-code-tools без собственного хранилища. НЕ используйте для автономных циклов разработки (используйте dev/dev-soft-agent)."
+          "description": "Используйте для быстрого обзора программного проекта разработчиком с помощью headless-сканирования и маршрутизации к инструментам кодинга (например, 'сканировать проект', 'обзор структуры репозитория', 'направить к инструментам кода', /dev). Обеспечивает быстрый анализ структуры и маршрутизацию к CodeCommander и другим локально установленным инструментам кода без собственного хранилища. НЕ используйте для автономных циклов разработки (используйте dev/dev-soft-agent)."
         },
         {
           "language": "fr",
           "path": "skills/assist/dev/SKILL.fr.md",
           "title": "Dev — Assistant développeur (ATI)",
-          "description": "Utiliser pour obtenir un aperçu rapide d'un projet logiciel via analyse headless et orienter vers les bons outils de développement (ex. 'scanner le projet', 'état du projet', 'lancer CodeCommander', /dev). Analyse la structure et route vers CodeCommander MCP et ellmos-code-tools sans stockage propre. NE PAS utiliser pour des pipelines de développement automatisés avancés (utiliser dev/dev-soft-agent)."
+          "description": "Utiliser pour obtenir un aperçu rapide d'un projet logiciel via analyse headless et orienter vers les bons outils de développement (ex. 'scanner le projet', 'état du projet', 'lancer CodeCommander', /dev). Analyse la structure et route vers CodeCommander MCP et d'autres outils de code installés localement sans stockage propre. NE PAS utiliser pour des pipelines de développement automatisés avancés (utiliser dev/dev-soft-agent)."
         }
       ]
     },
@@ -4143,7 +4143,7 @@
       "type": "skill",
       "category": "infrastructure",
       "path": "skills/infrastructure/backup/SKILL.md",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "active",
       "description": "Plant, spiegelt, verifiziert, stellt wieder her oder archiviert Dateien explizit über den fail-closed mac-backup-Kern. Für die eigenen hostübergreifenden Backup-Jobs des Nutzers verwenden; nicht für allgemeine Cloud-Synchronisation oder beiläufiges Dateikopieren.",
       "languages": [

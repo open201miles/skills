@@ -4,8 +4,8 @@ version: 0.1.1
 type: expert
 author: open201miles
 created: 2026-06-22
-updated: 2026-11-22
-description: "Utiliser pour obtenir un aperçu rapide d'un projet logiciel via analyse headless et orienter vers les bons outils de développement (ex. 'scanner le projet', 'état du projet', 'lancer CodeCommander', /dev). Analyse la structure et route vers CodeCommander MCP et ellmos-code-tools sans stockage propre. NE PAS utiliser pour des pipelines de développement automatisés avancés (utiliser dev/dev-soft-agent)."
+updated: 2026-12-28
+description: "Utiliser pour obtenir un aperçu rapide d'un projet logiciel via analyse headless et orienter vers les bons outils de développement (ex. 'scanner le projet', 'état du projet', 'lancer CodeCommander', /dev). Analyse la structure et route vers CodeCommander MCP et d'autres outils de code installés localement sans stockage propre. NE PAS utiliser pour des pipelines de développement automatisés avancés (utiliser dev/dev-soft-agent)."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -14,7 +14,7 @@ category: assist
 tags: [dev, coding, projekt-scan, ati, codecommander]
 language: fr
 status: active
-dependencies: {'tools': ['dev_core.py'], 'services': [], 'protocols': [], 'python': ['pathlib'], 'external': ['codecommander-mcp', 'ellmos-code-tools']}
+dependencies: {'tools': ['dev_core.py'], 'services': [], 'protocols': [], 'python': ['pathlib'], 'external': ['codecommander-mcp']}
 provenance: {'origin': 'bach', 'origin_path': 'system/agents/ati/ + system/agents/entwickler/', 'origin_version': 'n/a', 'origin_repo': 'github.com/ellmos-ai/bach', 'last_sync_from_origin': '2026-06-22', 'last_sync_to_origin': None, 'local_changes_since_sync': True}
 ---
 
@@ -42,14 +42,15 @@ Successeur de l'agent ATI/entwickler de BACH. Deux missions :
 | « Donne-moi une vue d'ensemble du projet X » | `dev_core.py scan <pfad>` |
 | « Quel est ce projet / quelle stack ? » | `dev_core.py scan <pfad>` |
 | « Analyse ce fichier / refactorise » | → CodeCommander-MCP |
-| « Génère/vérifie du code Python » | → CodeCommander-MCP / ellmos-code-tools |
+| « Génère/vérifie du code Python » | → CodeCommander-MCP / autres outils de code installés localement |
 
 ## Paysage d'outils (cibles de routage)
 
 - **CodeCommander-MCP** (`.AI/.MCP/ellmos-codecommander-mcp`) : `cc_analyze_code`,
   `cc_analyze_methods`, `cc_extract_classes`, `cc_diagnose_imports`,
   `cc_runtime_import_diagnose`, `cc_generate_python_code`, `cc_check_indentation`, etc.
-- **ellmos-code-tools** (`.AI/.MODULES/ellmos-code-tools`) : outils CLI de
+- **Autres outils de code installés localement**, à trouver par exemple avec
+  `controlcenter_find_capability` : outils CLI de
   développement (Structural-Edit, contexte pycutter, Method-Analyzer).
 - **FileCommander-MCP** : opérations sur fichiers et répertoires sur de grandes arborescences.
 
@@ -69,7 +70,7 @@ Aucun stockage. Analyse et routage uniquement.
 
 ## Posture
 
-Nous recommandons CodeCommander/ellmos-code-tools comme outils de développement, mais
+Nous recommandons CodeCommander comme outil de développement, mais
 restons ouverts à d'autres (p. ex. ruff/pylint/eslint) si l'utilisateur le préfère.
 
 ## Confidentialité
@@ -80,7 +81,7 @@ restons ouverts à d'autres (p. ex. ruff/pylint/eslint) si l'utilisateur le pré
 ## Ressources associées
 
 - `assist/AGENTS.md` — Routeur principal
-- `.AI/.MCP/ellmos-codecommander-mcp` · `.AI/.MODULES/ellmos-code-tools`
+- `.AI/.MCP/ellmos-codecommander-mcp`
 
 ## Journal des modifications
 
@@ -89,4 +90,4 @@ restons ouverts à d'autres (p. ex. ruff/pylint/eslint) si l'utilisateur le pré
 
 ### 0.1.0 (2026-06-22)
 - Version initiale. Successeur d'ATI/entwickler : analyse de projet headless (stdlib) +
-  routage vers CodeCommander-MCP / ellmos-code-tools. Neutre envers l'utilisateur, sans stockage.
+  routage vers CodeCommander-MCP et d'autres outils de code. Neutre envers l'utilisateur, sans stockage.
