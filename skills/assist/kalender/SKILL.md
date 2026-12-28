@@ -1,10 +1,10 @@
 ---
 name: kalender
-version: 0.3.1
+version: 0.3.2
 type: assist
 author: open201miles
 created: 2026-06-22
-updated: 2026-12-25
+updated: 2026-12-29
 description: "Verwenden, wenn Termine, getrennte Kalender-Silos, TerminPilot-/ICS-Importe oder grafische Kalenderblätter und Berichte (HTML/PDF/MD/TXT/ICS) verwaltet, gespiegelt oder abgefragt werden sollen (z. B. 'Termin eintragen', 'Arzttermine 2027 als PDF', /kalender). NICHT verwenden für reine Projekt-Meilenstein-Planung (dafür dev/dev-cycle)."
 standalone: true
 anthropic_compatible: true
@@ -193,6 +193,7 @@ python kalender_core.py check-config [--repair] [--json]
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 0.3.2 | 2026-12-29 | ICS-Export: Erledigte Termine tragen den gültigen Wert `STATUS:CONFIRMED` und zusätzlich `X-KALENDER-STATUS:DONE`, vorher das für Termine unzulässige `COMPLETED`. Der Import versteht beides. |
 | 0.3.1 | 2026-12-25 | Terminstatus getrennt von `delete`: neue Befehle `done`, `undone`/`reopen`, `status <planned\|done\|cancelled\|tentative>`, optionaler `--status <all\|open\|planned\|done\|cancelled\|tentative>`-Filter für alle Abfragen/Exporte/Berichte, Status-Marker & Badges in Text/MD/HTML/PDF sowie RFC-5545-`STATUS`-Mapping (`COMPLETED` ↔ `done`) |
 | 0.3.0 | 2026-11-27 | Externe Konfiguration (`kalender-config.json`) mit Selbstheilung (`check-config --repair`, `.corrupt.<ts>.bak`) sowie austauschbare Ausgabe-Vorlagen (`templates/*.template.{html,md,txt}`) eingeführt |
 | 0.2.0 | 2026-11-27 | Multi-Kalender-Silos (`calendars` + additive `events`-Migration), Silo-Operationen (`mirror`, `sync-mirrors`, `transfer`, `clone`), idempotenter TerminPilot-/ICS-Import (`import-ics`), erweiterte Zeitraumabfragen (`day`, `year`, `range`, `--json`) sowie Berichts- & Kalenderblatt-Generator (`html`, `pdf`, `md`, `txt`, `ics`) |

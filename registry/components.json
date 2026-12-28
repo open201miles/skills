@@ -528,7 +528,7 @@
       "type": "assist",
       "category": "assist",
       "path": "skills/assist/kalender/SKILL.md",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "stable",
       "description": "Verwenden, wenn Termine, getrennte Kalender-Silos, TerminPilot-/ICS-Importe oder grafische Kalenderblätter und Berichte (HTML/PDF/MD/TXT/ICS) verwaltet, gespiegelt oder abgefragt werden sollen (z. B. 'Termin eintragen', 'Arzttermine 2027 als PDF', /kalender). NICHT verwenden für reine Projekt-Meilenstein-Planung (dafür dev/dev-cycle).",
       "languages": [
@@ -3548,7 +3548,7 @@
       "type": "skill",
       "category": "game-dev",
       "path": "skills/game-dev/game-design/SKILL.md",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "status": "active",
       "description": "How game development works as a process — roles, subtasks, workflows and role descriptions, especially (but not only) for Roblox. Use this skill when it's about the ORGANIZATION of game dev rather than concrete code: Which roles exist (Creative Director, Engineer, Artist, Polish/Audio, Business, QA-Tester, Game Critic)? Who does which subtask? What does a development chain (concept → backend → frontend → polish → test) look like? How do you write a Game Design Document / KONZEPT.md? How do several (AI) agents divide up a game? Also trigger on \"plan a new game\", \"create Game Design Document\", \"which roles do I need for my game\", \"development workflow for a game\", \"who tests the game\", \"structure a game idea\", \"Roblox genre/monetization\".",
       "languages": [

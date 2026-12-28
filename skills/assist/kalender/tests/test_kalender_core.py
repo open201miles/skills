@@ -320,6 +320,55 @@ class KalenderCoreV02Tests(unittest.TestCase):
         imp = kc.import_ics(fresh_store, ics_out, calendar_id="gesundheit", raw_text=True)
         self.assertEqual(imp["imported"], 1)
 
+    def test_08b_status_is_separate_from_delete_and_filterable(self) -> None:
+        """done/undone/status ändern nur den Status; --status filtert die Abfragen."""
+        ids = {
+            title: kc.add_event(self.store, title, "2027-05-03", "10:00", 30)
+            for title in ("Offen", "Fertig", "Abgesagt", "Vielleicht")
+        }
+        self.assertEqual(kc.mark_event_done(self.store, ids["Fertig"])["old_status"], "planned")
+        kc.set_event_status(self.store, ids["Abgesagt"], "cancelled")
+        kc.set_event_status(self.store, ids["Vielleicht"], "tentative")
+
+        def titles(status: str) -> set[str]:
+            return {ev["title"] for ev in kc.list_events(self.store, status=status)}
+
+        self.assertEqual(titles("all"), set(ids))
+        self.assertEqual(titles("open"), {"Offen", "Vielleicht"})
+        self.assertEqual(titles("done"), {"Fertig"})
+        self.assertEqual(titles("cancelled"), {"Abgesagt"})
+
+        kc.mark_event_undone(self.store, ids["Fertig"])
+        self.assertEqual(titles("done"), set())
+        with self.assertRaises(ValueError):
+            kc.set_event_status(self.store, ids["Offen"], "weg")
+        with self.assertRaises(ValueError):
+            kc.mark_event_done(self.store, "gibt-es-nicht")
+        with self.assertRaises(ValueError):
+            kc.list_events(self.store, status="weg")
+
+    def test_08c_ics_status_is_valid_and_survives_roundtrip(self) -> None:
+        """VEVENT kennt kein COMPLETED; der Status bleibt beim Wiedereinlesen trotzdem erhalten."""
+        wanted = {"A": "planned", "B": "done", "C": "cancelled", "D": "tentative"}
+        for title, status in wanted.items():
+            event_id = kc.add_event(self.store, title, "2027-05-04", "10:00", 30)
+            kc.set_event_status(self.store, event_id, status)
+
+        ics_out = kc.export_ics(self.store, calendar="all")
+        exported = {line[7:] for line in ics_out.splitlines() if line.startswith("STATUS:")}
+        self.assertEqual(exported, {"CONFIRMED", "CANCELLED", "TENTATIVE"})
+
+        fresh_store = self.tmp_path / "status.db"
+        kc.import_ics(fresh_store, ics_out, calendar_id="user", raw_text=True)
+        got = {ev["title"]: ev["status"] for ev in kc.list_events(fresh_store)}
+        self.assertEqual(got, wanted)
+
+        foreign = ics_out.replace("STATUS:CONFIRMED\r\nX-KALENDER-STATUS:DONE", "STATUS:COMPLETED")
+        self.assertIn("STATUS:COMPLETED", foreign)
+        self.assertEqual(
+            {ev["title"]: ev["status"] for ev in kc.parse_ics_events(foreign)}["B"], "done"
+        )
+
     def test_09_render_html_views_and_xss_escaping(self) -> None:
         """HTML-Kalenderblätter für month/week/day/year/range inkl. @media print & XSS-Schutz."""
         kc.add_event(
@@ -519,7 +568,7 @@ class KalenderCoreV02Tests(unittest.TestCase):
 
         rc, out, _ = self._run_cli("check-backend", "--json")
         self.assertEqual(rc, 0)
-        self.assertEqual(json.loads(out)["core_version"], "0.3.1")
+        self.assertEqual(json.loads(out)["core_version"], "0.3.2")
 
     def test_15_stdlib_only_and_public_privacy_cleanliness(self) -> None:
         """Stellt sicher, dass keine Fremdpakete oder privaten Host-/Pfaddaten im Skill liegen."""
@@ -589,7 +638,7 @@ class KalenderCoreV02Tests(unittest.TestCase):
         rc, out, _ = self._run_cli("check-config", "--json")
         self.assertEqual(rc, 0)
         parsed = json.loads(out)
-        self.assertEqual(parsed["core_version"], "0.3.1")
+        self.assertEqual(parsed["core_version"], "0.3.2")
         self.assertEqual(parsed["config"]["skill"], "kalender")
 
 

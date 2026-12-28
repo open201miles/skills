@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
 """
-kalender_core.py — Lokaler Multi-Silo-Kalender & Berichtsgenerator (v0.3.1).
+kalender_core.py — Lokaler Multi-Silo-Kalender & Berichtsgenerator (v0.3.2).
 
 Eigenschaften:
   - Lokaler SQLite-Store (`store.db`, überschreibbar per `--store` oder `KALENDER_STORE`)
@@ -40,7 +40,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any, Mapping, Optional
 
-__version__ = "0.3.1"
+__version__ = "0.3.2"
 
 # ---------------------------------------------------------------------------
 # Pfade, Konfiguration (Selbstheilung) & Präferenzen
@@ -64,7 +64,7 @@ DEFAULT_CALENDARS: tuple[tuple[str, str, str, str, str, int], ...] = (
 _DEFAULT_KALENDER_CONFIG: dict[str, Any] = {
     "schema": "ocean.skill-config.v2",
     "skill": "kalender",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "self_healing": {
         "enabled": True,
         "backup_suffix": ".corrupt.<ts>.bak",
@@ -289,9 +289,12 @@ STATUS_MARKERS: dict[str, str] = {
     "cancelled": "[~]",
     "tentative": "[?]",
 }
+# RFC 5545 (3.8.1.11) erlaubt für VEVENT nur TENTATIVE, CONFIRMED und CANCELLED.
+# "Erledigt" steht deshalb zusätzlich in einer eigenen X-Eigenschaft.
+ICS_STATUS_PROPERTY = "X-KALENDER-STATUS"
 STATUS_TO_ICS: dict[str, str] = {
     "planned": "CONFIRMED",
-    "done": "COMPLETED",
+    "done": "CONFIRMED",
     "cancelled": "CANCELLED",
     "tentative": "TENTATIVE",
 }
@@ -1234,7 +1237,8 @@ def parse_ics_events(ics_text: str) -> list[dict[str, Any]]:
                 rrule = props["RRULE"][0].strip() if "RRULE" in props else None
                 cats_raw = _unescape_ics(props["CATEGORIES"][0]).strip() if "CATEGORIES" in props else ""
                 first_cat = cats_raw.split(",")[0].strip().lower() if cats_raw else None
-                raw_status = props["STATUS"][0].strip().lower() if "STATUS" in props else "planned"
+                status_prop = ICS_STATUS_PROPERTY if ICS_STATUS_PROPERTY in props else "STATUS"
+                raw_status = props[status_prop][0].strip().lower() if status_prop in props else "planned"
 
                 events.append({
                     "title": summary,
@@ -1431,6 +1435,8 @@ def _events_to_ics(events: list[dict[str, Any]]) -> str:
         lines.append(f"CATEGORIES:{','.join(_escape_ics(c) for c in cats)}")
         ev_status = _normalize_event_status(ev.get("status"))
         lines.append(f"STATUS:{STATUS_TO_ICS.get(ev_status, 'CONFIRMED')}")
+        if ev_status == "done":
+            lines.append(f"{ICS_STATUS_PROPERTY}:DONE")
         if ev.get("location"):
             lines.append(f"LOCATION:{_escape_ics(str(ev['location']))}")
         if ev.get("description"):
