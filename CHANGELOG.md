@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased] - 2026-12-28
+
+- Docs: `mermaid-lint` (German and English) describes regex-based linters in general instead of pointing to a script that is not part of this repository.
+
 ## [Unreleased] - 2026-12-24
 
 - **New skill `decision-permission`:** an agent asks for several permissions in one clickable form and gets the answer exactly once. No preselection and no "allow all"; deleting, money, publishing, messages and access rights can only be allowed one by one. Answers are bound to session, deadline and the unchanged form.

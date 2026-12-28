@@ -153,8 +153,7 @@ the syntax check runs without it.
 
 ## Related
 
-- `_tools/lint_mermaid.py` in GithubBot: older regex-based linter with `--fix`. It
-  repairs known patterns automatically but **does not know about reserved words** and
-  does not replace this skill. Sensible order: `mermaid_lint.mjs` to diagnose, then
-  `lint_mermaid.py --fix` for bulk patterns, then lint again.
+- Regex-based linters with automatic fixes: they repair known patterns but **do not know
+  about reserved words** and do not replace this skill. Sensible order: `mermaid_lint.mjs`
+  to diagnose, then fix the bulk patterns, then lint again.
 - `github-repo-care`: the overall protocol for repository care and publication.
