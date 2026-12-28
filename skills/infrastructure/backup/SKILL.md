@@ -1,10 +1,10 @@
 ---
 name: backup
-version: 1.0.0
+version: 1.0.1
 type: skill
 author: User
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-12-28
 description: Plant, spiegelt, verifiziert, stellt wieder her oder archiviert Dateien explizit über den fail-closed mac-backup-Kern. Für die eigenen hostübergreifenden Backup-Jobs des Nutzers verwenden; nicht für allgemeine Cloud-Synchronisation oder beiläufiges Dateikopieren.
 visibility: public
 language: de
@@ -14,7 +14,7 @@ bach_compatible: false
 bach_origin: false
 provenance:
   origin: "custom"
-  origin_repo: "github.com/ellmos-ai/mac-backup"
+  origin_repo: null
   last_sync_from_origin: "2026-08-24"
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -24,7 +24,8 @@ provenance:
 
 # Backup
 
-Die installierte `mac-backup`-CLI als einzige Transfer-Implementierung verwenden. Den Ablauf nicht
+Die installierte `mac-backup`-CLI als einzige Transfer-Implementierung verwenden. Sie gehört nicht zu
+diesem Skill und wird separat bereitgestellt; fehlt sie, das melden und anhalten. Den Ablauf nicht
 mit rohem `scp`, `rsync`, SSHFS, Explorer-Aktionen oder Ad-hoc-Löschung nachbauen.
 
 ## Anfrage routen
@@ -60,6 +61,9 @@ Restore-Test beide bestanden haben. Geheimnisse, echte Job-Dateien, lokale Anker
 Nutzer-Dateinamen aus Tickets, Git und OneDrive heraushalten.
 
 ## Changelog
+
+### 1.0.1 (2026-12-28)
+- Hinweis ergänzt: Die `mac-backup`-CLI wird separat bereitgestellt.
 
 ### 1.0.0 (2026-08-24)
 - Neutralisierte Kopie des `~/.claude/skills/backup/`-Deployment-Masters, in die kategorisierte

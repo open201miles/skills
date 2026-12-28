@@ -6,7 +6,7 @@ dev_core.py — Headless Projekt-Scan (ATI-Fähigkeit), stdlib-only.
 
 Inspiriert von: BACH ATI/entwickler-Agent (Projekt-Scan / Tool-Integration)
 Zweck: Schneller, tokensparender Überblick über ein Code-Projekt, bevor das
-LLM die eigentlichen Coding-Werkzeuge (CodeCommander-MCP, ellmos-code-tools)
+LLM die eigentlichen Coding-Werkzeuge (CodeCommander-MCP, lokale CLI-Tools)
 einsetzt. KEIN Store, kein BACH-Import.
 
 Verwendung:
@@ -98,7 +98,7 @@ def scan_text(root: Path) -> str:
     lines += [f"  {name}" for name in s["top_level"]]
     lines.append("")
     lines.append("Nächste Werkzeuge: CodeCommander-MCP (cc_analyze_code, cc_extract_classes,")
-    lines.append("cc_diagnose_imports, cc_runtime_import_diagnose) · ellmos-code-tools (CLI).")
+    lines.append("cc_diagnose_imports, cc_runtime_import_diagnose) · lokale CLI-Tools.")
     return "\n".join(lines)
 
 

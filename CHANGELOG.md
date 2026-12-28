@@ -3,6 +3,8 @@
 ## [Unreleased] - 2026-12-28
 
 - Docs: `mermaid-lint` (German and English) describes regex-based linters in general instead of pointing to a script that is not part of this repository.
+- Docs: `dev` (all language versions) describes further code tools in general and names `controlcenter_find_capability` as a way to find them.
+- Docs: `backup` (German and English) says that the `mac-backup` CLI is provided separately and what to do if it is missing.
 
 ## [Unreleased] - 2026-12-24
 

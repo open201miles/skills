@@ -4,8 +4,8 @@ version: 0.1.0
 type: expert
 author: open201miles
 created: 2026-06-22
-updated: 2026-11-09
-description: "Используйте для быстрого обзора программного проекта разработчиком с помощью headless-сканирования и маршрутизации к инструментам кодинга (например, 'сканировать проект', 'обзор структуры репозитория', 'направить к инструментам кода', /dev). Обеспечивает быстрый анализ структуры и маршрутизацию к CodeCommander и ellmos-code-tools без собственного хранилища. НЕ используйте для автономных циклов разработки (используйте dev/dev-soft-agent)."
+updated: 2026-12-28
+description: "Используйте для быстрого обзора программного проекта разработчиком с помощью headless-сканирования и маршрутизации к инструментам кодинга (например, 'сканировать проект', 'обзор структуры репозитория', 'направить к инструментам кода', /dev). Обеспечивает быстрый анализ структуры и маршрутизацию к CodeCommander и другим локально установленным инструментам кода без собственного хранилища. НЕ используйте для автономных циклов разработки (используйте dev/dev-soft-agent)."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -14,7 +14,7 @@ category: assist
 tags: [dev, coding, projekt-scan, ati, codecommander]
 language: ru
 status: active
-dependencies: {'tools': ['dev_core.py'], 'services': [], 'protocols': [], 'python': ['pathlib'], 'external': ['codecommander-mcp', 'ellmos-code-tools']}
+dependencies: {'tools': ['dev_core.py'], 'services': [], 'protocols': [], 'python': ['pathlib'], 'external': ['codecommander-mcp']}
 provenance: {'origin': 'bach', 'origin_path': 'system/agents/ati/ + system/agents/entwickler/', 'origin_version': 'n/a', 'origin_repo': 'github.com/ellmos-ai/bach', 'last_sync_from_origin': '2026-06-22', 'last_sync_to_origin': None, 'local_changes_since_sync': True}
 ---
 
@@ -41,12 +41,12 @@ provenance: {'origin': 'bach', 'origin_path': 'system/agents/ati/ + system/agent
 | "Получи обзор проекта X" | `dev_core.py scan <path>` |
 | "Что это за проект / какой стек?" | `dev_core.py scan <path>` |
 | "Проанализируй этот файл / сделай рефакторинг" | → CodeCommander MCP |
-| "Сгенерируй/проверь код на Python" | → CodeCommander MCP / ellmos-code-tools |
+| "Сгенерируй/проверь код на Python" | → CodeCommander MCP / другие локально установленные инструменты кода |
 
 ## Ландшафт инструментов (Цели маршрутизации)
 
 - **CodeCommander MCP** (`.AI/.MCP/ellmos-codecommander-mcp`): `cc_analyze_code`, `cc_analyze_methods`, `cc_extract_classes`, `cc_diagnose_imports`, `cc_runtime_import_diagnose`, `cc_generate_python_code`, `cc_check_indentation` и т. д.
-- **ellmos-code-tools** (`.AI/.MODULES/ellmos-code-tools`): Инструменты разработки CLI (Structural-Edit, pycutter context, Method-Analyzer).
+- **Другие локально установленные инструменты кода**, например, найденные через `controlcenter_find_capability`: Инструменты разработки CLI (Structural-Edit, pycutter context, Method-Analyzer).
 - **FileCommander MCP**: Операции с файлами и каталогами в больших деревьях.
 
 ## Точка входа CLI (dev_core.py)
@@ -64,7 +64,7 @@ python dev_core.py scan /path/project  # structure + languages + markers
 
 ## Подход
 
-Мы рекомендуем CodeCommander/ellmos-code-tools в качестве инструментов разработки, но открыты для использования других (например, ruff/pylint/eslint), если пользователь предпочитает их.
+Мы рекомендуем CodeCommander в качестве инструмента разработки, но открыты для использования других (например, ruff/pylint/eslint), если пользователь предпочитает их.
 
 ## Конфиденциальность
 
@@ -74,9 +74,9 @@ python dev_core.py scan /path/project  # structure + languages + markers
 ## Связанные ресурсы
 
 - `assist/AGENTS.md` — Главный маршрутизатор
-- `.AI/.MCP/ellmos-codecommander-mcp` · `.AI/.MODULES/ellmos-code-tools`
+- `.AI/.MCP/ellmos-codecommander-mcp`
 
 ## История изменений
 
 ### 0.1.0 (2026-06-22)
-- Начальная версия. Преемник ATI/entwickler: автономное сканирование проекта (стандартная библиотека) + маршрутизация к CodeCommander MCP / ellmos-code-tools. Нейтрален к пользователю, без хранилища.
+- Начальная версия. Преемник ATI/entwickler: автономное сканирование проекта (стандартная библиотека) + маршрутизация к CodeCommander MCP и другим инструментам кода. Нейтрален к пользователю, без хранилища.
