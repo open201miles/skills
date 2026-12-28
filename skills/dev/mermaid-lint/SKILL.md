@@ -151,8 +151,8 @@ noetig — die Syntaxpruefung laeuft ohne ihn.
 
 ## Verwandt
 
-- `_tools/lint_mermaid.py` im GithubBot: aelterer regexbasierter Linter mit `--fix`.
-  Er repariert bekannte Muster automatisch, **kennt aber keine reservierten Woerter**
-  und ersetzt diesen Skill nicht. Sinnvolle Reihenfolge: erst `mermaid_lint.mjs` zur
-  Diagnose, dann ggf. `lint_mermaid.py --fix` fuer die Massenmuster, dann erneut linten.
+- Regexbasierte Linter mit automatischer Korrektur: Sie reparieren bekannte Muster,
+  **kennen aber keine reservierten Woerter** und ersetzen diesen Skill nicht. Sinnvolle
+  Reihenfolge: erst `mermaid_lint.mjs` zur Diagnose, dann die Massenmuster korrigieren,
+  dann erneut linten.
 - `github-repo-care`: Gesamtprotokoll fuer Repo-Pflege und Veroeffentlichung.
