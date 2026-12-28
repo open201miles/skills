@@ -1,10 +1,10 @@
 ---
 name: game-design
-version: 1.0.0
+version: 1.1.0
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-06-17
-updated: 2026-06-17
+updated: 2026-12-23
 description: 游戏开发作为流程的工作方式——角色、子任务、工作流和角色描述，特别是（但不限于）针对 Roblox。当关乎游戏开发的组织结构而非具体代码时使用此 skill：存在哪些角色（Creative Director、Engineer、Artist、Polish/Audio、Business、QA-Tester、Game Critic）？谁负责哪项子任务？开发链（概念 → 后端 → 前端 → 磨光 polish → 测试）是怎样的？如何撰写游戏设计文档 Game Design Document / KONZEPT.md？多个（AI）智能体如何分工完成一款游戏？在涉及“计划新游戏”、“创建 Game Design Document”、“我的游戏需要哪些角色”、“游戏开发工作流”、“谁来测试游戏”、“结构化游戏创意”、“Roblox 类型/变现”时触发。
 standalone: true
 anthropic_compatible: true
@@ -82,7 +82,12 @@ Creative Director (plans feature) → Engineer (backend) → Artist (frontend/as
 - **核心机制** — **最多 3–4 个**（聚焦才能保证质量）。
 - **游戏循环（Gameplay loop）** — 玩家每分钟的循环体验。
 - **游戏模式 / 时间格式** — 若相关。
-- **变现** — gamepasses、开发者产品、战斗通行证、商店。
+- **一起玩** — 模式、每个服务器的人数及理由、单人游玩与中途加入。
+- **再次回来的理由** — 一到两个；错过一天不会有任何损失。
+- **保存哪些内容** — 逐项说明何时保存、崩溃会损失什么。
+- **操作与界面** — 使用游戏世界的语言，而不是千篇一律的方框；手机优先。
+- **语言**与**素材来源** — 从一开始就考虑，而不是临近发布。
+- **收入** — 哪些免费、哪些可以购买：外观、礼物、建筑地块。不卖游戏优势，不做付费抽奖，不制造时间压力。经委托方批准后才开启购买。
 - **技术** — 技术栈（Rojo/框架）、粗略架构。
 - **下一步** — 实现清单。
 - **已知 Bug / 待解决问题**。
@@ -112,6 +117,9 @@ Creative Director (plans feature) → Engineer (backend) → Artist (frontend/as
 - 参考流水线（若可用）：`<your Roblox project pipeline>`（`AGENT_ROLES.md`、`GUIDE.md`、`IDEAS.md`、市场分析）。
 
 ## 变更日志
+
+### 1.1.0 (2026-12-23)
+- 概念模板新增：回访理由、保存、多人游戏、界面、语言、素材来源与收入。
 
 ### 1.0.0 (2026-06-17)
 - 初始版本。通用角色/工作流框架，萃取自 `.ROBLOX/AGENT_ROLES.md` 与 `GUIDE.md`，用户中立（无特定项目组合）。

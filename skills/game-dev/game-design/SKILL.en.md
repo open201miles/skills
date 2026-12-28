@@ -1,10 +1,10 @@
 ---
 name: game-design
-version: 1.0.0
+version: 1.1.0
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-06-17
-updated: 2026-06-17
+updated: 2026-12-23
 description: "How game development works as a process — roles, subtasks, workflows and role descriptions, especially (but not only) for Roblox. Use this skill when it's about the ORGANIZATION of game dev rather than concrete code: Which roles exist (Creative Director, Engineer, Artist, Polish/Audio, Business, QA-Tester, Game Critic)? Who does which subtask? What does a development chain (concept → backend → frontend → polish → test) look like? How do you write a Game Design Document / KONZEPT.md? How do several (AI) agents divide up a game? Also trigger on \"plan a new game\", \"create Game Design Document\", \"which roles do I need for my game\", \"development workflow for a game\", \"who tests the game\", \"structure a game idea\", \"Roblox genre/monetization\"."
 standalone: true
 anthropic_compatible: true
@@ -82,7 +82,12 @@ Capture every game in a concise GDD — template: [`assets/KONZEPT_template.md`]
 - **Core mechanics** — **max. 3–4** (focus forces quality).
 - **Gameplay loop** — the player's minute-by-minute loop.
 - **Game modes / time formats** — if relevant.
-- **Monetization** — gamepasses, developer products, battle pass, shop.
+- **Playing together** — modes, players per server and why, solo play and joining late.
+- **Reasons to come back** — one or two; skipping a day never costs anything.
+- **What is saved** — per value: when, and what a crash would cost.
+- **Controls and display** — in the language of the game world instead of generic boxes, phone first.
+- **Languages** and **asset origins** — from the start, not just before release.
+- **Income** — what is free and what could be bought: looks, gifts, building plots. No gameplay advantages, no paid chance, no time pressure. Turn purchases on only after the client approves.
 - **Tech** — stack (Rojo/frameworks), rough architecture.
 - **Next steps** — implementation checklist.
 - **Known bugs / open issues**.
@@ -112,6 +117,9 @@ Platform knowledge that grounds the concept work for Roblox (no guarantee, just 
 - Reference pipeline (if available): `<your Roblox project pipeline>` (`AGENT_ROLES.md`, `GUIDE.md`, `IDEAS.md`, market analyses).
 
 ## Changelog
+
+### 1.1.0 (2026-12-23)
+- Concept template extended with reasons to return, saving, multiplayer, display, languages, asset origins and income.
 
 ### 1.0.0 (2026-06-17)
 - Initial version. Generic role/workflow framework, distilled from `.ROBLOX/AGENT_ROLES.md` & `GUIDE.md`, user-neutral (without project-specific portfolio).

@@ -1,10 +1,10 @@
 ---
 name: game-design
-version: 1.0.1
+version: 1.1.0
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-06-17
-updated: 2026-11-22
+updated: 2026-12-23
 description: "How game development works as a process — roles, subtasks, workflows and role descriptions, especially (but not only) for Roblox. Use this skill when it's about the ORGANIZATION of game dev rather than concrete code: Which roles exist (Creative Director, Engineer, Artist, Polish/Audio, Business, QA-Tester, Game Critic)? Who does which subtask? What does a development chain (concept → backend → frontend → polish → test) look like? How do you write a Game Design Document / KONZEPT.md? How do several (AI) agents divide up a game? Also trigger on \"plan a new game\", \"create Game Design Document\", \"which roles do I need for my game\", \"development workflow for a game\", \"who tests the game\", \"structure a game idea\", \"Roblox genre/monetization\"."
 
 standalone: true
@@ -93,7 +93,13 @@ Halte jedes Spiel in einem knappen GDD fest — Vorlage:
 - **Kern-Mechaniken** — **max. 3–4** (Fokus erzwingt Qualität).
 - **Gameplay-Loop** — die Minute-für-Minute-Schleife des Spielers.
 - **Spielmodi / Zeitformate** — falls relevant.
-- **Monetarisierung** — Gamepasses, Developer Products, Battle Pass, Shop.
+- **Zusammen spielen** — Spielarten, Plätze je Server mit Begründung, allein und bei spätem Beitritt.
+- **Warum man wiederkommt** — ein bis zwei Gründe; wer einen Tag auslässt, verliert nichts.
+- **Was gespeichert wird** — je Wert, wann und was ein Absturz kostet.
+- **Bedienung und Anzeige** — in der Sprache der Spielwelt statt Einheitskästen, auf dem Handy zuerst.
+- **Sprachen** und **Assetherkunft** — von Anfang an, nicht kurz vor dem Release.
+- **Einnahmen** — was kostenlos ist und was man kaufen könnte: Aussehen, Geschenk, Bauplatz. Keine Spielvorteile,
+  kein bezahlter Zufall, kein Zeitdruck. Käufe erst nach Freigabe durch den Auftraggeber einschalten.
 - **Technik** — Stack (Rojo/Frameworks), grobe Architektur.
 - **Nächste Schritte** — Implementierungs-Checkliste.
 - **Bekannte Bugs / offene Punkte**.
@@ -134,6 +140,9 @@ Plattform-Wissen, das die Konzeptarbeit für Roblox erdet (keine Garantie, nur F
   `IDEAS.md`, Marktanalysen).
 
 ## Changelog
+
+### 1.1.0 (2026-12-23)
+- Konzeptvorlage um Wiederkehrgründe, Speichern, Mehrspieler, Anzeige, Sprachen, Assetherkunft und Einnahmen erweitert.
 
 ### 1.0.1 (2026-11-22)
 - Sprachhinweis korrigiert
