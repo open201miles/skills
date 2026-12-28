@@ -46,7 +46,7 @@ provenance: {'origin': 'bach', 'origin_path': 'system/agents/ati/ + system/agent
 ## Ландшафт инструментов (Цели маршрутизации)
 
 - **CodeCommander MCP** (`.AI/.MCP/ellmos-codecommander-mcp`): `cc_analyze_code`, `cc_analyze_methods`, `cc_extract_classes`, `cc_diagnose_imports`, `cc_runtime_import_diagnose`, `cc_generate_python_code`, `cc_check_indentation` и т. д.
-- **Другие локально установленные инструменты кода**, например найденные через `controlcenter_find_capability`: Инструменты разработки CLI (Structural-Edit, pycutter context, Method-Analyzer).
+- **Другие локально установленные инструменты кода**, например, найденные через `controlcenter_find_capability`: Инструменты разработки CLI (Structural-Edit, pycutter context, Method-Analyzer).
 - **FileCommander MCP**: Операции с файлами и каталогами в больших деревьях.
 
 ## Точка входа CLI (dev_core.py)
