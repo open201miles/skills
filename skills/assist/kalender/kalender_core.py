@@ -2058,8 +2058,12 @@ def _pdf_fold_char(ch: str) -> tuple[str, bool]:
         return "-", False
     if unicodedata.category(ch) in {"Cc", "Cf", "Zs", "Zl", "Zp"} or "\ufe00" <= ch <= "\ufe0f":
         return (" " if ch.isspace() else ""), False
-    base = "".join(c for c in unicodedata.normalize("NFKD", ch) if _winansi_byte(c) is not None)
-    return base.strip() or "?", True
+    # Nur Buchstaben und Ziffern vereinfachen: Bei "1⅓", "≠" oder "10⁴" käme "113", "=" oder "104" heraus.
+    if unicodedata.category(ch) in {"Lu", "Ll", "Lt", "Nd"}:
+        base = "".join(c for c in unicodedata.normalize("NFKD", ch) if not unicodedata.combining(c))
+        if base and all(_winansi_byte(c) is not None for c in base):
+            return base, True
+    return "?", True
 
 
 def _pdf_missing_characters(texts: Iterable[str]) -> list[str]:

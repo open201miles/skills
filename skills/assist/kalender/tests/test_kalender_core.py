@@ -844,6 +844,10 @@ class KalenderCoreV02Tests(unittest.TestCase):
             kc._pdf_encode_str("Š Œ „ß“ 5\u202f€ u\u0308 10\u201112"), r"(\212 \214 \204\337\223 5 \200 \374 10-12)"
         )
         self.assertEqual(kc._pdf_encode_str("Çağrı Ł (a\\b)\n"), r"(\307agr? ? \(a\\b\) )")
+        # Lieber ein sichtbares "?" als eine falsche Zahl oder ein umgekehrter Vergleich.
+        self.assertEqual(
+            kc._pdf_encode_str("1⅓ h, a ≠ b, x ≮ y, 10⁴, ⑫, 5ʰ, ﬁ, ５"), "(1? h, a ? b, x ? y, 10?, ?, 5?, fi, 5)"
+        )
 
     def test_12_pdf_multipage_pagination(self) -> None:
         """Viele Termine im Jahresbericht umbrechen sauber auf mehrere PDF-Seiten."""
