@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
 """
-kalender_core.py — Lokaler Multi-Silo-Kalender & Berichtsgenerator (v0.3.3).
+kalender_core.py — Lokaler Multi-Silo-Kalender & Berichtsgenerator (v0.3.4).
 
 Eigenschaften:
   - Lokaler SQLite-Store (`store.db`, überschreibbar per `--store` oder `KALENDER_STORE`)
@@ -35,12 +35,13 @@ import shutil
 import sqlite3
 import sys
 import tempfile
+import unicodedata
 import uuid
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
-from typing import Any, Mapping, Optional
+from typing import Any, Iterable, Mapping, Optional
 
-__version__ = "0.3.3"
+__version__ = "0.3.4"
 
 # ---------------------------------------------------------------------------
 # Pfade, Konfiguration (Selbstheilung) & Präferenzen
@@ -64,7 +65,7 @@ DEFAULT_CALENDARS: tuple[tuple[str, str, str, str, str, int], ...] = (
 _DEFAULT_KALENDER_CONFIG: dict[str, Any] = {
     "schema": "ocean.skill-config.v2",
     "skill": "kalender",
-    "version": "0.3.3",
+    "version": "0.3.4",
     "self_healing": {
         "enabled": True,
         "backup_suffix": ".corrupt.<ts>.bak",
@@ -2042,34 +2043,71 @@ def _render_html(
 # Stdlib-only PDF-1.4-Generator (WinAnsi-Umlaute + Vektor-Kalenderblatt)
 # ---------------------------------------------------------------------------
 
-_WINANSI_EXTRA: dict[str, int] = {
-    "€": 0x80, "‚": 0x82, "„": 0x84, "…": 0x85, "–": 0x96, "—": 0x97,
-    "‘": 0x91, "’": 0x92, "“": 0x93, "”": 0x94, "•": 0x95, "™": 0x99,
-}
+def _winansi_byte(ch: str) -> Optional[int]:
+    """Bytewert in der eingebauten PDF-Schrift, `None` wenn sie das Zeichen nicht kennt."""
+    try:
+        code = ch.encode("cp1252")[0]
+    except UnicodeEncodeError:
+        return None
+    return code if code >= 32 and code != 127 else None
+
+
+def _pdf_fold_char(ch: str) -> tuple[str, bool]:
+    """Ersatz für ein Zeichen außerhalb der PDF-Schrift und ob dabei Inhalt verloren geht."""
+    if ch in "\u2010\u2011\u2212":
+        return "-", False
+    if unicodedata.category(ch) in {"Cc", "Cf", "Zs", "Zl", "Zp"} or "\ufe00" <= ch <= "\ufe0f":
+        return (" " if ch.isspace() else ""), False
+    base = "".join(c for c in unicodedata.normalize("NFKD", ch) if _winansi_byte(c) is not None)
+    return base.strip() or "?", True
+
+
+def _pdf_missing_characters(texts: Iterable[str]) -> list[str]:
+    """Zeichen, die das PDF nur vereinfacht oder als `?` zeigen kann, in Lesereihenfolge."""
+    found: dict[str, None] = {}
+    for text in texts:
+        for ch in unicodedata.normalize("NFC", text):
+            if _winansi_byte(ch) is None and _pdf_fold_char(ch)[1]:
+                found[ch] = None
+    return list(found)
+
+
+def _pdf_character_warnings(
+    title: str, events: list[dict[str, Any]], legend: list[dict[str, Any]]
+) -> list[str]:
+    """Hinweis für Berichte, deren Text die eingebaute PDF-Schrift nicht vollständig zeigt."""
+    fields = [title, *(str(s["id"]) for s in legend)]
+    for ev in events:
+        fields += [str(ev[key]) for key in ("title", "location", "calendar_id") if ev.get(key)]
+    missing = _pdf_missing_characters(fields)
+    if not missing:
+        return []
+    shown = " ".join(missing[:12]) + (f" und {len(missing) - 12} weitere" if len(missing) > 12 else "")
+    return [
+        f"Das PDF kann diese Zeichen nicht richtig zeigen: {shown}. "
+        "Vollständig ist der Bericht mit --format html; der Browser druckt ihn auch als PDF."
+    ]
 
 
 def _pdf_encode_str(text: str) -> str:
     """Kodiert Unicode-Text deterministisch als WinAnsi-kompatiblen PDF-Literal-String."""
+    folded = "".join(
+        ch if _winansi_byte(ch) is not None else _pdf_fold_char(ch)[0]
+        for ch in unicodedata.normalize("NFC", text)
+    )
     buf: list[str] = []
-    for ch in text:
-        code = ord(ch)
+    for ch in folded:
+        code = _winansi_byte(ch) or 32
         if ch == "\\":
             buf.append("\\\\")
         elif ch == "(":
             buf.append("\\(")
         elif ch == ")":
             buf.append("\\)")
-        elif ch in ("\r", "\n", "\t"):
-            buf.append(" ")
-        elif 32 <= code <= 126:
+        elif code <= 126:
             buf.append(ch)
-        elif ch in _WINANSI_EXTRA:
-            buf.append(f"\\{_WINANSI_EXTRA[ch]:03o}")
-        elif 160 <= code <= 255:
-            # deckt alle deutschen Umlaute äöüÄÖÜß, §, ·, Akzente usw. exakt ab
-            buf.append(f"\\{code:03o}")
         else:
-            buf.append("?")
+            buf.append(f"\\{code:03o}")
     return "(" + "".join(buf) + ")"
 
 
@@ -2387,6 +2425,7 @@ def render_report(
 
     text_output: Optional[str] = None
     binary_output: Optional[bytes] = None
+    warnings: list[str] = []
 
     if fmt_norm == "html":
         text_output = _render_html(view, final_title, start_d, end_d, events, legend, cfg=cfg, skill_root=skill_root)
@@ -2398,6 +2437,7 @@ def render_report(
         text_output = _events_to_ics(events)
     else:
         binary_output = generate_pdf_bytes(view, final_title, start_d, end_d, events, legend)
+        warnings = _pdf_character_warnings(final_title, events, legend)
 
     written_path: Optional[str] = None
     byte_count = 0
@@ -2429,6 +2469,7 @@ def render_report(
         "silos": legend,
         "output_path": written_path,
         "bytes": byte_count,
+        "warnings": warnings,
         "content": text_output,
         "pdf_bytes": binary_output,
     }
@@ -3086,6 +3127,8 @@ def main(argv: Optional[list[str]] = None) -> int:
                 out_path=out_arg,
             )
 
+            for warning in rep["warnings"]:
+                print(f"[kalender] Hinweis: {warning}", file=sys.stderr)
             meta = {k: v for k, v in rep.items() if k not in {"content", "pdf_bytes"}}
             if as_json:
                 if not out_arg and rep["content"] is not None:

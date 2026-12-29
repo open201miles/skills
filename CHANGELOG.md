@@ -2,6 +2,8 @@
 
 ## [Unreleased] - 2026-12-29
 
+- `kalender` 0.3.4: the PDF report names characters its built-in font cannot show (for example Cyrillic, Chinese, Arabic or emoji) and points to `--format html`. It used to print question marks without a word. All Western European characters and decomposed umlauts now appear correctly.
+
 - `kalender` 0.3.3 previews status commands without opening a store and refuses unsupported `--dry-run` combinations before any writes. ICS imports now update the original and its mirrors in one transaction, including imports into a mirror. A local completion survives unless the source cancels the event. Independent copies keep their own status. A mirror of a mirror uses its linked original, including when a 0.3.2 import left an incorrect identifier on an intermediate mirror. Ambiguous matches stop the import.
 
 - `kalender` 0.3.2: events have a status separate from deletion (`done`, `undone`/`reopen`, `status`), and queries, exports and reports accept `--status`. ICS exports only use status values that RFC 5545 allows for events; a finished event additionally carries `X-KALENDER-STATUS:DONE`. Importing a calendar again keeps a local `done` unless the source cancels the event. A status applies to an event and its mirrors together.
