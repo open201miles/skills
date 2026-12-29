@@ -1,10 +1,10 @@
 ---
 name: skill-finder
-version: 0.11.0
+version: 0.12.0
 type: skill
 author: Lukas Geiger + Claude + Gemini
 created: 2026-06-17
-updated: 2026-11-10
+updated: 2026-12-29
 description: "Verwenden, wenn zu Beginn einer nichttrivialen Aufgabe geprüft werden soll, ob ein bestehender lokaler Skill dafür existiert und passt (z. B. 'welcher Skill passt', 'gibt es dafür einen Skill', 'skill finden', /skill-finder). Durchsucht den lokalen Skill-Bestand anhand von Aufgabenprofilen und routet zielsicher zum spezialisierten Skill. NICHT verwenden für die Neuerstellung von Skills (dafür ocean-skill-creator) oder Bibliotheks-Audits (dafür skill-explorer)."
 standalone: true
 anthropic_compatible: true
@@ -48,6 +48,7 @@ aus dem Gedächtnis arbeiten). Trifft kein Skill zu, normal fortfahren.
 |-----------------|---------|----------|
 | Problem durchdenken / analysieren | Denkwerkzeuge | `/structured-thinking` (führt `/think` → `/brainstorm` → `/decide`) |
 | neue Ideen / Kreativität | Denkwerkzeuge | `/brainstorm` (vs `/think` Analyse, `/decide` Auswahl) |
+| List, Taktik oder Machtspiel erkennen, abwehren, planen | Denkwerkzeuge | `strategeme` (`/strategeme`; 36 Strategeme, Rhetorik, Spieltheorie, mit Ethik-Check) |
 | Entscheidungs-Stapel | Denkwerkzeuge | `/decision-briefing` |
 | Welche Entscheidung hängt an welcher / widersprechen sich Empfehlungen? | Denkwerkzeuge | `decision-path` (`/decision-path`; ASCII-Abhängigkeitsgraph, entscheidet nichts) |
 | Empfohlene Gesamtvariante als EIN Konzept-/Umsetzungstext abnehmen lassen | Denkwerkzeuge | `decision-draw` (`/decision-draw`; Abnahme als Ganzes, Korrekturen → Einzelentscheidungen) |
@@ -97,6 +98,9 @@ Routing-Tabelle bei Familienänderung aktualisieren (Subskill `skill-family-care
 `inventory_skills.py`-Lauf aus `skill-explorer`).
 
 ## Changelog
+
+### 0.12.0 (2026-12-29)
+- Routing-Zeile für den neuen Skill `strategeme` (Familie Denkwerkzeuge) ergänzt.
 
 ### 0.11.0 (2026-11-10)
 - Routing-Zeile für `folder-organization` (v1.2.0, Familie Utilities) ergänzt: semantisches
