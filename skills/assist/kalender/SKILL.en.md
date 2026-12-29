@@ -161,6 +161,7 @@ CREATE TABLE IF NOT EXISTS events (
 ## Design & Privacy
 
 - **Zero Dependencies:** Every feature — including print-ready HTML calendar grids, the `%PDF-1.4` vector/report writer (WinAnsi encoding), and RFC 5545 import/export — runs exclusively on the Python standard library with zero network or browser dependencies.
+- **Other scripts in the PDF:** The built-in PDF font only covers Western European characters. For Cyrillic, Chinese, Arabic or emoji the command names the missing characters (`warnings` with `--json`). Use `--format html` then and print it to PDF in the browser.
 - **Silo Isolation & Unified View:** Dedicated silos keep tickets, finances, birthdays, and health appointments cleanly separated while `--calendar all` merges them on demand.
 - **Privacy:** Local appointments remain inside `store.db`; never commit `store.db` to Git.
 

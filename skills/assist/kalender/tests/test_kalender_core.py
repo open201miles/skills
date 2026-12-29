@@ -818,6 +818,37 @@ class KalenderCoreV02Tests(unittest.TestCase):
         self.assertEqual(rc_err, 1)
         self.assertIn("--out", err_s)
 
+    def test_pdf_names_characters_its_font_cannot_show(self) -> None:
+        """Fremde Schriften erscheinen nicht unbemerkt als Fragezeichen."""
+        kc.add_event(self.store, "Врач 医生", "2027-03-18", "09:15", 45, location="Łódź", calendar_id="gesundheit")
+        args = ("report", "--view", "year", "--year", "2027", "--format", "pdf", "--out", str(self.tmp_path / "a.pdf"))
+        rc, out, err = self._run_cli(*args)
+        self.assertEqual(rc, 0)
+        self.assertNotIn("Врач", out)
+        for expected in ("В р а ч 医 生 Ł ź", "--format html"):
+            self.assertIn(expected, err)
+        rc, out, err = self._run_cli(*args, "--json")
+        self.assertEqual([err.strip()], [f"[kalender] Hinweis: {w}" for w in json.loads(out)["warnings"]])
+        rc, _out, err = self._run_cli(
+            "report", "--view", "year", "--year", "2027", "--format", "html", "--out", str(self.tmp_path / "a.html")
+        )
+        self.assertEqual((rc, err), (0, ""))
+        self.assertIn("Врач 医生", (self.tmp_path / "a.html").read_text(encoding="utf-8"))
+
+    def test_pdf_shows_western_european_text_without_a_warning(self) -> None:
+        """Auch zerlegt gespeicherte Umlaute und schmale Leerzeichen kommen richtig an."""
+        title = "Šárka, Œuvre „Größe“ 5\u202f€ u\u0308ber 10\u201112 ✅"
+        self.assertEqual(kc._pdf_missing_characters([title]), ["✅"])
+        self.assertEqual(kc._pdf_missing_characters([title[:-1], "a\ufe0f\u200db\x07"]), [])
+        self.assertEqual(
+            kc._pdf_encode_str("Š Œ „ß“ 5\u202f€ u\u0308 10\u201112"), r"(\212 \214 \204\337\223 5 \200 \374 10-12)"
+        )
+        self.assertEqual(kc._pdf_encode_str("Çağrı Ł (a\\b)\n"), r"(\307agr? ? \(a\\b\) )")
+        # Lieber ein sichtbares "?" als eine falsche Zahl oder ein umgekehrter Vergleich.
+        self.assertEqual(
+            kc._pdf_encode_str("1⅓ h, a ≠ b, x ≮ y, 10⁴, ⑫, 5ʰ, ﬁ, ５"), "(1? h, a ? b, x ? y, 10?, ?, 5?, fi, 5)"
+        )
+
     def test_12_pdf_multipage_pagination(self) -> None:
         """Viele Termine im Jahresbericht umbrechen sauber auf mehrere PDF-Seiten."""
         for i in range(1, 66):
@@ -893,14 +924,14 @@ class KalenderCoreV02Tests(unittest.TestCase):
 
         rc, out, _ = self._run_cli("check-backend", "--json")
         self.assertEqual(rc, 0)
-        self.assertEqual(json.loads(out)["core_version"], "0.3.3")
+        self.assertEqual(json.loads(out)["core_version"], "0.3.4")
 
     def test_15_stdlib_only_and_public_privacy_cleanliness(self) -> None:
         """Stellt sicher, dass keine Fremdpakete oder privaten Host-/Pfaddaten im Skill liegen."""
         allowed_stdlib = {
             "__future__", "ast", "calendar", "contextlib", "copy", "datetime", "html",
             "io", "json", "os", "pathlib", "re", "shutil", "sqlite3", "sys",
-            "tempfile", "typing", "unittest", "uuid", "kalender_core",
+            "tempfile", "typing", "unicodedata", "unittest", "uuid", "kalender_core",
         }
         for py_path in SKILL_DIR.rglob("*.py"):
             tree = ast.parse(py_path.read_text(encoding="utf-8"))
@@ -963,7 +994,7 @@ class KalenderCoreV02Tests(unittest.TestCase):
         rc, out, _ = self._run_cli("check-config", "--json")
         self.assertEqual(rc, 0)
         parsed = json.loads(out)
-        self.assertEqual(parsed["core_version"], "0.3.3")
+        self.assertEqual(parsed["core_version"], "0.3.4")
         self.assertEqual(parsed["config"]["skill"], "kalender")
 
 

@@ -1,6 +1,6 @@
 ---
 name: kalender
-version: 0.3.3
+version: 0.3.4
 type: assist
 author: open201miles
 created: 2026-06-22
@@ -167,7 +167,8 @@ CREATE TABLE IF NOT EXISTS events (
 
 ## Haltung & Datenschutz
 
-- **Zero Dependencies:** Alle Funktionen einschließlich HTML-Monatsblatt, `%PDF-1.4`-Vektor-/Berichtsgenerator (WinAnsi-Umlaute) und RFC-5545-Import/Export laufen rein mit der Python-Standardbibliothek — ohne Browser-Start und ohne Netzwerkzugriff.
+- **Zero Dependencies:** Alle Funktionen einschließlich HTML-Monatsblatt, `%PDF-1.4`-Vektor-/Berichtsgenerator (westeuropäische Schriftzeichen) und RFC-5545-Import/Export laufen rein mit der Python-Standardbibliothek — ohne Browser-Start und ohne Netzwerkzugriff.
+- **Andere Schriften im PDF:** Die eingebaute PDF-Schrift kennt nur westeuropäische Zeichen. Bei Kyrillisch, Chinesisch, Arabisch oder Emojis nennt der Befehl die fehlenden Zeichen (mit `--json` unter `warnings`). Dann `--format html` verwenden und im Browser als PDF drucken.
 - **Silo-Isolation & Überblick:** Getrennte Fachkalender verhindern Vermischung (z. B. Tickets vs. Geburtstage vs. Finanzen), während `--calendar all` jederzeit die zusammengeführte Gesamtansicht liefert.
 - **Datenschutz:** `store.db` bleibt lokal auf dem Gerät und gehört nicht in öffentliche Git-Repositories.
 
@@ -195,6 +196,7 @@ python kalender_core.py check-config [--repair] [--json]
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 0.3.4 | 2026-12-29 | Der PDF-Bericht nennt Zeichen, die seine eingebaute Schrift nicht zeigen kann, und verweist auf `--format html`. Bisher standen dort ohne Hinweis Fragezeichen. Alle westeuropäischen Zeichen wie `Š` und `Œ` sowie zerlegt gespeicherte Umlaute erscheinen jetzt richtig, `ğ` oder `ć` ohne ihr Zusatzzeichen. |
 | 0.3.3 | 2026-12-29 | `done`, `undone`, `reopen` und `status` zeigen mit `--dry-run` den Zielzustand ohne Schreibzugriff an. Nicht unterstützte Vorschauen brechen vor einer Änderung ab. Beim ICS-Import erhalten Original und Spiegel den gemeinsamen Status sofort, auch beim Import im Spiegel. Unabhängige Kopien behalten ihren eigenen Status. Auch bei mehrfacher Spiegelung verwendet der Import die Kennung des Originals und die eigene ICS-Kennung des Zieltermins. Dadurch erkennt er auch Spiegelungen wieder, die unter 0.3.2 eine falsche Kennung übernommen haben. Bei mehrdeutiger Zuordnung bricht der Import ab. |
 | 0.3.2 | 2026-12-29 | ICS-Export: Erledigte Termine tragen den gültigen Wert `STATUS:CONFIRMED` und zusätzlich `X-KALENDER-STATUS:DONE`, vorher das für Termine unzulässige `COMPLETED`. Der Import versteht beides. Ein lokales `done` bleibt beim erneuten Import erhalten, außer die Quelle sagt den Termin ab. Eine nur lokal gesetzte Absage überschreibt der erneute Import dagegen mit dem Status der Quelle. Der Status gilt für Quelle und Spiegelungen gemeinsam. Früher importierte Fremdwerte wie `completed` werden umgesetzt. |
 | 0.3.1 | 2026-12-25 | Terminstatus getrennt von `delete`: neue Befehle `done`, `undone`/`reopen`, `status <planned\|done\|cancelled\|tentative>`, optionaler `--status <all\|open\|planned\|done\|cancelled\|tentative>`-Filter für alle Abfragen/Exporte/Berichte, Status-Marker & Badges in Text/MD/HTML/PDF sowie RFC-5545-`STATUS`-Mapping (`COMPLETED` ↔ `done`) |
