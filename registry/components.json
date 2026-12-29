@@ -2,7 +2,7 @@
   "summary": {
     "generated_by": "build_public_registry.py",
     "schema_version": "public-catalog-v1",
-    "component_count": 178,
+    "component_count": 179,
     "categories": {
       "assist": 21,
       "dev": 40,
@@ -13,7 +13,7 @@
       "research": 1,
       "therapy": 20,
       "third-party": 3,
-      "utilities": 33,
+      "utilities": 34,
       "web": 3
     }
   },
@@ -5316,7 +5316,7 @@
       "type": "skill",
       "category": "infrastructure",
       "path": "skills/infrastructure/skill-finder/SKILL.md",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "status": "active",
       "description": "Verwenden, wenn zu Beginn einer nichttrivialen Aufgabe geprüft werden soll, ob ein bestehender lokaler Skill dafür existiert und passt (z. B. 'welcher Skill passt', 'gibt es dafür einen Skill', 'skill finden', /skill-finder). Durchsucht den lokalen Skill-Bestand anhand von Aufgabenprofilen und routet zielsicher zum spezialisierten Skill. NICHT verwenden für die Neuerstellung von Skills (dafür ocean-skill-creator) oder Bibliotheks-Audits (dafür skill-explorer).",
       "languages": [
@@ -8661,6 +8661,34 @@
           "path": "skills/utilities/steuer-assistent/SKILL.fr.md",
           "title": "steuer-assistent — Compétence de renvoi",
           "description": "Utilisez cette compétence lorsque des justificatifs de frais professionnels allemands (Werbungskosten) doivent être préparés de manière structurée via le module autonome steuer-assistent : enregistrement local, somme au centime près, export ZIP privé. Limite stricte : aucun conseil fiscal ni dépôt via ELSTER."
+        }
+      ]
+    },
+    {
+      "id": "skill:utilities:strategeme",
+      "name": "strategeme",
+      "type": "skill",
+      "category": "utilities",
+      "path": "skills/utilities/strategeme/SKILL.md",
+      "version": "1.0.0",
+      "status": "active",
+      "description": "Verwenden, wenn jemand eine List, Taktik oder ein Machtspiel erkennen, abwehren oder selbst planen will: 'was spielt der da mit mir', 'wie kontere ich das', 'welches Strategem passt hier', 'Verhandlungstaktik', /strategeme. Ordnet die Lage den 36 chinesischen Strategemen, einem Rhetorikgriff oder einem Muster der Spieltheorie zu und liefert Wirkung, Anwendung, Abwehr, Risiko und Ethik-Check; prüft zuerst, ob der offene Weg reicht. Auch für List in Spielen, Romanen und Szenarien. NICHT verwenden, um zwischen Optionen zu wählen (decide), Ursachen zu finden (think) oder einen eigenen Plan ausfragen zu lassen (grilling).",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "localizations": [
+        {
+          "language": "de",
+          "path": "skills/utilities/strategeme/SKILL.md",
+          "title": "Strategeme: List erkennen, abwehren, einsetzen",
+          "description": "Verwenden, wenn jemand eine List, Taktik oder ein Machtspiel erkennen, abwehren oder selbst planen will: 'was spielt der da mit mir', 'wie kontere ich das', 'welches Strategem passt hier', 'Verhandlungstaktik', /strategeme. Ordnet die Lage den 36 chinesischen Strategemen, einem Rhetorikgriff oder einem Muster der Spieltheorie zu und liefert Wirkung, Anwendung, Abwehr, Risiko und Ethik-Check; prüft zuerst, ob der offene Weg reicht. Auch für List in Spielen, Romanen und Szenarien. NICHT verwenden, um zwischen Optionen zu wählen (decide), Ursachen zu finden (think) oder einen eigenen Plan ausfragen zu lassen (grilling)."
+        },
+        {
+          "language": "en",
+          "path": "skills/utilities/strategeme/SKILL.en.md",
+          "title": "Stratagems: recognise, counter and use a ruse",
+          "description": "Use when someone wants to recognise, counter or plan a ruse, tactic or power play: 'what game is he playing with me', 'how do I counter this', 'which stratagem fits here', 'negotiation tactics', /strategeme. Maps the situation to the 36 Chinese stratagems, a rhetorical move or a game theory pattern and gives effect, application, defence, risk and an ethics check; first asks whether the open way is enough. Also for ruses in games, novels and scenarios. Do NOT use to choose between options (decide), to find causes (think) or to have one's own plan questioned (grilling)."
         }
       ]
     },

@@ -1,7 +1,7 @@
 {
   "schema_version": "public-skill-files-v1",
   "generated_by": "build_public_registry.py",
-  "file_count": 953,
+  "file_count": 955,
   "files": [
     "skills/assist/buero/SKILL.en.md",
     "skills/assist/buero/SKILL.es.md",
@@ -926,6 +926,8 @@
     "skills/utilities/steuer-assistent/SKILL.md",
     "skills/utilities/steuer-assistent/SKILL.ru.md",
     "skills/utilities/steuer-assistent/SKILL.zh.md",
+    "skills/utilities/strategeme/SKILL.en.md",
+    "skills/utilities/strategeme/SKILL.md",
     "skills/utilities/structured-thinking/SKILL.en.md",
     "skills/utilities/structured-thinking/SKILL.es.md",
     "skills/utilities/structured-thinking/SKILL.fr.md",
