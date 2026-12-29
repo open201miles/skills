@@ -1,10 +1,10 @@
 ---
 name: game-design
-version: 1.0.0
+version: 1.1.0
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-06-17
-updated: 2026-06-17
+updated: 2026-12-23
 description: "Cómo funciona el desarrollo de videojuegos como proceso: roles, subtareas, flujos de trabajo y descripciones de roles, especialmente (pero no únicamente) para Roblox. Usa esta skill cuando se trate de la ORGANIZACIÓN del desarrollo de juegos en lugar de código concreto: ¿Qué roles existen (Creative Director, Engineer, Artist, Polish/Audio, Business, QA-Tester, Game Critic)? ¿Quién hace qué subtarea? ¿Cómo es una cadena de desarrollo (concepto → backend → frontend → polish → test)? ¿Cómo se escribe un Game Design Document / KONZEPT.md? ¿Cómo se reparten el juego varios agentes (de IA)? Activar también con \"planificar un nuevo juego\", \"crear Game Design Document\", \"qué roles necesito para mi juego\", \"flujo de trabajo de desarrollo de un juego\", \"quién prueba el juego\", \"estructurar una idea de juego\", \"género/monetización en Roblox\"."
 standalone: true
 anthropic_compatible: true
@@ -82,7 +82,12 @@ Registra cada juego en un GDD conciso — plantilla: [`assets/KONZEPT_template.m
 - **Mecánicas principales** — **máx. 3–4** (el enfoque fuerza la calidad).
 - **Gameplay loop** — el bucle minuto a minuto del jugador.
 - **Modos de juego / formatos de tiempo** — si procede.
-- **Monetización** — gamepasses, productos de desarrollador, pase de batalla, tienda.
+- **Jugar juntos** — modos, plazas por servidor y su motivo, juego en solitario y entrada tardía.
+- **Motivos para volver** — uno o dos; saltarse un día no cuesta nada.
+- **Qué se guarda** — por cada valor: cuándo y qué se perdería en un fallo.
+- **Controles e interfaz** — en el lenguaje del mundo del juego en vez de cajas genéricas, primero el móvil.
+- **Idiomas** y **origen de los assets** — desde el principio, no justo antes del lanzamiento.
+- **Ingresos** — qué es gratis y qué se podría comprar: aspecto, regalos, parcelas. Sin ventajas de juego, sin azar de pago, sin presión de tiempo. Activar las compras solo tras la aprobación del cliente.
 - **Tecnología** — stack (Rojo/frameworks), arquitectura general.
 - **Próximos pasos** — lista de verificación de implementación.
 - **Errores conocidos / tareas pendientes**.
@@ -112,6 +117,9 @@ Conocimiento de la plataforma en el que se basa el trabajo conceptual para Roblo
 - Pipeline de referencia (si está disponible): `<your Roblox project pipeline>` (`AGENT_ROLES.md`, `GUIDE.md`, `IDEAS.md`, análisis de mercado).
 
 ## Registro de cambios
+
+### 1.1.0 (2026-12-23)
+- Plantilla de concepto ampliada con motivos para volver, guardado, multijugador, interfaz, idiomas, origen de los assets e ingresos.
 
 ### 1.0.0 (2026-06-17)
 - Versión inicial. Marco genérico de roles y flujos de trabajo, extraído de `.ROBLOX/AGENT_ROLES.md` y `GUIDE.md`, neutral para el usuario (sin portafolio específico del proyecto).

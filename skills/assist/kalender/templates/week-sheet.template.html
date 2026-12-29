@@ -28,6 +28,14 @@
   .ev-time { font-weight: 600; color: #334155; }
   .ev-badge { display: inline-block; color: #ffffff; font-size: 0.66rem; font-weight: 600; padding: 1px 5px; border-radius: 3px; }
   .ev-title { font-weight: 500; }
+  .ev-chip.status-done { opacity: 0.72; }
+  .ev-chip.status-done .ev-title { text-decoration: line-through; }
+  .ev-chip.status-cancelled { opacity: 0.58; }
+  .ev-chip.status-cancelled .ev-title { text-decoration: line-through; }
+  .status-badge { display: inline-block; font-size: 0.62rem; font-weight: 600; padding: 0 4px; border-radius: 3px; border: 1px solid #cbd5e1; color: #334155; background: #f1f5f9; vertical-align: middle; }
+  .status-badge.is-done { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .status-badge.is-cancelled { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+  .status-badge.is-tentative { background: #fef9c3; border-color: #fde047; color: #854d0e; }
   .ev-meta { color: #64748b; font-size: 0.7rem; }
   .empty-slot { color: #94a3b8; font-style: italic; font-size: 0.85rem; }
   @media print {

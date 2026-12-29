@@ -1,7 +1,7 @@
 {
   "schema": "ocean.skill-config.v2",
   "skill": "kalender",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "self_healing": {
     "enabled": true,
     "backup_suffix": ".corrupt.<ts>.bak",

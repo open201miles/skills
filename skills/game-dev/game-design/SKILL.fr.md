@@ -1,10 +1,10 @@
 ---
 name: game-design
-version: 1.0.1
+version: 1.1.0
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-06-17
-updated: 2026-11-22
+updated: 2026-12-23
 description: "À utiliser lorsque la tâche concerne l'ORGANISATION du développement de jeux plutôt que le code concret — rôles, sous-tâches, workflows et fiches de rôle, notamment (mais pas uniquement) pour Roblox. Déclencher également pour « planifier un nouveau jeu », « rédiger un Game Design Document / KONZEPT.md », « de quels rôles ai-je besoin pour mon jeu », « chaîne de développement d'un jeu », « qui teste le jeu », « structurer une idée de jeu » ou « genre et monétisation Roblox »."
 standalone: true
 anthropic_compatible: true
@@ -94,7 +94,12 @@ Consignez chaque jeu dans un GDD concis — modèle :
 - **Mécaniques clés** — **max. 3–4** (la focalisation impose la qualité).
 - **Boucle de jeu (Gameplay Loop)** — la boucle minute par minute du joueur.
 - **Modes de jeu / formats temporels** — si pertinent.
-- **Monétisation** — Gamepasses, Developer Products, Battle Pass, boutique.
+- **Jouer ensemble** — modes, places par serveur et pourquoi, jeu en solo et arrivée tardive.
+- **Raisons de revenir** — une ou deux ; sauter un jour ne coûte rien.
+- **Ce qui est sauvegardé** — pour chaque valeur : quand, et ce qu'un plantage ferait perdre.
+- **Commandes et affichage** — dans le langage du monde du jeu plutôt que des cadres génériques, le téléphone d'abord.
+- **Langues** et **origine des assets** — dès le début, pas juste avant la sortie.
+- **Revenus** — ce qui est gratuit et ce qui pourrait être acheté : apparence, cadeaux, terrains. Aucun avantage de jeu, aucun hasard payant, aucune pression de temps. N'activer les achats qu'après accord du commanditaire.
 - **Technique** — stack (Rojo/frameworks), architecture générale.
 - **Prochaines étapes** — check-list d'implémentation.
 - **Bugs connus / points ouverts**.
@@ -135,6 +140,9 @@ Connaissances de plateforme qui ancrent la conception pour Roblox (aucune garant
   `IDEAS.md`, analyses de marché).
 
 ## Journal des modifications
+
+### 1.1.0 (2026-12-23)
+- Modèle de concept enrichi : raisons de revenir, sauvegarde, multijoueur, affichage, langues, origine des assets et revenus.
 
 ### 1.0.1 (2026-11-22)
 - Mention linguistique corrigée.

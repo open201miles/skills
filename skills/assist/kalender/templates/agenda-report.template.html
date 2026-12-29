@@ -20,6 +20,14 @@
   .legend-pill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--silo, #2563eb); display: inline-block; }
   .legend-pill code { color: #475569; font-size: 0.75rem; }
   .ev-badge { display: inline-block; color: #ffffff; font-size: 0.66rem; font-weight: 600; padding: 1px 5px; border-radius: 3px; vertical-align: middle; }
+  .status-badge { display: inline-block; font-size: 0.65rem; font-weight: 600; padding: 1px 5px; border-radius: 3px; border: 1px solid #cbd5e1; color: #334155; background: #f1f5f9; vertical-align: middle; }
+  .status-badge.is-done { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .status-badge.is-cancelled { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+  .status-badge.is-tentative { background: #fef9c3; border-color: #fde047; color: #854d0e; }
+  .status-done { opacity: 0.72; }
+  .status-done .day-card-title, .status-done .ev-title-cell { text-decoration: line-through; }
+  .status-cancelled { opacity: 0.58; }
+  .status-cancelled .day-card-title, .status-cancelled .ev-title-cell { text-decoration: line-through; }
   .day-card { border-left: 5px solid #2563eb; background: #f8fafc; border: 1px solid #e2e8f0; border-left-width: 5px; border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; }
   .day-card-top { display: flex; gap: 10px; align-items: center; font-size: 0.85rem; color: #475569; margin-bottom: 4px; }
   .day-card-title { font-size: 1.02rem; font-weight: 600; }
