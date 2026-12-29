@@ -917,9 +917,16 @@ def mirror_event(store: Path, event_id: str, target_calendar_id: str) -> dict[st
         src = conn.execute("SELECT * FROM events WHERE id = ?", (event_id,)).fetchone()
         if src is None:
             raise ValueError(f"Quelltermin {event_id!r} nicht gefunden.")
-        root_id = str(src["source_event_id"] or src["id"]) if src["link_mode"] == "mirror" else str(src["id"])
-        root_cal = str(src["source_calendar_id"] or src["calendar_id"]) if src["link_mode"] == "mirror" else str(src["calendar_id"])
-        if root_cal == target_cal or str(src["calendar_id"]) == target_cal:
+        selected_cal = str(src["calendar_id"])
+        if src["link_mode"] == "mirror":
+            # Auch weitere Spiegelungen hängen direkt am Original. Alte Spiegel
+            # können die eigene UID oder die eines Zwischenschritts enthalten.
+            src = conn.execute("SELECT * FROM events WHERE id = ?", (src["source_event_id"],)).fetchone()
+            if src is None:
+                raise ValueError("Das Original der Spiegelung wurde nicht gefunden.")
+        root_id = str(src["id"])
+        root_cal = str(src["calendar_id"])
+        if target_cal in (root_cal, selected_cal):
             raise ValueError(f"Termin liegt bereits im Ziel-Kalender {target_cal!r}.")
 
         existing = conn.execute(
@@ -935,7 +942,7 @@ def mirror_event(store: Path, event_id: str, target_calendar_id: str) -> dict[st
                 """UPDATE events
                    SET title = ?, date = ?, time = ?, end_time = ?, duration_min = ?,
                        location = ?, description = ?, recurrence = ?, category = ?,
-                       status = ?, source_calendar_id = ?, updated_at = ?
+                       status = ?, source_calendar_id = ?, external_id = ?, updated_at = ?
                    WHERE id = ?""",
                 (
                     src["title"],
@@ -949,6 +956,7 @@ def mirror_event(store: Path, event_id: str, target_calendar_id: str) -> dict[st
                     src["category"],
                     src["status"],
                     root_cal,
+                    src["external_id"],
                     now_str,
                     mirror_id,
                 ),
@@ -1310,16 +1318,19 @@ def parse_ics_events(ics_text: str) -> list[dict[str, Any]]:
 
 def _find_ics_event(conn: sqlite3.Connection, calendar_id: str, uid: str) -> Optional[sqlite3.Row]:
     """Ordnet eine UID eindeutig innerhalb des Zielkalenders zu."""
-    # Bis 0.3.2 konnte ein Reimport des Spiegels dessen externe Quellkennung
-    # durch seine eigene ICS-UID ersetzen. Nur dann das verknüpfte Original
-    # heranziehen. Weder Titel noch Zeitpunkt belegen, dass es derselbe Termin ist.
+    # Bis 0.3.2 konnten auch weitere Spiegelungen eine falsche Kennung erben.
+    # Bei einem verknüpften Spiegel zählen seine eigene ICS-UID und die beiden
+    # Kennungen des Originals. Die Kennung eines Zwischenstands ist kein Beleg.
     rows = conn.execute(
-        """SELECT e.* FROM events AS e
+        """SELECT e.*,
+                  CASE WHEN source.id IS NULL THEN e.external_id
+                       ELSE source.external_id END AS canonical_external_id
+           FROM events AS e
            LEFT JOIN events AS source
              ON e.link_mode = 'mirror' AND e.source_event_id = source.id
            WHERE e.calendar_id = :calendar AND (
-               e.external_id = :uid OR e.ics_uid = :uid OR
-               (e.external_id = e.ics_uid AND source.external_id = :uid)
+               e.ics_uid = :uid OR source.external_id = :uid OR source.ics_uid = :uid OR
+               (source.id IS NULL AND e.external_id = :uid)
            )
            LIMIT 2""",
         {"calendar": calendar_id, "uid": uid},
@@ -1368,7 +1379,7 @@ def import_ics(
                 # Ein Export kann die eigene UID der Spiegelung enthalten. Er darf ihre
                 # externe Quellkennung oder eine nicht angegebene Kategorie nicht ersetzen.
                 eff_cat = item["category"] or existing["category"]
-                external_id = existing["external_id"] if ext_uid == existing["ics_uid"] else ext_uid
+                external_id = existing["canonical_external_id"]
                 # Fremde Kalender können "erledigt" bei Terminen nicht ausdrücken. Ein lokales
                 # "done" bleibt deshalb, außer die Quelle sagt den Termin ab.
                 peers = _linked_statuses(conn, existing)

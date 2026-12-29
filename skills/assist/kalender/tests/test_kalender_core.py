@@ -583,6 +583,93 @@ class KalenderCoreV02Tests(unittest.TestCase):
         self.assertEqual(len(all_events), 6)
         self.assertEqual(sum(e["status"] == "cancelled" for e in all_events), 2)
 
+    def _old_cascade(self) -> tuple[str, str, str, str]:
+        source, mirror, sibling, clone = self._old_mirror()
+        # Eine weitere Spiegelung übernahm unter 0.3.2 die beschädigte Kennung.
+        with contextlib.closing(sqlite3.connect(self.store)) as conn, conn:
+            conn.execute("UPDATE events SET external_id = (SELECT ics_uid FROM events WHERE id = ?) "
+                         "WHERE id = ?", (mirror, sibling))
+        return source, mirror, sibling, clone
+
+    def test_mirror_of_old_mirror_uses_original_identifier_on_create_and_refresh(self) -> None:
+        source, mirror, sibling, _ = self._old_cascade()
+        for calendar, action in (("tickets", "created"), ("gesundheit", "updated")):
+            result = kc.mirror_event(self.store, mirror, calendar)
+            self.assertEqual((result["action"], result["source_event_id"]), (action, source))
+            if action == "updated":
+                self.assertEqual(result["id"], sibling)
+            event, = kc.list_events(self.store, calendar=calendar)
+            self.assertEqual(event["external_id"], "extern-1")
+            self.assertNotEqual(event["ics_uid"], "extern-1")
+
+    def test_cascaded_mirror_matches_original_after_intermediate_repair(self) -> None:
+        source, mirror, sibling, clone = self._old_cascade()
+        kc.import_ics(self.store, self._ics("STATUS:CONFIRMED\r\n"), calendar_id="user", raw_text=True)
+        self.assertEqual(kc.list_events(self.store, calendar="user")[0]["external_id"], "extern-1")
+        raw = self._ics("STATUS:CANCELLED\r\n")
+        for changed in (1, 0):
+            res = kc.import_ics(self.store, raw, calendar_id="gesundheit", raw_text=True)
+            self.assertEqual((res["updated"], res["unchanged"], res["imported"]), (changed, 1 - changed, 0))
+            self.assertEqual(res["event_ids"], [sibling])
+        self.assertEqual(kc.sync_mirrors(self.store)["updated"], 0)
+        events = {e["id"]: e for e in kc.list_events(self.store)}
+        self.assertEqual(events[sibling]["external_id"], "extern-1")
+        self.assertEqual({key: e["status"] for key, e in events.items()},
+                         {source: "cancelled", mirror: "cancelled", sibling: "cancelled", clone: "planned"})
+
+    def test_cascaded_mirror_and_other_matching_entry_abort_import(self) -> None:
+        self._old_cascade()
+        kc.add_event(self.store, "Anderes", "2027-05-05", external_id="extern-1", calendar_id="gesundheit")
+        before = kc.list_events(self.store)
+        raw = self._ics("STATUS:CANCELLED\r\n")
+        with self.assertRaisesRegex(ValueError, "mehrdeutig"):
+            kc.import_ics(self.store, raw, calendar_id="gesundheit", raw_text=True)
+        self.assertEqual(kc.list_events(self.store), before)
+
+    def test_own_export_repairs_cascaded_mirror_without_replacing_its_uid(self) -> None:
+        _, _, sibling, _ = self._old_cascade()
+        uid = kc.list_events(self.store, calendar="gesundheit")[0]["ics_uid"]
+        self.assertEqual(self._import_at(sibling, "STATUS:TENTATIVE\r\n")["event_ids"], [sibling])
+        row, = kc.list_events(self.store, calendar="gesundheit")
+        self.assertEqual((row["ics_uid"], row["external_id"]), (uid, "extern-1"))
+
+    def test_intermediate_uid_does_not_bind_another_calendar_to_the_family(self) -> None:
+        source, mirror, sibling, clone = self._old_cascade()
+        uid = kc.list_events(self.store, calendar="user")[0]["ics_uid"]
+        separate = kc.add_event(self.store, "Eigenständig", "2027-05-05", external_id=uid, calendar_id="gesundheit")
+        raw = self._ics("STATUS:CANCELLED\r\n").replace("UID:extern-1", "UID:" + uid)
+        res = kc.import_ics(self.store, raw, calendar_id="gesundheit", raw_text=True)
+        self.assertEqual(res["event_ids"], [separate])
+        self.assertEqual({e["id"]: e["status"] for e in kc.list_events(self.store)},
+                         {source: "planned", mirror: "planned", sibling: "planned", clone: "planned", separate: "cancelled"})
+
+    def test_import_of_original_export_preserves_distinct_external_identifier(self) -> None:
+        source = kc.add_event(self.store, "Lokal", "2027-05-05", external_id="extern-1", calendar_id="tickets")
+        mirror = kc.mirror_event(self.store, source, "user")["id"]
+        uid = kc.list_events(self.store, calendar="tickets")[0]["ics_uid"]
+        raw = self._ics("STATUS:CANCELLED\r\n").replace("UID:extern-1", "UID:" + uid)
+        res = kc.import_ics(self.store, raw, calendar_id="user", raw_text=True)
+        self.assertEqual((res["event_ids"], res["imported"]), ([mirror], 0))
+        row, = kc.list_events(self.store, calendar="user")
+        self.assertEqual((row["external_id"], row["status"]), ("extern-1", "cancelled"))
+
+    def test_orphan_cannot_be_used_to_create_a_new_link(self) -> None:
+        source, mirror, _, _ = self._family()
+        kc.delete_event(self.store, source)
+        before = kc.list_events(self.store)
+        with self.assertRaisesRegex(ValueError, "Original"):
+            kc.mirror_event(self.store, mirror, "tickets")
+        self.assertEqual(kc.list_events(self.store), before)
+
+    def test_mirror_of_moved_original_checks_both_current_calendars(self) -> None:
+        source, mirror, _, _ = self._family()
+        kc.transfer_event(self.store, source, "tickets")
+        for cal in ("user", "tickets"):
+            with self.assertRaisesRegex(ValueError, "Ziel-Kalender"):
+                kc.mirror_event(self.store, mirror, cal)
+        result = kc.mirror_event(self.store, mirror, "terminpilot")
+        self.assertEqual((result["source_event_id"], result["source_calendar_id"]), (source, "tickets"))
+
     def test_ics_peer_failure_rolls_back_the_whole_update(self) -> None:
         source, mirror, _, _ = self._family()
         with contextlib.closing(sqlite3.connect(self.store)) as conn, conn:
