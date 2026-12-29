@@ -2,6 +2,7 @@
 
 ## [Unreleased] - 2026-12-29
 
+- **New skill `strategeme`** (German and English): recognise, counter and plan ruses with the 36 Chinese stratagems, common rhetorical moves and game theory patterns. The open way comes first, every stratagem has a defence, and an ethics check has three levels. Moved from the BACH persona "Mr TikTak"; `skill-finder` routes to it.
 - `kalender` 0.3.4: the PDF report names characters its built-in font cannot show (for example Cyrillic, Chinese, Arabic or emoji) and points to `--format html`. It used to print question marks without a word. All Western European characters and decomposed umlauts now appear correctly.
 
 - `kalender` 0.3.3 previews status commands without opening a store and refuses unsupported `--dry-run` combinations before any writes. ICS imports now update the original and its mirrors in one transaction, including imports into a mirror. A local completion survives unless the source cancels the event. Independent copies keep their own status. A mirror of a mirror uses its linked original, including when a 0.3.2 import left an incorrect identifier on an intermediate mirror. Ambiguous matches stop the import.
