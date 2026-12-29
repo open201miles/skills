@@ -1,6 +1,6 @@
 ---
 name: kalender
-version: 0.3.2
+version: 0.3.3
 type: assist
 author: open201miles
 created: 2026-06-22
@@ -93,6 +93,8 @@ python kalender_core.py range --from 2027-01-01 --to 2027-06-30 [--search "Steue
 python kalender_core.py list [--calendar all] [--category finance] [--search "Steuer"] [--status open] [--limit 50]
 
 # Terminstatus verwalten (getrennt vom echten Löschen per delete)
+# Vorschau ohne Zugriff auf den Kalender. Sie prüft die Eingabe, nicht die Existenz des Termins.
+python kalender_core.py done <event_id> --dry-run --json
 python kalender_core.py done <event_id> [--json]
 python kalender_core.py undone <event_id> [--json]        # Alias: reopen <event_id>
 python kalender_core.py status <event_id> <planned|done|cancelled|tentative> [--json]
@@ -193,6 +195,7 @@ python kalender_core.py check-config [--repair] [--json]
 
 | Version | Datum | Änderung |
 |---|---|---|
+| 0.3.3 | 2026-12-29 | `done`, `undone`, `reopen` und `status` zeigen mit `--dry-run` den Zielzustand ohne Schreibzugriff an. Nicht unterstützte Vorschauen brechen vor einer Änderung ab. Beim ICS-Import erhalten Original und Spiegel den gemeinsamen Status sofort, auch beim Import im Spiegel. Unabhängige Kopien behalten ihren eigenen Status. Auch bei mehrfacher Spiegelung verwendet der Import die Kennung des Originals und die eigene ICS-Kennung des Zieltermins. Dadurch erkennt er auch Spiegelungen wieder, die unter 0.3.2 eine falsche Kennung übernommen haben. Bei mehrdeutiger Zuordnung bricht der Import ab. |
 | 0.3.2 | 2026-12-29 | ICS-Export: Erledigte Termine tragen den gültigen Wert `STATUS:CONFIRMED` und zusätzlich `X-KALENDER-STATUS:DONE`, vorher das für Termine unzulässige `COMPLETED`. Der Import versteht beides. Ein lokales `done` bleibt beim erneuten Import erhalten, außer die Quelle sagt den Termin ab. Eine nur lokal gesetzte Absage überschreibt der erneute Import dagegen mit dem Status der Quelle. Der Status gilt für Quelle und Spiegelungen gemeinsam. Früher importierte Fremdwerte wie `completed` werden umgesetzt. |
 | 0.3.1 | 2026-12-25 | Terminstatus getrennt von `delete`: neue Befehle `done`, `undone`/`reopen`, `status <planned\|done\|cancelled\|tentative>`, optionaler `--status <all\|open\|planned\|done\|cancelled\|tentative>`-Filter für alle Abfragen/Exporte/Berichte, Status-Marker & Badges in Text/MD/HTML/PDF sowie RFC-5545-`STATUS`-Mapping (`COMPLETED` ↔ `done`) |
 | 0.3.0 | 2026-11-27 | Externe Konfiguration (`kalender-config.json`) mit Selbstheilung (`check-config --repair`, `.corrupt.<ts>.bak`) sowie austauschbare Ausgabe-Vorlagen (`templates/*.template.{html,md,txt}`) eingeführt |

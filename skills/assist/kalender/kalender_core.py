@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
 """
-kalender_core.py — Lokaler Multi-Silo-Kalender & Berichtsgenerator (v0.3.2).
+kalender_core.py — Lokaler Multi-Silo-Kalender & Berichtsgenerator (v0.3.3).
 
 Eigenschaften:
   - Lokaler SQLite-Store (`store.db`, überschreibbar per `--store` oder `KALENDER_STORE`)
@@ -40,7 +40,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any, Mapping, Optional
 
-__version__ = "0.3.2"
+__version__ = "0.3.3"
 
 # ---------------------------------------------------------------------------
 # Pfade, Konfiguration (Selbstheilung) & Präferenzen
@@ -64,7 +64,7 @@ DEFAULT_CALENDARS: tuple[tuple[str, str, str, str, str, int], ...] = (
 _DEFAULT_KALENDER_CONFIG: dict[str, Any] = {
     "schema": "ocean.skill-config.v2",
     "skill": "kalender",
-    "version": "0.3.2",
+    "version": "0.3.3",
     "self_healing": {
         "enabled": True,
         "backup_suffix": ".corrupt.<ts>.bak",
@@ -418,6 +418,9 @@ def _migrate_and_seed(conn: sqlite3.Connection, *, cfg: Mapping[str, Any] | None
         "CREATE INDEX IF NOT EXISTS idx_events_calendar_date ON events(calendar_id, date)"
     )
 
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_events_mirror_source ON events(source_event_id) WHERE link_mode = 'mirror'"
+    )
     active_cfg = cfg if cfg is not None else load_kalender_config()["config"]
     silo_rows = _silo_rows_from_config(active_cfg)
     now_str = _now()
@@ -824,6 +827,19 @@ def list_events(
     )
 
 
+def _linked_statuses(conn: sqlite3.Connection, event: sqlite3.Row) -> dict[str, str]:
+    """Status von Original und weiteren Spiegelungen, ohne den angefragten Eintrag oder Kopien."""
+    source = event["source_event_id"] if event["link_mode"] == "mirror" else None
+    root = source or event["id"]
+    peers = conn.execute(
+        """SELECT id, status FROM events
+           WHERE id <> ? AND (id = ? OR (link_mode = 'mirror' AND source_event_id = ?))
+           ORDER BY id ASC""",
+        (event["id"], root, root),
+    )
+    return {str(row["id"]): str(row["status"]) for row in peers}
+
+
 def set_event_status(store: Path, record_id: str, status: str) -> dict[str, Any]:
     """Setzt den Status eines Termins (`planned`, `done`, `cancelled`, `tentative`).
 
@@ -834,6 +850,7 @@ def set_event_status(store: Path, record_id: str, status: str) -> dict[str, Any]
         raise ValueError(f"Termin {record_id!r} nicht gefunden.")
     conn = _open_store(store)
     try:
+        conn.execute("BEGIN IMMEDIATE")
         row = conn.execute(
             "SELECT id, title, status, link_mode, source_event_id FROM events WHERE id = ?",
             (record_id,),
@@ -842,17 +859,7 @@ def set_event_status(store: Path, record_id: str, status: str) -> dict[str, Any]
             raise ValueError(f"Termin {record_id!r} nicht gefunden.")
         old_status = _normalize_event_status(row["status"])
         updated_at = _now()
-        root_id = row["source_event_id"] if row["link_mode"] == "mirror" else None
-        root_id = str(root_id or row["id"])
-        linked_ids = [
-            str(r["id"])
-            for r in conn.execute(
-                """SELECT id FROM events
-                   WHERE id <> ? AND (id = ? OR (link_mode = 'mirror' AND source_event_id = ?))
-                   ORDER BY id ASC""",
-                (record_id, root_id, root_id),
-            ).fetchall()
-        ]
+        linked_ids = list(_linked_statuses(conn, row))
         conn.executemany(
             "UPDATE events SET status = ?, updated_at = ? WHERE id = ?",
             [(new_status, updated_at, ev_id) for ev_id in (record_id, *linked_ids)],
@@ -905,13 +912,21 @@ def mirror_event(store: Path, event_id: str, target_calendar_id: str) -> dict[st
     target_cal = str(target_calendar_id or "").strip().lower()
     conn = _open_store(store)
     try:
+        conn.execute("BEGIN IMMEDIATE")
         _ensure_calendar_exists(conn, target_cal)
         src = conn.execute("SELECT * FROM events WHERE id = ?", (event_id,)).fetchone()
         if src is None:
             raise ValueError(f"Quelltermin {event_id!r} nicht gefunden.")
-        root_id = str(src["source_event_id"] or src["id"]) if src["link_mode"] == "mirror" else str(src["id"])
-        root_cal = str(src["source_calendar_id"] or src["calendar_id"]) if src["link_mode"] == "mirror" else str(src["calendar_id"])
-        if root_cal == target_cal or str(src["calendar_id"]) == target_cal:
+        selected_cal = str(src["calendar_id"])
+        if src["link_mode"] == "mirror":
+            # Auch weitere Spiegelungen hängen direkt am Original. Alte Spiegel
+            # können die eigene UID oder die eines Zwischenschritts enthalten.
+            src = conn.execute("SELECT * FROM events WHERE id = ?", (src["source_event_id"],)).fetchone()
+            if src is None:
+                raise ValueError("Das Original der Spiegelung wurde nicht gefunden.")
+        root_id = str(src["id"])
+        root_cal = str(src["calendar_id"])
+        if target_cal in (root_cal, selected_cal):
             raise ValueError(f"Termin liegt bereits im Ziel-Kalender {target_cal!r}.")
 
         existing = conn.execute(
@@ -927,7 +942,7 @@ def mirror_event(store: Path, event_id: str, target_calendar_id: str) -> dict[st
                 """UPDATE events
                    SET title = ?, date = ?, time = ?, end_time = ?, duration_min = ?,
                        location = ?, description = ?, recurrence = ?, category = ?,
-                       status = ?, source_calendar_id = ?, updated_at = ?
+                       status = ?, source_calendar_id = ?, external_id = ?, updated_at = ?
                    WHERE id = ?""",
                 (
                     src["title"],
@@ -941,6 +956,7 @@ def mirror_event(store: Path, event_id: str, target_calendar_id: str) -> dict[st
                     src["category"],
                     src["status"],
                     root_cal,
+                    src["external_id"],
                     now_str,
                     mirror_id,
                 ),
@@ -1009,6 +1025,7 @@ def sync_mirrors(store: Path) -> dict[str, Any]:
         }
     conn = _open_store(store)
     try:
+        conn.execute("BEGIN IMMEDIATE")
         mirrors = conn.execute(
             "SELECT * FROM events WHERE link_mode = 'mirror' ORDER BY id ASC"
         ).fetchall()
@@ -1299,6 +1316,30 @@ def parse_ics_events(ics_text: str) -> list[dict[str, Any]]:
     return events
 
 
+def _find_ics_event(conn: sqlite3.Connection, calendar_id: str, uid: str) -> Optional[sqlite3.Row]:
+    """Ordnet eine UID eindeutig innerhalb des Zielkalenders zu."""
+    # Bis 0.3.2 konnten auch weitere Spiegelungen eine falsche Kennung erben.
+    # Bei einem verknüpften Spiegel zählen seine eigene ICS-UID und die beiden
+    # Kennungen des Originals. Die Kennung eines Zwischenstands ist kein Beleg.
+    rows = conn.execute(
+        """SELECT e.*,
+                  CASE WHEN source.id IS NULL THEN e.external_id
+                       ELSE source.external_id END AS canonical_external_id
+           FROM events AS e
+           LEFT JOIN events AS source
+             ON e.link_mode = 'mirror' AND e.source_event_id = source.id
+           WHERE e.calendar_id = :calendar AND (
+               e.ics_uid = :uid OR source.external_id = :uid OR source.ics_uid = :uid OR
+               (source.id IS NULL AND e.external_id = :uid)
+           )
+           LIMIT 2""",
+        {"calendar": calendar_id, "uid": uid},
+    ).fetchall()
+    if len(rows) > 1:
+        raise ValueError("Die ICS-Kennung ist im Zielkalender mehrdeutig. Import abgebrochen.")
+    return rows[0] if rows else None
+
+
 def import_ics(
     store: Path,
     ics_source: Path | str,
@@ -1319,6 +1360,7 @@ def import_ics(
     parsed_events = parse_ics_events(ics_text)
     conn = _open_store(store)
     try:
+        conn.execute("BEGIN IMMEDIATE")
         cal_row = _ensure_calendar_exists(conn, cal_id)
         imported = 0
         updated = 0
@@ -1329,22 +1371,22 @@ def import_ics(
         for item in parsed_events:
             ext_uid = item["uid"]
             eff_cat = item["category"] or cal_row["category"]
-            existing = None
-            if ext_uid:
-                existing = conn.execute(
-                    """SELECT * FROM events
-                       WHERE calendar_id = ? AND (external_id = ? OR ics_uid = ?)""",
-                    (cal_id, ext_uid, ext_uid),
-                ).fetchone()
+            existing = _find_ics_event(conn, cal_id, ext_uid) if ext_uid else None
 
             if existing is not None:
                 rec_id = str(existing["id"])
                 event_ids.append(rec_id)
+                # Ein Export kann die eigene UID der Spiegelung enthalten. Er darf ihre
+                # externe Quellkennung oder eine nicht angegebene Kategorie nicht ersetzen.
+                eff_cat = item["category"] or existing["category"]
+                external_id = existing["canonical_external_id"]
                 # Fremde Kalender können "erledigt" bei Terminen nicht ausdrücken. Ein lokales
                 # "done" bleibt deshalb, außer die Quelle sagt den Termin ab.
+                peers = _linked_statuses(conn, existing)
                 new_status = item["status"]
-                if existing["status"] == "done" and new_status != "cancelled":
+                if new_status != "cancelled" and (existing["status"] == "done" or "done" in peers.values()):
                     new_status = "done"
+                stale = [peer for peer, state in peers.items() if state != new_status]
                 same = (
                     existing["title"] == item["title"]
                     and existing["date"] == item["date"]
@@ -1354,10 +1396,20 @@ def import_ics(
                     and existing["location"] == item["location"]
                     and existing["description"] == item["description"]
                     and existing["recurrence"] == item["recurrence"]
+                    and existing["category"] == eff_cat
+                    and existing["external_id"] == external_id
                     and existing["status"] == new_status
                 )
+                if stale:
+                    conn.executemany(
+                        "UPDATE events SET status = ?, updated_at = ? WHERE id = ?",
+                        [(new_status, now_str, peer) for peer in stale],
+                    )
                 if same:
-                    unchanged += 1
+                    if stale:
+                        updated += 1
+                    else:
+                        unchanged += 1
                     continue
                 conn.execute(
                     """UPDATE events
@@ -1376,7 +1428,7 @@ def import_ics(
                         item["recurrence"],
                         eff_cat,
                         new_status,
-                        ext_uid,
+                        external_id,
                         now_str,
                         rec_id,
                     ),
@@ -2529,6 +2581,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     as_json = False
     try:
         store_override, argv = _extract_flag(list(argv), "--store")
+        if store_override == "--dry-run":
+            raise ValueError("Option --store benötigt einen Pfad vor --dry-run.")
         store = _store_path(store_override)
 
         dry_run = "--dry-run" in argv
@@ -2542,12 +2596,17 @@ def main(argv: Optional[list[str]] = None) -> int:
             print(__doc__.strip())
             return 0
 
+        cmd = argv[0].lower()
+        rest = argv[1:]
+        if dry_run and (repair_cfg or cmd not in {
+            "add", "today", "day", "week", "month", "year", "range", "list",
+            "done", "undone", "reopen", "status", "delete", "export",
+        }):
+            raise ValueError("Für diesen Aufruf ist --dry-run nicht verfügbar. Keine Änderung ausgeführt.")
+
         cfg = load_kalender_config(repair=repair_cfg)["config"]
         cfg_defaults = cfg.get("defaults") or {}
         cfg_output = cfg.get("output") or {}
-
-        cmd = argv[0].lower()
-        rest = argv[1:]
 
         # --- check-backend / check-config ---
         if cmd == "check-backend":
@@ -2840,44 +2899,36 @@ def main(argv: Optional[list[str]] = None) -> int:
             )
 
         # --- done / undone / reopen / status ---
-        if cmd == "done":
-            if not rest:
-                raise ValueError("Verwendung: kalender_core.py done <event_id> [--json]")
-            res = mark_event_done(store, rest[0])
-            if as_json:
-                print(json.dumps(res, ensure_ascii=False, indent=2))
+        if cmd in {"done", "undone", "reopen", "status"}:
+            if cmd == "status":
+                if len(rest) < 2:
+                    raise ValueError(
+                        "Verwendung: kalender_core.py status <event_id> "
+                        f"<{'|'.join(VALID_EVENT_STATUSES)}> [--dry-run] [--json]"
+                    )
+                target = _validate_status(rest[1])
+                action = "Terminstatus geändert"
             else:
-                print(
-                    f"[kalender] Termin erledigt: {res['title']!r} [{res['id']}] "
-                    f"({res['old_status']} -> {res['status']})"
-                )
-            return 0
+                if not rest:
+                    raise ValueError(f"Verwendung: kalender_core.py {cmd} <event_id> [--dry-run] [--json]")
+                target = "done" if cmd == "done" else "planned"
+                action = "Termin erledigt" if cmd == "done" else "Termin wieder offen"
 
-        if cmd in {"undone", "reopen"}:
-            if not rest:
-                raise ValueError(f"Verwendung: kalender_core.py {cmd} <event_id> [--json]")
-            res = mark_event_undone(store, rest[0])
-            if as_json:
-                print(json.dumps(res, ensure_ascii=False, indent=2))
-            else:
-                print(
-                    f"[kalender] Termin wieder offen: {res['title']!r} [{res['id']}] "
-                    f"({res['old_status']} -> {res['status']})"
-                )
-            return 0
+            if dry_run:
+                # Der normale Store-Öffner würde auch im Lesefall Tabellen anlegen und migrieren.
+                if as_json:
+                    preview = {"dry_run": True, "id": rest[0], "status": target}
+                    print(json.dumps(preview, ensure_ascii=False, indent=2))
+                else:
+                    print(f"[DRY-RUN] Würde Termin {rest[0]!r} und seine Spiegelungen auf {target!r} setzen.")
+                return 0
 
-        if cmd == "status":
-            if len(rest) < 2:
-                raise ValueError(
-                    "Verwendung: kalender_core.py status <event_id> "
-                    f"<{'|'.join(VALID_EVENT_STATUSES)}> [--json]"
-                )
-            res = set_event_status(store, rest[0], rest[1])
+            res = set_event_status(store, rest[0], target)
             if as_json:
                 print(json.dumps(res, ensure_ascii=False, indent=2))
             else:
                 print(
-                    f"[kalender] Terminstatus geändert: {res['title']!r} [{res['id']}] "
+                    f"[kalender] {action}: {res['title']!r} [{res['id']}] "
                     f"({res['old_status']} -> {res['status']})"
                 )
             return 0
