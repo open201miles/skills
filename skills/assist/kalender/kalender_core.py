@@ -1308,6 +1308,27 @@ def parse_ics_events(ics_text: str) -> list[dict[str, Any]]:
     return events
 
 
+def _find_ics_event(conn: sqlite3.Connection, calendar_id: str, uid: str) -> Optional[sqlite3.Row]:
+    """Ordnet eine UID eindeutig innerhalb des Zielkalenders zu."""
+    # Bis 0.3.2 konnte ein Reimport des Spiegels dessen externe Quellkennung
+    # durch seine eigene ICS-UID ersetzen. Nur dann das verknüpfte Original
+    # heranziehen. Weder Titel noch Zeitpunkt belegen, dass es derselbe Termin ist.
+    rows = conn.execute(
+        """SELECT e.* FROM events AS e
+           LEFT JOIN events AS source
+             ON e.link_mode = 'mirror' AND e.source_event_id = source.id
+           WHERE e.calendar_id = :calendar AND (
+               e.external_id = :uid OR e.ics_uid = :uid OR
+               (e.external_id = e.ics_uid AND source.external_id = :uid)
+           )
+           LIMIT 2""",
+        {"calendar": calendar_id, "uid": uid},
+    ).fetchall()
+    if len(rows) > 1:
+        raise ValueError("Die ICS-Kennung ist im Zielkalender mehrdeutig. Import abgebrochen.")
+    return rows[0] if rows else None
+
+
 def import_ics(
     store: Path,
     ics_source: Path | str,
@@ -1339,13 +1360,7 @@ def import_ics(
         for item in parsed_events:
             ext_uid = item["uid"]
             eff_cat = item["category"] or cal_row["category"]
-            existing = None
-            if ext_uid:
-                existing = conn.execute(
-                    """SELECT * FROM events
-                       WHERE calendar_id = ? AND (external_id = ? OR ics_uid = ?)""",
-                    (cal_id, ext_uid, ext_uid),
-                ).fetchone()
+            existing = _find_ics_event(conn, cal_id, ext_uid) if ext_uid else None
 
             if existing is not None:
                 rec_id = str(existing["id"])
@@ -1353,6 +1368,7 @@ def import_ics(
                 # Ein Export kann die eigene UID der Spiegelung enthalten. Er darf ihre
                 # externe Quellkennung oder eine nicht angegebene Kategorie nicht ersetzen.
                 eff_cat = item["category"] or existing["category"]
+                external_id = existing["external_id"] if ext_uid == existing["ics_uid"] else ext_uid
                 # Fremde Kalender können "erledigt" bei Terminen nicht ausdrücken. Ein lokales
                 # "done" bleibt deshalb, außer die Quelle sagt den Termin ab.
                 peers = _linked_statuses(conn, existing)
@@ -1370,6 +1386,7 @@ def import_ics(
                     and existing["description"] == item["description"]
                     and existing["recurrence"] == item["recurrence"]
                     and existing["category"] == eff_cat
+                    and existing["external_id"] == external_id
                     and existing["status"] == new_status
                 )
                 if stale:
@@ -1387,7 +1404,7 @@ def import_ics(
                     """UPDATE events
                        SET title = ?, date = ?, time = ?, end_time = ?, duration_min = ?,
                            location = ?, description = ?, recurrence = ?, category = ?,
-                           status = ?, updated_at = ?
+                           status = ?, external_id = ?, updated_at = ?
                        WHERE id = ?""",
                     (
                         item["title"],
@@ -1400,6 +1417,7 @@ def import_ics(
                         item["recurrence"],
                         eff_cat,
                         new_status,
+                        external_id,
                         now_str,
                         rec_id,
                     ),

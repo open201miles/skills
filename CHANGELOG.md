@@ -2,7 +2,7 @@
 
 ## [Unreleased] - 2026-12-29
 
-- `kalender` 0.3.3 previews status commands without opening a store and refuses unsupported `--dry-run` combinations before any writes. ICS imports now update the original and its mirrors in one transaction, including imports into a mirror. A local completion survives unless the source cancels the event. Independent copies keep their own status.
+- `kalender` 0.3.3 previews status commands without opening a store and refuses unsupported `--dry-run` combinations before any writes. ICS imports now update the original and its mirrors in one transaction, including imports into a mirror. A local completion survives unless the source cancels the event. Independent copies keep their own status. An import can recover a mirror identifier overwritten by 0.3.2 from its linked original. Ambiguous matches stop the import.
 
 - `kalender` 0.3.2: events have a status separate from deletion (`done`, `undone`/`reopen`, `status`), and queries, exports and reports accept `--status`. ICS exports only use status values that RFC 5545 allows for events; a finished event additionally carries `X-KALENDER-STATUS:DONE`. Importing a calendar again keeps a local `done` unless the source cancels the event. A status applies to an event and its mirrors together.
 - `game-design` 1.1.0: the concept template also asks about playing together, reasons to come back, saving, controls and display, languages, asset origins and fair income.
