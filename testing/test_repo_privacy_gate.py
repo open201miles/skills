@@ -64,10 +64,10 @@ class RepoPrivacyGateEngineTests(unittest.TestCase):
 
     def test_rejects_tailscale_cgnat_address(self) -> None:
         """A concrete Tailscale device address (e.g. a
-        real `100.119.69.90`) identifies a specific private machine, unlike
+        the example `100.64.0.0`) identifies a specific private machine, unlike
         the CGNAT-excluded '100.0.0.1' or the doc-prose '100.x.x.x'."""
         pattern = repo_privacy_gate.CONTENT_PATTERNS["Tailscale CGNAT address"]
-        self.assertIsNotNone(pattern.search("ssh device 100.119.69.90"))
+        self.assertIsNotNone(pattern.search("ssh device 100.64.0.0"))
         self.assertIsNone(pattern.search("100.x.x.x"))
         self.assertIsNone(pattern.search("100.0.0.1"))  # outside 100.64.0.0/10
 
