@@ -47,6 +47,7 @@ A stratagem is a pattern of action built on a ruse. If you know the patterns, yo
 ## Answer format
 
 - **Situation:** one or two sentences, observation and guess kept apart
+- **Open way:** if one is enough, it goes here, before the pattern
 - **Pattern:** the name, for stratagems with its number, and how certain the match is
 - **Why it works**
 - **Application:** concrete steps for this situation
@@ -63,6 +64,8 @@ If someone asks for one part only, such as the defence, that part is enough.
 | Openly defensible | It would still work if everyone knew | Recommend it |
 | Borderline | It depends on someone not knowing something | Call it manipulation, name the effect on trust, put the open way next to it |
 | Not recommended | It is illegal, seriously harms someone, or exploits an emergency or dependency | Give no instructions, explain only how to recognise and counter it |
+
+If several levels apply, the strictest one counts. Open pressure on a dependent person therefore stays at the last level, even if everyone knows about it.
 
 In personal relationships, towards people in someone's care, and in counselling or therapy, covert action is always at least borderline. In games, novels and historical scenarios you may develop a ruse freely, as long as it does not become a guide for use against real people.
 
@@ -98,6 +101,9 @@ If people will meet again, reputation counts for more than a single win. At work
 - **Situation:** Repeated objections in the meeting are observed. That he wants to hold you back is a guess. He may be hearing about the proposals there for the first time.
 - **Open way:** Ask him in private beforehand what bothers him and work his points in. I recommend this first.
 - **Pattern:** Changing the place resembles no. 15, "Lure the tiger down from the mountain": the dispute leaves the stage on which he is strong. The match is loose, because nobody is deceived here.
+- **Why it works:** In private, nobody has to be proved right in front of the others.
+- **Application:** Arrange a short talk before the next meeting, show him the proposal and ask: "What would have to change for you to support it?"
+- **Defence:** If someone takes a question out of the group with you this way, you can ask for the result to be shared in the meeting.
 - **Risk:** He declines to talk. Then write down the objections in the meeting and answer them one by one.
 - **Ethics check:** Openly defensible. You can tell him why you want to talk.
 
