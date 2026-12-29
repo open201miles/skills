@@ -423,6 +423,127 @@ class KalenderCoreV02Tests(unittest.TestCase):
         kc.delete_event(self.store, src)
         self.assertEqual(kc.mark_event_done(self.store, mirror)["linked_ids"], [])
 
+    def test_preview_status_commands_do_not_even_migrate_the_store(self) -> None:
+        src = kc.add_event(self.store, "Test", "2027-05-05", calendar_id="user")
+        mirror = kc.mirror_event(self.store, src, "gesundheit")["id"]
+        for command, args, before, expected in (
+            ("done", (), "planned", "done"),
+            ("undone", (), "done", "planned"),
+            ("reopen", (), "done", "planned"),
+            ("status", ("tentative",), "done", "tentative"),
+            ("status", ("cancelled",), "planned", "cancelled"),
+        ):
+            with self.subTest(command=command, status=expected):
+                kc.set_event_status(self.store, src, before)
+                data = self.store.read_bytes()
+                rc, out, err = self._run_cli(command, mirror, *args, "--dry-run", "--json")
+                self.assertEqual(rc, 0, err)
+                self.assertTrue(self.store.read_bytes() == data, "Vorschau hat den Kalender verändert")
+                result = json.loads(out)
+                self.assertTrue(result["dry_run"])
+                self.assertEqual((result["id"], result["status"]), (mirror, expected))
+                rc, out, err = self._run_cli("--dry-run", command, src, *args)
+                self.assertEqual(rc, 0, err)
+                self.assertIn("[DRY-RUN]", out)
+                self.assertTrue(self.store.read_bytes() == data, "Textvorschau hat den Kalender verändert")
+                rc, out, err = self._run_cli(command, mirror, *args, "--json")
+                self.assertEqual(rc, 0, err)
+                self.assertEqual(json.loads(out)["linked_ids"], [src])
+                self.assertEqual({e["status"] for e in kc.list_events(self.store)}, {expected})
+
+    def test_preview_status_never_creates_a_store(self) -> None:
+        self.store = self.tmp_path / "noch nicht angelegt" / "termine.db"
+        rc, out, err = self._run_cli("done", "unbekannt", "--dry-run", "--json")
+        self.assertEqual(rc, 0, err)
+        self.assertTrue(json.loads(out)["dry_run"])
+        for args in (("done",), ("status", "id"), ("status", "id", "invalid"), ("done", "id", "--repair")):
+            with self.subTest(args=args):
+                self.assertNotEqual(self._run_cli(*args, "--dry-run")[0], 0)
+        self.assertFalse(self.store.parent.exists())
+
+    def test_preview_rejects_unsupported_writes(self) -> None:
+        path = self.tmp_path / "test.ics"
+        path.write_text(self._ics("STATUS:CANCELLED\r\n"), encoding="utf-8")
+        for args in (
+            ("import-ics", str(path)), ("mirror", "id", "--to", "user"),
+            ("transfer", "id", "--to", "user"), ("clone", "id", "--to", "user"),
+            ("calendar", "add", "ident", "--name", "Test"), ("calendar", "delete", "user"),
+            ("sync-mirrors",), ("report", "--out", str(self.tmp_path / "test.html")),
+        ):
+            with self.subTest(args=args):
+                rc, _, err = self._run_cli(*args, "--dry-run")
+                self.assertNotEqual(rc, 0)
+                self.assertIn("--dry-run", err)
+                self.assertFalse(self.store.exists())
+        self.assertFalse((self.tmp_path / "test.html").exists())
+
+    def _family(self) -> tuple[str, str, str, str]:
+        result, _ = self._import_status("STATUS:CONFIRMED\r\n")
+        source = result["event_ids"][0]
+        mirror = kc.mirror_event(self.store, source, "user")["id"]
+        sibling = kc.mirror_event(self.store, mirror, "gesundheit")["id"]
+        clone = kc.clone_event(self.store, source, "routinen")["id"]
+        return source, mirror, sibling, clone
+
+    def _import_at(self, event_id: str, lines: str) -> dict:
+        event = next(e for e in kc.list_events(self.store) if e["id"] == event_id)
+        text = self._ics(lines).replace("UID:extern-1", "UID:" + event["ics_uid"])
+        return kc.import_ics(self.store, text, calendar_id=event["calendar_id"], raw_text=True)
+
+    def test_ics_status_updates_the_whole_family_before_sync(self) -> None:
+        source, mirror, sibling, clone = self._family()
+        for target in (mirror, source):
+            for lines, expected in (
+                ("STATUS:TENTATIVE\r\n", "tentative"),
+                ("STATUS:CONFIRMED\r\nX-KALENDER-STATUS:DONE\r\n", "done"),
+                ("STATUS:CANCELLED\r\nX-KALENDER-STATUS:DONE\r\n", "cancelled"),
+                ("STATUS:CONFIRMED\r\n", "planned"),
+            ):
+                with self.subTest(target=target, status=expected):
+                    res = self._import_at(target, lines)
+                    self.assertEqual((res["updated"], res["event_ids"]), (1, [target]))
+                    wanted = {source: expected, mirror: expected, sibling: expected, clone: "planned"}
+                    self.assertEqual({e["id"]: e["status"] for e in kc.list_events(self.store)}, wanted)
+                    self.assertEqual(self._import_at(target, lines)["unchanged"], 1)
+                    self.assertEqual(kc.sync_mirrors(self.store)["updated"], 0)
+                    self.assertEqual({e["id"]: e["status"] for e in kc.list_events(self.store)}, wanted)
+
+    def test_ics_repairs_old_disagreement_even_when_the_imported_row_matches(self) -> None:
+        source, mirror, sibling, clone = self._family()
+        # Früher blieb die Erledigung auf das Original beschränkt.
+        with contextlib.closing(sqlite3.connect(self.store)) as conn, conn:
+            conn.execute("UPDATE events SET status = 'done' WHERE id = ?", (source,))
+        self.assertEqual(self._import_at(mirror, "STATUS:CONFIRMED\r\n")["updated"], 1)
+        done = {source: "done", mirror: "done", sibling: "done", clone: "planned"}
+        self.assertEqual({e["id"]: e["status"] for e in kc.list_events(self.store)}, done)
+        self.assertEqual(self._import_at(sibling, "STATUS:TENTATIVE\r\n")["unchanged"], 1)
+        self.assertEqual(self._import_at(mirror, "STATUS:CANCELLED\r\n")["updated"], 1)
+        with contextlib.closing(sqlite3.connect(self.store)) as conn, conn:
+            conn.execute("UPDATE events SET status = 'planned' WHERE id = ?", (sibling,))
+        self.assertEqual(self._import_at(source, "STATUS:CANCELLED\r\n")["updated"], 1)
+        self.assertEqual(kc.sync_mirrors(self.store)["updated"], 0)
+
+    def test_mirror_keeps_its_external_uid_after_own_ics_roundtrip(self) -> None:
+        source, mirror, sibling, clone = self._family()
+        self.assertEqual(self._import_at(mirror, "STATUS:TENTATIVE\r\n")["updated"], 1)
+        res = kc.import_ics(self.store, self._ics("STATUS:CANCELLED\r\n"), calendar_id="user", raw_text=True)
+        self.assertEqual((res["updated"], res["imported"], res["event_ids"]), (1, 0, [mirror]))
+        wanted = {source: "cancelled", mirror: "cancelled", sibling: "cancelled", clone: "planned"}
+        self.assertEqual({e["id"]: e["status"] for e in kc.list_events(self.store)}, wanted)
+        self.assertEqual(kc.sync_mirrors(self.store)["updated"], 0)
+
+    def test_ics_peer_failure_rolls_back_the_whole_update(self) -> None:
+        source, mirror, _, _ = self._family()
+        with contextlib.closing(sqlite3.connect(self.store)) as conn, conn:
+            conn.execute(
+                """CREATE TRIGGER refuse_update BEFORE UPDATE OF status ON events
+                   WHEN OLD.calendar_id = 'gesundheit' BEGIN SELECT RAISE(ABORT, 'stop'); END"""
+            )
+        with self.assertRaises(sqlite3.IntegrityError):
+            self._import_at(mirror, "STATUS:CANCELLED\r\n")
+        self.assertEqual({e["status"] for e in kc.list_events(self.store)}, {"planned"})
+        self.assertIn(source, {e["id"] for e in kc.list_events(self.store)})
+
     def test_08g_old_foreign_status_values_are_migrated(self) -> None:
         """Vor 0.3.1 unverändert importierte Werte tauchen wieder in den Filtern auf."""
         old = {"completed": "done", "Confirmed": "planned", "needs-action": "planned", "CANCELLED": "cancelled"}
@@ -634,7 +755,7 @@ class KalenderCoreV02Tests(unittest.TestCase):
 
         rc, out, _ = self._run_cli("check-backend", "--json")
         self.assertEqual(rc, 0)
-        self.assertEqual(json.loads(out)["core_version"], "0.3.2")
+        self.assertEqual(json.loads(out)["core_version"], "0.3.3")
 
     def test_15_stdlib_only_and_public_privacy_cleanliness(self) -> None:
         """Stellt sicher, dass keine Fremdpakete oder privaten Host-/Pfaddaten im Skill liegen."""
@@ -704,7 +825,7 @@ class KalenderCoreV02Tests(unittest.TestCase):
         rc, out, _ = self._run_cli("check-config", "--json")
         self.assertEqual(rc, 0)
         parsed = json.loads(out)
-        self.assertEqual(parsed["core_version"], "0.3.2")
+        self.assertEqual(parsed["core_version"], "0.3.3")
         self.assertEqual(parsed["config"]["skill"], "kalender")
 
 
